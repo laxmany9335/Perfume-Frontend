@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795944002332,
+      "tag": "0000_create_olfactory_cartography_schema",
+      "breakpoints": true
+    }
+  ]
+}

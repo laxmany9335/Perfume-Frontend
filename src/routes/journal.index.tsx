@@ -1,0 +1,96 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { journalPostsQueryOptions } from "@/lib/catalog";
+import { pageTransitionVariants, revealVariants, staggerContainerVariants } from "@/lib/motion";
+import { EditorialImage } from "@/components/EditorialPrimitives";
+
+export const Route = createFileRoute("/journal/")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(journalPostsQueryOptions());
+  },
+  head: () => ({
+    meta: [
+      { title: "Field Journal — gameofperfumes" },
+      {
+        name: "description",
+        content:
+          "Archival botanical specimens, monsoon harvest logs, and maceration notes from the gameofperfumes compounding room.",
+      },
+      { property: "og:title", content: "Field Journal — gameofperfumes" },
+      {
+        property: "og:description",
+        content:
+          "Archival botanical specimens, monsoon harvest logs, and maceration notes from the gameofperfumes compounding room.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: JournalIndexPage,
+});
+
+function JournalIndexPage() {
+  const { data: posts } = useSuspenseQuery(journalPostsQueryOptions());
+
+  return (
+    <motion.div
+      variants={pageTransitionVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+      className="bg-canvas"
+    >
+      <section className="border-b border-stone py-16 lg:py-24">
+        <div className="editorial-container">
+          <p className="mono-label text-brass">Atelier Ledger · Field Journal</p>
+          <h1 className="mt-4 font-display text-[48px] leading-[1.05] text-ink lg:text-[64px]">
+            Journal
+          </h1>
+          <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">
+            Botanical records, elevation logs, and notes on slow stoneware maceration from our Pune
+            atelier.
+          </p>
+        </div>
+      </section>
+
+      <section className="editorial-section bg-canvas-alt">
+        <div className="editorial-container">
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {posts.map((post) => (
+              <motion.article
+                key={post.id}
+                variants={revealVariants}
+                className="border border-transparent bg-canvas transition-colors duration-200 hover:border-stone"
+              >
+                <Link to="/journal/$slug" params={{ slug: post.slug }} className="block">
+                  <EditorialImage imageKey={post.image_key} aspectClass="aspect-[3/2]" />
+                  <div className="p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="mono-label text-brass">{post.category}</span>
+                      <span className="mono-label text-ink/55">
+                        {post.reading_time_minutes} MIN READ
+                      </span>
+                    </div>
+                    <h2 className="mt-3 font-display text-[26px] leading-snug text-ink">
+                      {post.title}
+                    </h2>
+                    <p className="mt-3 text-[15px] leading-relaxed text-ink/65">{post.excerpt}</p>
+                    <p className="mono-label mt-6 border-t border-stone pt-4 text-ink/55">
+                      {post.coordinates} · {post.published_date}
+                    </p>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+    </motion.div>
+  );
+}
