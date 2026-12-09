@@ -76,16 +76,16 @@ export function formatPrice(cents: number): string {
 }
 
 /**
- * The catalog API can hold draft/test records that were never finished in the
- * admin studio. Only surface records that have the editorial fields a real
- * territory needs, so junk rows never leak into the storefront.
+ * Publication is controlled solely by the admin studio's `is_active` toggle.
+ *
+ * The storefront must never second-guess that decision with editorial
+ * requirements (batch number, notes, etc.). The admin can legitimately publish
+ * a fragrance before those fields are filled in, and products created through
+ * the admin form are saved with `is_active: true`. Legacy records without the
+ * flag were all published, so they default to visible.
  */
 export function isPublishedTerritory(territory: Territory): boolean {
-  const noteCount =
-    (territory.top_notes?.length ?? 0) +
-    (territory.heart_notes?.length ?? 0) +
-    (territory.base_notes?.length ?? 0);
-  return Boolean(territory.batch_number?.trim()) && noteCount > 0;
+  return territory.is_active !== false;
 }
 
 /** Real bundle saving when buying the 100ml flacon instead of two 50ml flacons. */
@@ -93,10 +93,50 @@ export function bundleSavingsCents(territory: Territory): number {
   return Math.max(0, territory.price_50ml_cents * 2 - territory.price_100ml_cents);
 }
 
+/**
+ * Perfume cards must mirror the admin studio, so catalog data is kept warm:
+ * refetch on focus/reconnect/mount and poll while the tab is visible.
+ */
+const LIVE_CATALOG_OPTIONS = {
+  staleTime: 10_000,
+  refetchOnWindowFocus: true,
+  refetchOnReconnect: true,
+  refetchOnMount: "always" as const,
+  refetchInterval: 10_000,
+  refetchIntervalInBackground: false,
+};
+
+const CATALOG_CHANNEL_NAME = "gameofperfumes:catalog";
+let catalogChannel: BroadcastChannel | null = null;
+
+function catalogChannelRef(): BroadcastChannel | null {
+  if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") {
+    return null;
+  }
+  if (!catalogChannel) catalogChannel = new BroadcastChannel(CATALOG_CHANNEL_NAME);
+  return catalogChannel;
+}
+
+/** Announce a catalog mutation so other open tabs refresh immediately. */
+export function broadcastCatalogChange(): void {
+  catalogChannelRef()?.postMessage({ type: "catalog:changed" });
+}
+
+/** Listen for catalog mutations from other tabs; returns an unsubscribe function. */
+export function subscribeCatalogChange(listener: () => void): () => void {
+  const channel = catalogChannelRef();
+  if (!channel) return () => {};
+  const handler = (event: MessageEvent) => {
+    if (event.data?.type === "catalog:changed") listener();
+  };
+  channel.addEventListener("message", handler);
+  return () => channel.removeEventListener("message", handler);
+}
+
 export const territoriesQueryOptions = () =>
   queryOptions({
     queryKey: ["territories"],
-    staleTime: 60_000,
+    ...LIVE_CATALOG_OPTIONS,
     queryFn: async () => {
       const list = await apiConnector.get<Territory[]>(API_ROUTES.catalog.territories);
       return list.filter(isPublishedTerritory).sort((a, b) => a.sort_order - b.sort_order);
@@ -106,7 +146,7 @@ export const territoriesQueryOptions = () =>
 export const territoryBySlugQueryOptions = (slug: string) =>
   queryOptions({
     queryKey: ["territories", slug],
-    staleTime: 60_000,
+    ...LIVE_CATALOG_OPTIONS,
     queryFn: async (): Promise<Territory | null> => {
       try {
         return await apiConnector.get<Territory>(API_ROUTES.catalog.territory(slug));

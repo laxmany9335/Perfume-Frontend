@@ -162,31 +162,31 @@ function Dashboard({ data }: { data: AnalyticsDashboard }) {
         <div className="mt-6 h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid stroke="#d8d2c4" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#E4DED2" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="date"
-                tick={{ fontSize: 11, fill: "#5c5c52" }}
+                tick={{ fontSize: 11, fill: "#6B655C" }}
                 tickFormatter={(value: string) => value.slice(5)}
-                axisLine={{ stroke: "#d8d2c4" }}
+                axisLine={{ stroke: "#E4DED2" }}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="left"
-                tick={{ fontSize: 11, fill: "#5c5c52" }}
+                tick={{ fontSize: 11, fill: "#6B655C" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="right"
                 orientation="right"
-                tick={{ fontSize: 11, fill: "#8a7442" }}
+                tick={{ fontSize: 11, fill: "#8A6A3B" }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
                 contentStyle={{
-                  background: "#fffdf8",
-                  border: "1px solid #d8d2c4",
+                  background: "#FAF8F3",
+                  border: "1px solid #E4DED2",
                   borderRadius: 2,
                   fontSize: 12,
                 }}
@@ -195,7 +195,7 @@ function Dashboard({ data }: { data: AnalyticsDashboard }) {
                 yAxisId="left"
                 dataKey="pageViews"
                 name="Page views"
-                fill="#d8d2c4"
+                fill="#D9C08B"
                 barSize={12}
               />
               <Line
@@ -203,7 +203,7 @@ function Dashboard({ data }: { data: AnalyticsDashboard }) {
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue (₹)"
-                stroke="#3f4a32"
+                stroke="#2A2823"
                 strokeWidth={2}
                 dot={false}
               />
@@ -255,24 +255,24 @@ function Dashboard({ data }: { data: AnalyticsDashboard }) {
                 ]}
                 margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
               >
-                <CartesianGrid stroke="#d8d2c4" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#E4DED2" strokeDasharray="3 3" vertical={false} />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: "#5c5c52" }}
+                  tick={{ fontSize: 11, fill: "#6B655C" }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <YAxis tick={{ fontSize: 11, fill: "#5c5c52" }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: "#6B655C" }} axisLine={false} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    background: "#fffdf8",
-                    border: "1px solid #d8d2c4",
+                    background: "#FAF8F3",
+                    border: "1px solid #E4DED2",
                     borderRadius: 2,
                     fontSize: 12,
                   }}
                   formatter={(value) => `${Number(value)}%`}
                 />
-                <Bar dataKey="value" fill="#8a7442" barSize={28} />
+                <Bar dataKey="value" fill="#8A6A3B" barSize={28} />
               </BarChart>
             </ResponsiveContainer>
           </div>

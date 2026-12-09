@@ -138,9 +138,9 @@ function HomePage() {
   return (
     <motion.div variants={pageTransitionVariants} initial="initial" animate="animate" exit="exit">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-canvas">
+      <section className="gold-sheen relative overflow-hidden bg-canvas">
         <HeroTopoField seed={1852} />
-        <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-24">
+        <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-14 py-16 lg:grid-cols-12 lg:gap-12 lg:py-28">
           <motion.div
             variants={heroCopyVariants}
             initial="hidden"
@@ -148,47 +148,42 @@ function HomePage() {
             className="lg:col-span-6"
           >
             <motion.div variants={heroItemVariants} className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-brass/40 bg-canvas/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-brass backdrop-blur">
-                <Sparkles className="size-3" aria-hidden="true" />
-                {hero.badgePrefix} · {featuredTerrain.batch_number}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[12px] font-medium text-ink/65">
-                <Star className="size-3.5 fill-brass text-brass" aria-hidden="true" />
-                {hero.ratingLabel}
-              </span>
+              <span className="h-px w-10 bg-brass" aria-hidden="true" />
+              <span className="mono-label text-brass">{hero.badgePrefix}</span>
+              <span className="mono-label text-ink/40">· {featuredTerrain.batch_number}</span>
             </motion.div>
 
             <motion.h1
               variants={heroItemVariants}
-              className="mt-6 max-w-2xl font-display text-[clamp(2.6rem,7vw,4.9rem)] font-light leading-[0.98] tracking-[-0.03em] text-ink"
+              className="mt-7 max-w-2xl font-display text-[clamp(3rem,7vw,5.6rem)] font-normal leading-[0.95] tracking-[-0.02em] text-ink"
             >
               {hero.headline}
             </motion.h1>
 
             <motion.p
               variants={heroItemVariants}
-              className="mt-5 max-w-lg text-[16px] leading-[1.65] text-ink/70 sm:text-[17px]"
+              className="mt-7 max-w-md text-[16px] leading-[1.8] text-ink/65 sm:text-[17px]"
             >
               {hero.subhead}
             </motion.p>
 
             <motion.div
               variants={heroItemVariants}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-9 flex flex-wrap items-center gap-3"
             >
               <Link
                 to={siteRoute(hero.primaryCta.to)}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-olive px-7 font-mono text-[11px] uppercase tracking-[0.1em] text-canvas transition-all duration-200 hover:bg-ink hover:shadow-lift"
+                className="group inline-flex h-12 items-center justify-center gap-2 bg-olive px-8 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors duration-200 hover:bg-ink"
               >
                 {hero.primaryCta.label}
                 <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                  className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </Link>
               <Link
                 to={siteRoute(hero.secondaryCta.to)}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-ink/25 bg-canvas/60 px-6 font-mono text-[11px] uppercase tracking-[0.1em] text-ink backdrop-blur transition-colors hover:border-ink hover:bg-canvas"
+                className="inline-flex h-12 items-center justify-center border border-ink/20 px-7 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:border-brass hover:text-brass"
               >
                 {hero.secondaryCta.label}
               </Link>
@@ -196,12 +191,15 @@ function HomePage() {
 
             <motion.dl
               variants={heroItemVariants}
-              className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-stone pt-6"
+              className="mt-12 flex max-w-lg items-stretch border-t border-stone pt-6"
             >
               {hero.stats.map(({ value, label }) => (
-                <div key={label}>
-                  <dt className="font-display text-[24px] leading-none text-ink">{value}</dt>
-                  <dd className="mono-label mt-1.5 text-ink/55">{label}</dd>
+                <div
+                  key={label}
+                  className="flex-1 border-r border-stone/70 pr-4 last:border-r-0 last:pr-0"
+                >
+                  <dt className="font-display text-[30px] leading-none text-ink">{value}</dt>
+                  <dd className="mono-label mt-2 text-ink/50">{label}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -209,13 +207,17 @@ function HomePage() {
 
           {/* Hero visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_EDITORIAL, delay: 0.15 }}
             className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none"
           >
-            <div className="relative ml-auto w-full max-w-[440px]">
-              <div className="editorial-grain overflow-hidden rounded-2xl border border-stone bg-stone/40 shadow-lift">
+            <div className="relative mx-auto w-full max-w-[460px]">
+              <div
+                className="pointer-events-none absolute -inset-3 border border-brass/25"
+                aria-hidden="true"
+              />
+              <div className="editorial-grain relative overflow-hidden border border-stone bg-canvas-alt shadow-lift">
                 <img
                   src={heroAsset.src}
                   alt={heroAsset.alt}
@@ -226,44 +228,36 @@ function HomePage() {
                 />
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.55, duration: 0.6, ease: EASE_EDITORIAL }}
-                className="animate-float-fade absolute -left-4 bottom-8 w-[220px] rounded-xl border border-stone bg-canvas/95 p-4 shadow-lift backdrop-blur sm:-left-8"
-              >
-                <p className="mono-label text-brass">{hero.featuredLabel}</p>
-                <p className="mt-1 font-display text-[22px] leading-tight text-ink">
-                  {featuredTerrain.name}
-                </p>
-                <div className="mt-2 flex items-center justify-between">
-                  <span className="text-[15px] font-semibold text-ink">
+              <div className="mt-5 flex items-end justify-between gap-4 border-b border-stone pb-5">
+                <div>
+                  <p className="mono-label text-brass">{hero.featuredLabel}</p>
+                  <p className="mt-1.5 font-display text-[26px] leading-tight text-ink">
+                    {featuredTerrain.name}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[15px] font-medium text-ink">
                     {formatPrice(featuredTerrain.price_50ml_cents)}
-                  </span>
+                  </p>
                   <Link
                     to="/atlas/$slug"
                     params={{ slug: featuredTerrain.slug }}
-                    className="mono-label inline-flex items-center gap-1 text-olive hover:text-ink"
+                    className="mono-label mt-1 inline-flex items-center gap-1 text-brass transition-colors hover:text-ink"
                   >
                     {hero.shopLabel} <ChevronRight className="size-3" aria-hidden="true" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: -12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7, duration: 0.6, ease: EASE_EDITORIAL }}
-                className="animate-float-soft absolute -right-3 top-6 rounded-xl border border-stone bg-canvas/95 px-4 py-3 shadow-lift backdrop-blur sm:-right-6"
-              >
-                <p className="mono-label text-ink/50">{hero.topNotesLabel}</p>
-                <p className="mt-1 max-w-[140px] text-[13px] leading-snug text-ink">
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <p className="mono-label text-ink/45">{hero.topNotesLabel}</p>
+                <p className="text-right text-[13px] leading-snug text-ink/70">
                   {featuredTerrain.top_notes
-                    .slice(0, 2)
+                    .slice(0, 3)
                     .map((note) => note.name)
                     .join(" · ")}
                 </p>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>

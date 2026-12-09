@@ -58,6 +58,7 @@ interface AuthContextValue {
   isAdmin: boolean;
   login: (email: string, password: string, remember?: boolean) => Promise<AuthUser>;
   register: (input: RegisterInput) => Promise<AuthUser>;
+  resetPassword: (email: string, resetToken: string, password: string) => Promise<AuthUser>;
   loginWithOtp: (email: string, code: string, fullName?: string) => Promise<AuthUser>;
   sendOtp: (email: string, purpose?: OtpPurpose) => Promise<SendOtpResult>;
   verifyOtp: (email: string, otp: string, purpose: OtpPurpose) => Promise<VerifyOtpResult>;
@@ -153,6 +154,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return nextUser;
   }, []);
 
+  const resetPassword = useCallback(async (email: string, resetToken: string, password: string) => {
+    const result = await apiConnector.post<AuthResponse>(API_ROUTES.auth.resetPassword, {
+      email,
+      resetToken,
+      password,
+    });
+    const nextUser = applySession(result);
+    setUser(nextUser);
+    return nextUser;
+  }, []);
+
   const loginWithOtp = useCallback(async (email: string, code: string) => {
     const result = await apiConnector.post<AuthResponse>(API_ROUTES.auth.loginOtp, {
       email,
@@ -198,6 +210,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAdmin: user?.role === "admin",
         login,
         register,
+        resetPassword,
         loginWithOtp,
         sendOtp,
         verifyOtp,

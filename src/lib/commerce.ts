@@ -65,6 +65,8 @@ export interface Review {
   title: string;
   body: string;
   createdAt: string;
+  status?: "pending" | "approved" | "rejected" | "flagged";
+  adminNote?: string | null;
 }
 
 export interface ReviewSummary {
@@ -483,6 +485,17 @@ export function adminUpdateTicket(
   return apiConnector.patch<SupportTicket>(API_ROUTES.admin.ticket(ticketNumber), input);
 }
 
+export function adminReplyTicket(
+  ticketNumber: string,
+  message: string,
+  options?: { isInternal?: boolean },
+): Promise<{ message: TicketMessage; ticket: SupportTicket }> {
+  return apiConnector.post<{ message: TicketMessage; ticket: SupportTicket }>(
+    API_ROUTES.support.messages(ticketNumber),
+    { message, ...(options?.isInternal ? { isInternal: true } : {}) },
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Review moderation & refunds
 // ---------------------------------------------------------------------------
@@ -496,14 +509,16 @@ export function adminModerateReview(
   return apiConnector.patch<Review>(API_ROUTES.admin.review(id), input);
 }
 
+export interface AdminRefundResult {
+  refund: { id: string; amountCents: number; status: string; reason: string };
+  order: AdminOrder;
+}
+
 export function adminRefundOrder(
   orderNumber: string,
   input: { amountCents?: number; reason?: string },
-): Promise<{ refunded: boolean; refundId: string; amountCents: number }> {
-  return apiConnector.post<{ refunded: boolean; refundId: string; amountCents: number }>(
-    API_ROUTES.admin.orderRefund(orderNumber),
-    input,
-  );
+): Promise<AdminRefundResult> {
+  return apiConnector.post<AdminRefundResult>(API_ROUTES.admin.orderRefund(orderNumber), input);
 }
 
 export function adminRegenerateInvoice(
@@ -514,8 +529,14 @@ export function adminRegenerateInvoice(
   );
 }
 
-export function adminResendInvoice(orderNumber: string): Promise<{ sent: boolean }> {
-  return apiConnector.post<{ sent: boolean }>(API_ROUTES.admin.orderInvoiceResend(orderNumber));
+export interface AdminInvoiceResult {
+  invoiceNumber: string;
+  invoiceUrl: string;
+  emailed?: boolean;
+}
+
+export function adminResendInvoice(orderNumber: string): Promise<AdminInvoiceResult> {
+  return apiConnector.post<AdminInvoiceResult>(API_ROUTES.admin.orderInvoiceResend(orderNumber));
 }
 
 // ---------------------------------------------------------------------------

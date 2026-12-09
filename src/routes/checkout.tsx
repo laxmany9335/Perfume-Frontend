@@ -214,7 +214,7 @@ function CheckoutPage() {
         order_id: order.razorpay_order_id,
         prefill: { name: selectedAddress?.fullName ?? user?.fullName ?? "", email },
         notes: { orderNumber: order.orderNumber, internalOrderId: order.internal_order_id },
-        theme: { color: "#3D4A3A" },
+        theme: { color: "#2A2823" },
         config: {
           display: {
             preferences: {

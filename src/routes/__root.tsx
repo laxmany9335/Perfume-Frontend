@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -14,6 +14,7 @@ import { MotionConfig } from "framer-motion";
 
 import { trackPageView } from "../lib/analytics";
 import { siteContentQueryOptions } from "../lib/content";
+import { subscribeCatalogChange } from "../lib/catalog";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -121,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap",
       },
       {
         rel: "stylesheet",
@@ -158,6 +159,19 @@ function RouteAnalytics() {
   return null;
 }
 
+function CatalogLiveSync() {
+  const queryClient = useQueryClient();
+  useEffect(
+    () =>
+      subscribeCatalogChange(() => {
+        void queryClient.invalidateQueries({ queryKey: ["territories"] });
+        void queryClient.invalidateQueries({ queryKey: ["admin"] });
+      }),
+    [queryClient],
+  );
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -166,7 +180,8 @@ function RootComponent() {
       <MotionConfig reducedMotion="user">
         <AuthProvider>
           <RouteAnalytics />
-          <div className="flex min-h-screen flex-col bg-canvas text-ink">
+          <CatalogLiveSync />
+          <div className="premium-canvas flex min-h-screen flex-col text-ink">
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-olive focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:text-canvas"

@@ -30,9 +30,9 @@
  */
 
 @theme inline {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Jost", "Inter", ui-monospace, monospace;
   --radius-none: 0px;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -47,6 +47,8 @@
   --color-stone: var(--stone);
   --color-olive: var(--olive);
   --color-brass: var(--brass);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-sale: var(--sale);
@@ -87,21 +89,23 @@
 
   /* Soft elevation for commerce cards and sticky bars */
   --shadow-soft:
-    0 1px 2px oklch(0.2235 0.009 73.1 / 0.06), 0 4px 14px oklch(0.2235 0.009 73.1 / 0.05);
+    0 1px 2px oklch(0.235 0.006 75 / 0.05), 0 4px 14px oklch(0.235 0.006 75 / 0.04);
   --shadow-lift:
-    0 2px 6px oklch(0.2235 0.009 73.1 / 0.08), 0 18px 40px -12px oklch(0.2235 0.009 73.1 / 0.22);
-  --shadow-pop: 0 10px 30px -8px oklch(0.2235 0.009 73.1 / 0.35);
+    0 2px 6px oklch(0.235 0.006 75 / 0.07), 0 18px 40px -14px oklch(0.235 0.006 75 / 0.18);
+  --shadow-pop: 0 10px 30px -8px oklch(0.235 0.006 75 / 0.28);
 }
 
 :root {
   --radius: 8px;
-  /* Exact 6-token Olfactory Cartography palette (OKLCH equivalents of hex spec) */
-  --canvas: oklch(0.9625 0.009 88.2); /* #F6F3ED */
-  --canvas-alt: oklch(0.9372 0.0135 85.4); /* #EFEAE0 */
-  --stone: oklch(0.8812 0.0195 82.8); /* #DFD8CA */
-  --ink: oklch(0.2235 0.009 73.1); /* #1E1B17 */
-  --olive: oklch(0.391 0.032 138.2); /* #3D4A3A */
-  --brass: oklch(0.642 0.068 78.6); /* #A8895C */
+  /* Modern-luxury palette: warm ivory, charcoal ink, restrained gold accents */
+  --canvas: oklch(0.976 0.008 85); /* #FAF8F3 — warm ivory */
+  --canvas-alt: oklch(0.953 0.012 84); /* #F3EFE6 — soft bone */
+  --stone: oklch(0.892 0.015 82); /* #E4DED2 — hairline warm grey */
+  --ink: oklch(0.235 0.006 75); /* #1C1B18 — charcoal espresso */
+  --olive: oklch(0.28 0.012 75); /* #2A2823 — dark charcoal (primary CTA) */
+  --brass: oklch(0.55 0.075 76); /* #8A6A3B — muted antique gold */
+  --gold-soft: oklch(0.82 0.06 85); /* #D9C08B — soft champagne gold */
+  --gold-deep: oklch(0.48 0.065 75); /* #6E5527 — deep burnished gold */
 
   /* Commerce accents */
   --success: oklch(0.55 0.13 150);
@@ -109,7 +113,7 @@
   --sale: oklch(0.58 0.17 30);
   --sale-foreground: oklch(0.98 0.005 90);
 
-  /* Semantic mappings strictly derived from the 6 tokens */
+  /* Semantic mappings derived from the palette */
   --background: var(--canvas);
   --foreground: var(--ink);
   --card: var(--canvas);
@@ -121,14 +125,14 @@
   --secondary: var(--canvas-alt);
   --secondary-foreground: var(--ink);
   --muted: var(--stone);
-  --muted-foreground: oklch(0.38 0.01 73.1);
+  --muted-foreground: oklch(0.43 0.012 74);
   --accent: var(--canvas-alt);
   --accent-foreground: var(--ink);
   --destructive: var(--sale);
   --destructive-foreground: var(--sale-foreground);
   --border: var(--stone);
   --input: var(--stone);
-  --ring: var(--olive);
+  --ring: var(--brass);
   --chart-1: var(--olive);
   --chart-2: var(--brass);
   --chart-3: var(--ink);
@@ -141,7 +145,7 @@
   --sidebar-accent: var(--stone);
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--stone);
-  --sidebar-ring: var(--olive);
+  --sidebar-ring: var(--brass);
 
   /* Measured at runtime by SiteHeader */
   --header-h: 104px;
@@ -180,8 +184,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 300;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
     font-optical-sizing: auto;
     text-wrap: balance;
   }
@@ -199,12 +203,12 @@
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--olive);
+    outline: 2px solid var(--brass);
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--olive);
+    background-color: var(--brass);
     color: var(--canvas);
   }
 
@@ -246,11 +250,84 @@
   }
 }
 
+/* Near-neutral ivory canvas with a barely-there warm glow. */
+@utility premium-canvas {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(
+      1200px 640px at 10% -12%,
+      color-mix(in oklch, var(--gold-soft) 10%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 520px at 104% 2%,
+      color-mix(in oklch, var(--brass) 5%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(180deg, color-mix(in oklch, var(--canvas) 97%, var(--gold-soft) 3%), var(--canvas) 46%);
+  background-attachment: fixed;
+}
+
+/* Faint warm sheen for hero and feature bands. */
+@utility gold-sheen {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        60% 80% at 15% 0%,
+        color-mix(in oklch, var(--gold-soft) 12%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 70% at 100% 10%,
+        color-mix(in oklch, var(--brass) 6%, transparent),
+        transparent 72%
+      );
+  }
+}
+
+/* Refined metallic gold text for select accents. */
+@utility gold-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--gold-deep) 0%,
+    var(--brass) 38%,
+    var(--gold-soft) 55%,
+    var(--brass) 74%,
+    var(--gold-deep) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hairline gold divider. */
+@utility gold-rule {
+  height: 1px;
+  border: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--brass) 45%, transparent),
+    color-mix(in oklch, var(--gold-soft) 60%, transparent),
+    color-mix(in oklch, var(--brass) 45%, transparent),
+    transparent
+  );
+}
+
 @utility mono-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -310,7 +387,7 @@
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 240ms ease;
   &:hover {
-    border-color: color-mix(in oklch, var(--ink) 18%, var(--stone));
+    border-color: color-mix(in oklch, var(--brass) 55%, var(--stone));
     box-shadow: var(--shadow-lift);
     transform: translateY(-4px);
   }

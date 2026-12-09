@@ -2,18 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
-import { apiConnector } from "@/lib/apiConnector";
-import { API_ROUTES } from "@/lib/apiRoutes";
-import { formatPrice } from "@/lib/catalog";
-import {
-  cancelOrder,
-  downloadInvoice,
-  getMyTickets,
-  requestOtpCode,
-  requestReturn,
-  type OrderStatus,
-  type SupportTicket,
-} from "@/lib/commerce";
+import { getMyTickets, requestOtpCode, type SupportTicket } from "@/lib/commerce";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 import { AddressBook } from "@/components/AddressBook";
@@ -24,7 +13,7 @@ export const Route = createFileRoute("/account")({
       { title: "Account — gameofperfumes" },
       {
         name: "description",
-        content: "Manage your gameofperfumes account and view order history.",
+        content: "Manage your gameofperfumes account, addresses, and support tickets.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -32,28 +21,10 @@ export const Route = createFileRoute("/account")({
   component: AccountPage,
 });
 
-interface OrderRow {
-  id: string;
-  orderNumber: string;
-  createdAt: string;
-  status: OrderStatus;
-  totalCents: number;
-  items: unknown;
-}
-
 type Mode = "login" | "otp";
-
-const CANCELLABLE_STATUSES: OrderStatus[] = ["Placed", "Confirmed", "Processing"];
-
-interface OrderAction {
-  orderNumber: string;
-  type: "cancel" | "return";
-}
 
 function AccountPage() {
   const { user, isReady, isAdmin, login, loginWithOtp, logout, refreshUser } = useAuth();
-  const [orders, setOrders] = useState<OrderRow[]>([]);
-  const [loadingOrders, setLoadingOrders] = useState(false);
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -67,36 +38,6 @@ function AccountPage() {
   const [otpSending, setOtpSending] = useState(false);
 
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
-  const [busyOrder, setBusyOrder] = useState<string | null>(null);
-  const [orderAction, setOrderAction] = useState<OrderAction | null>(null);
-  const [actionReason, setActionReason] = useState("");
-  const [actionError, setActionError] = useState("");
-
-  useEffect(() => {
-    if (!user) {
-      setOrders([]);
-      return;
-    }
-    let active = true;
-    setLoadingOrders(true);
-    setError("");
-    apiConnector
-      .get<OrderRow[]>(API_ROUTES.orders.mine)
-      .then((data) => {
-        if (active) setOrders(data);
-      })
-      .catch((err) => {
-        if (!active) return;
-        setError(err instanceof Error ? err.message : "Could not load orders.");
-        setOrders([]);
-      })
-      .finally(() => {
-        if (active) setLoadingOrders(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [user]);
 
   useEffect(() => {
     if (!user) {
@@ -115,53 +56,6 @@ function AccountPage() {
       active = false;
     };
   }, [user]);
-
-  async function handleInvoice(orderNumber: string) {
-    setOrderAction(null);
-    setActionError("");
-    setBusyOrder(orderNumber);
-    try {
-      await downloadInvoice(orderNumber);
-    } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Could not download the invoice.");
-    } finally {
-      setBusyOrder(null);
-    }
-  }
-
-  function beginOrderAction(orderNumber: string, type: "cancel" | "return") {
-    setActionError("");
-    setActionReason("");
-    setOrderAction({ orderNumber, type });
-  }
-
-  async function submitOrderAction() {
-    if (!orderAction) return;
-    if (actionReason.trim().length < 3) {
-      setActionError("Add a short reason (at least 3 characters).");
-      return;
-    }
-    setBusyOrder(orderAction.orderNumber);
-    setActionError("");
-    try {
-      const result =
-        orderAction.type === "cancel"
-          ? await cancelOrder(orderAction.orderNumber, actionReason.trim())
-          : await requestReturn(orderAction.orderNumber, actionReason.trim());
-      const nextStatus: OrderStatus = "cancelled" in result ? "Cancelled" : "Returned";
-      setOrders((prev) =>
-        prev.map((order) =>
-          order.orderNumber === orderAction.orderNumber ? { ...order, status: nextStatus } : order,
-        ),
-      );
-      setOrderAction(null);
-      setActionReason("");
-    } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Could not update the order.");
-    } finally {
-      setBusyOrder(null);
-    }
-  }
 
   function switchMode(next: Mode) {
     setMode(next);
@@ -283,7 +177,7 @@ function AccountPage() {
               {mode === "login" ? "Sign in to your ledger." : "Sign in without a password."}
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-              View order history, track dispatches, and keep your gameofperfumes notes in one place.
+              Manage your saved addresses and keep your gameofperfumes support notes in one place.
             </p>
             <p className="mt-3 text-[15px] text-ink/70">
               New here?{" "}
@@ -372,6 +266,15 @@ function AccountPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
                 />
+                <div className="flex items-center justify-end">
+                  <Link
+                    to="/forgot-password"
+                    search={{ redirect: "/account" }}
+                    className="mono-label text-ink/60 underline underline-offset-4 transition-colors hover:text-olive"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
                 <EditorialButton type="submit" fullWidth disabled={submitting}>
                   {submitting ? "Please wait..." : mode === "login" ? "Sign In" : "Create Account"}
                 </EditorialButton>
@@ -433,130 +336,6 @@ function AccountPage() {
                   }}
                 />
               </div>
-
-              <div className="flex items-center justify-between border-b border-stone pb-4">
-                <p className="mono-label text-brass">Order History</p>
-                <span className="mono-label text-ink/55">{orders.length} orders</span>
-              </div>
-
-              {actionError && !orderAction && (
-                <p role="alert" className="mono-label mt-4 text-ink">
-                  {actionError}
-                </p>
-              )}
-
-              {loadingOrders ? (
-                <p className="mono-label mt-6 text-ink/60">Loading orders...</p>
-              ) : orders.length === 0 ? (
-                <div className="mt-6 border border-stone bg-canvas-alt p-8">
-                  <p className="font-display text-[24px] text-ink">No orders recorded yet.</p>
-                  <Link to="/atlas" className="brass-underline-link mono-label mt-4 inline-flex">
-                    Explore the Atlas →
-                  </Link>
-                </div>
-              ) : (
-                <ul className="divide-y divide-stone">
-                  {orders.map((order) => {
-                    const items = Array.isArray(order.items) ? order.items : [];
-                    return (
-                      <li key={order.id} className="py-5">
-                        <div className="flex flex-wrap items-start justify-between gap-4">
-                          <div>
-                            <p className="font-display text-[24px] text-ink">{order.orderNumber}</p>
-                            <p className="mono-label mt-1 text-ink/60">
-                              {new Date(order.createdAt).toLocaleDateString()} · {items.length} item
-                              {items.length === 1 ? "" : "s"}
-                            </p>
-                          </div>
-                          <div className="text-right">
-                            <p className="mono-label text-brass">{order.status}</p>
-                            <p className="mono-label mt-1 text-ink">
-                              {formatPrice(order.totalCents)}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-                          <Link
-                            to="/track"
-                            search={{ order: order.orderNumber, email: user.email }}
-                            className="brass-underline-link mono-label inline-flex"
-                          >
-                            Track this order →
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => handleInvoice(order.orderNumber)}
-                            disabled={busyOrder === order.orderNumber}
-                            className="brass-underline-link mono-label disabled:opacity-50"
-                          >
-                            {busyOrder === order.orderNumber ? "Preparing..." : "Download invoice"}
-                          </button>
-                          {CANCELLABLE_STATUSES.includes(order.status) && (
-                            <button
-                              type="button"
-                              onClick={() => beginOrderAction(order.orderNumber, "cancel")}
-                              className="brass-underline-link mono-label"
-                            >
-                              Cancel order
-                            </button>
-                          )}
-                          {order.status === "Delivered" && (
-                            <button
-                              type="button"
-                              onClick={() => beginOrderAction(order.orderNumber, "return")}
-                              className="brass-underline-link mono-label"
-                            >
-                              Request return
-                            </button>
-                          )}
-                        </div>
-                        {orderAction?.orderNumber === order.orderNumber && (
-                          <div className="mt-4 border border-stone bg-canvas p-4">
-                            <p className="mono-label text-ink/65">
-                              {orderAction.type === "cancel"
-                                ? "Why are you cancelling this order?"
-                                : "Why are you returning this order?"}
-                            </p>
-                            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
-                              <div className="flex-1">
-                                <EditorialInput
-                                  id={`reason-${order.id}`}
-                                  label="Reason"
-                                  value={actionReason}
-                                  onChange={(e) => setActionReason(e.target.value)}
-                                />
-                              </div>
-                              <div className="flex gap-2">
-                                <EditorialButton
-                                  onClick={submitOrderAction}
-                                  disabled={busyOrder === order.orderNumber}
-                                >
-                                  {busyOrder === order.orderNumber ? "Saving..." : "Confirm"}
-                                </EditorialButton>
-                                <EditorialButton
-                                  variant="secondary"
-                                  onClick={() => {
-                                    setOrderAction(null);
-                                    setActionReason("");
-                                    setActionError("");
-                                  }}
-                                >
-                                  Never mind
-                                </EditorialButton>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                        {actionError && orderAction?.orderNumber === order.orderNumber && (
-                          <p role="alert" className="mono-label mt-2 text-ink">
-                            {actionError}
-                          </p>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
 
               <div className="mt-12 flex items-center justify-between border-b border-stone pb-4">
                 <p className="mono-label text-brass">Support Tickets</p>

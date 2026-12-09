@@ -77,7 +77,7 @@ export function TerritoryCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-xl border border-stone bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-lift",
+        "group relative flex h-full flex-col overflow-hidden rounded-xl border border-stone bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-brass/60 hover:shadow-lift",
         className,
       )}
     >

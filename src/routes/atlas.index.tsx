@@ -155,7 +155,7 @@ function AtlasPage() {
       className="bg-canvas"
     >
       {/* Breadcrumb + header */}
-      <section className="relative overflow-hidden border-b border-stone bg-canvas-alt">
+      <section className="gold-sheen relative overflow-hidden border-b border-stone bg-canvas-alt">
         <div className="editorial-container relative z-10 py-10 lg:py-14">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 mono-label text-ink/45">
             <Link to="/" className="transition-colors hover:text-olive">

@@ -2,60 +2,72 @@
  * Olfactory Cartography — Design Tokens Reference
  * Brand: gameofperfumes ("Scent as Territory")
  *
- * Strictly six flat matte surface/ink/accent tokens.
- * No pure white (#FFFFFF), no pure black (#000000), no gradients, no drop shadows.
+ * Modern-luxury palette: warm ivory surfaces, charcoal ink, and muted antique
+ * gold used sparingly as an accent.
  */
 export const DESIGN_TOKENS = {
   colors: {
     canvas: {
       token: "--canvas",
-      hex: "#F6F3ED",
-      oklch: "oklch(0.9625 0.009 88.2)",
-      role: "Base background (60% of page)",
+      hex: "#FAF8F3",
+      oklch: "oklch(0.976 0.008 85)",
+      role: "Base background (60% of page) — warm ivory",
     },
     canvasAlt: {
       token: "--canvas-alt",
-      hex: "#EFEAE0",
-      oklch: "oklch(0.9372 0.0135 85.4)",
-      role: "Alternate section background for vertical rhythm",
+      hex: "#F3EFE6",
+      oklch: "oklch(0.953 0.012 84)",
+      role: "Alternate section background (soft bone) for vertical rhythm",
     },
     stone: {
       token: "--stone",
-      hex: "#DFD8CA",
-      oklch: "oklch(0.8812 0.0195 82.8)",
+      hex: "#E4DED2",
+      oklch: "oklch(0.892 0.015 82)",
       role: "1px dividers, hover card borders, tags, input backgrounds, marquee band",
     },
     ink: {
       token: "--ink",
-      hex: "#1E1B17",
-      oklch: "oklch(0.2235 0.009 73.1)",
+      hex: "#1C1B18",
+      oklch: "oklch(0.235 0.006 75)",
       role: "Primary text, headings, secondary button hover fill, footer background",
     },
     olive: {
       token: "--olive",
-      hex: "#3D4A3A",
-      oklch: "oklch(0.391 0.032 138.2)",
-      role: "Primary filled CTA buttons, active navigation, focus rings",
+      hex: "#2A2823",
+      oklch: "oklch(0.28 0.012 75)",
+      role: "Primary filled CTA buttons, active navigation (dark charcoal)",
     },
     brass: {
       token: "--brass",
-      hex: "#A8895C",
-      oklch: "oklch(0.642 0.068 78.6)",
-      role: "Micro-accent only — 1px rules, coordinates, hover underlines, tags, cursor ring",
+      hex: "#8A6A3B",
+      oklch: "oklch(0.55 0.075 76)",
+      role: "Restrained gold accent — hairline rules, coordinates, hover underlines, tags, focus rings",
+    },
+    goldSoft: {
+      token: "--gold-soft",
+      hex: "#D9C08B",
+      oklch: "oklch(0.82 0.06 85)",
+      role: "Soft champagne gold reserved for faint gradients and metallic text",
+    },
+    goldDeep: {
+      token: "--gold-deep",
+      hex: "#6E5527",
+      oklch: "oklch(0.48 0.065 75)",
+      role: "Deep burnished gold for metallic text gradients",
     },
   },
   typography: {
     families: {
-      display: '"Fraunces", Georgia, serif',
-      body: '"Inter", system-ui, -apple-system, sans-serif',
-      mono: '"JetBrains Mono", ui-monospace, monospace',
+      display: '"Cormorant Garamond", Georgia, "Times New Roman", serif',
+      body: '"Jost", "Inter", system-ui, -apple-system, sans-serif',
+      mono: '"Jost", "Inter", ui-monospace, monospace',
     },
     scaleDesktopPx: [96, 64, 48, 32, 24, 17, 14, 12] as const,
     scaleMobilePx: [48, 36, 28, 22, 17, 14] as const,
     tracking: {
-      display: "-0.02em",
+      display: "-0.015em",
       body: "0em",
-      mono: "0.08em",
+      mono: "0.14em",
     },
   },
   layout: {

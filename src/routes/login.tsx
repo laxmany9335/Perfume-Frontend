@@ -127,7 +127,7 @@ function LoginPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center bg-canvas px-5 py-16">
+    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center bg-canvas px-5 py-10">
       <p className="mono-label text-ink/55">Account</p>
       <h1 className="mt-2 font-display text-4xl leading-none text-ink">Sign in</h1>
       <p className="mt-3 text-sm text-ink/70">
@@ -174,15 +174,23 @@ function LoginPage() {
             onChange={(event) => setPassword(event.target.value)}
             required
           />
-          <label className="flex items-center gap-2 text-sm text-ink/70">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(event) => setRemember(event.target.checked)}
-              className="h-4 w-4 accent-olive"
-            />
-            Keep me signed in on this device
-          </label>
+          <div className="flex items-center justify-between gap-3">
+            <label className="flex items-center gap-2 text-sm text-ink/70">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(event) => setRemember(event.target.checked)}
+                className="h-4 w-4 accent-olive"
+              />
+              Keep me signed in
+            </label>
+            <Link
+              to="/forgot-password"
+              className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/70 underline underline-offset-4 hover:text-olive"
+            >
+              Forgot password?
+            </Link>
+          </div>
           <EditorialButton type="submit" fullWidth disabled={busy}>
             {busy ? "Signing in…" : "Sign in"}
           </EditorialButton>
