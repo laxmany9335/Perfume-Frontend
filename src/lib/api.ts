@@ -12,9 +12,20 @@ const RAW_HOST = import.meta.env["VITE_API_BASE_URL"] as string | undefined;
  * Backend host root only (e.g. https://api.example.com). Endpoint paths keep
  * their `/api/...` prefix. Legacy callers pass paths without `/api`; those are
  * normalised by `toApiPath`.
+ *
+ * Without an explicit VITE_API_BASE_URL we fall back to the local API while
+ * developing and to the current origin on a deployed domain, where the API is
+ * served from the same host under `/api`.
  */
+function defaultApiHost(): string {
+  if (typeof window === "undefined") return "http://localhost:4001";
+  const { hostname, origin } = window.location;
+  if (hostname === "localhost" || hostname === "127.0.0.1") return "http://localhost:4001";
+  return origin;
+}
+
 export const API_BASE_URL = (
-  RAW_HOST && RAW_HOST.trim().length > 0 ? RAW_HOST.trim() : "http://localhost:4001"
+  RAW_HOST && RAW_HOST.trim().length > 0 ? RAW_HOST.trim() : defaultApiHost()
 ).replace(/\/+$/, "");
 
 export class ApiError extends Error {
