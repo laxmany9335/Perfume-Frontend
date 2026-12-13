@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -11,7 +11,6 @@ import {
   CreditCard,
   Gift,
   Heart,
-  Map,
   MapPin,
   Minus,
   Plus,
@@ -38,7 +37,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useCartStore } from "@/store/cart";
 import { useWishlistStore } from "@/store/wishlist";
 import { EditorialTag } from "@/components/EditorialPrimitives";
-import { ContourDivider, HeroTopoField, TopoMiniMap } from "@/components/TopoMap";
+import { ContourDivider, HeroTopoField } from "@/components/TopoMap";
 import { TerritoryStrataReveal } from "@/components/NoteTerrainSection";
 import { ProductReviews } from "@/components/ProductReviews";
 import { TerritoryCard } from "@/components/TerritoryCard";
@@ -56,16 +55,16 @@ export const Route = createFileRoute("/atlas/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "Territory Unavailable — gameofperfumes" },
+          { title: "Territory Unavailable — OGOFF Fragrance" },
           { name: "robots", content: "noindex" },
         ],
       };
     }
     return {
       meta: [
-        { title: `${loaderData.name} — gameofperfumes` },
+        { title: `${loaderData.name} — OGOFF Fragrance` },
         { name: "description", content: loaderData.one_liner },
-        { property: "og:title", content: `${loaderData.name} — gameofperfumes` },
+        { property: "og:title", content: `${loaderData.name} — OGOFF Fragrance` },
         { property: "og:description", content: loaderData.one_liner },
         { property: "og:type", content: "product" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -96,7 +95,6 @@ function TerritoryDetailPage() {
   const { data: territories } = useSuspenseQuery(territoriesQueryOptions());
   const [selectedSize, setSelectedSize] = useState<"50ml" | "100ml">("50ml");
   const [quantity, setQuantity] = useState(1);
-  const [view, setView] = useState<"flacon" | "map">("flacon");
   const [pin, setPin] = useState("");
   const [pinError, setPinError] = useState("");
   const [delivery, setDelivery] = useState<string | null>(null);
@@ -246,97 +244,30 @@ function TerritoryDetailPage() {
         <div className="editorial-container relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Gallery */}
           <div className="lg:col-span-6">
-            <div className="flex flex-col-reverse gap-3 sm:flex-row">
-              <div className="flex gap-2 sm:flex-col">
-                <button
-                  type="button"
-                  onClick={() => setView("flacon")}
-                  aria-label="View flacon photo"
-                  aria-pressed={view === "flacon"}
-                  className={`overflow-hidden rounded-lg border-2 transition-colors ${
-                    view === "flacon" ? "border-olive" : "border-stone hover:border-ink/40"
-                  }`}
-                >
-                  <img
-                    src={asset.src}
-                    alt=""
-                    width={64}
-                    height={80}
-                    className="h-16 w-14 object-cover sm:h-20 sm:w-16"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setView("map")}
-                  aria-label="View terrain map"
-                  aria-pressed={view === "map"}
-                  className={`flex h-16 w-14 flex-col items-center justify-center gap-1 rounded-lg border-2 transition-colors sm:h-20 sm:w-16 ${
-                    view === "map"
-                      ? "border-olive bg-canvas"
-                      : "border-stone bg-canvas-alt hover:border-ink/40"
-                  }`}
-                >
-                  <Map className="size-4 text-brass" aria-hidden="true" />
-                  <span className="font-mono text-[8px] uppercase tracking-wider text-ink/50">
-                    Map
+            <div className="relative overflow-hidden rounded-xl border border-stone bg-stone/30 shadow-soft">
+              <img
+                src={asset.src}
+                alt={asset.alt}
+                width={asset.width}
+                height={asset.height}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover"
+              />
+
+              <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
+                <EditorialTag className="bg-canvas/90 backdrop-blur">
+                  {territory.terrain_type}
+                </EditorialTag>
+                {savings > 0 && (
+                  <span className="inline-flex items-center rounded-full bg-sale px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-sale-foreground">
+                    Save {formatPrice(savings)}
                   </span>
-                </button>
+                )}
               </div>
-
-              <div className="relative flex-1 overflow-hidden rounded-xl border border-stone bg-stone/30 shadow-soft">
-                <AnimatePresence mode="wait">
-                  {view === "flacon" ? (
-                    <motion.div
-                      key="flacon"
-                      initial={{ opacity: 0, scale: 1.02 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.35 }}
-                      className="editorial-grain"
-                    >
-                      <img
-                        src={asset.src}
-                        alt={asset.alt}
-                        width={asset.width}
-                        height={asset.height}
-                        fetchPriority="high"
-                        className="aspect-[4/5] w-full object-cover"
-                      />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="map"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.35 }}
-                      className="aspect-[4/5] w-full"
-                    >
-                      <TopoMiniMap
-                        topoSeed={territory.topo_seed}
-                        coordinates={territory.coordinates}
-                        isHovered
-                        className="h-full w-full border-0"
-                      />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
-                  <EditorialTag className="bg-canvas/90 backdrop-blur">
-                    {territory.terrain_type}
-                  </EditorialTag>
-                  {savings > 0 && (
-                    <span className="inline-flex items-center rounded-full bg-sale px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-sale-foreground">
-                      Save {formatPrice(savings)}
-                    </span>
-                  )}
-                </div>
-                <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-canvas/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.08em] text-ink/60 backdrop-blur">
-                  <BadgeCheck className="size-3 text-olive" aria-hidden="true" />
-                  Batch {territory.batch_number}
-                </span>
-              </div>
+              <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-canvas/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] text-ink/60 backdrop-blur">
+                <BadgeCheck className="size-3 text-olive" aria-hidden="true" />
+                Batch {territory.batch_number}
+              </span>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded-xl border border-stone bg-canvas-alt px-4 py-3">
@@ -365,7 +296,7 @@ function TerritoryDetailPage() {
               </span>
             </div>
 
-            <h1 className="mt-4 font-display text-[40px] leading-[1.02] text-ink lg:text-[58px]">
+            <h1 className="mt-4 font-display text-[28px] leading-tight text-ink lg:text-[34px]">
               {territory.name}
             </h1>
 
@@ -457,7 +388,7 @@ function TerritoryDetailPage() {
                         {formatPrice(cents)}
                       </span>
                       {size === "100ml" && savings > 0 && (
-                        <span className="absolute -top-2 right-2 rounded-full bg-sale px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wide text-sale-foreground">
+                        <span className="absolute -top-2 right-2 rounded-full bg-sale px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-sale-foreground">
                           Save
                         </span>
                       )}
@@ -643,7 +574,7 @@ function TerritoryDetailPage() {
       <section className="editorial-section bg-canvas-alt">
         <div className="editorial-container">
           <p className="mono-label text-brass">Olfactory elevation</p>
-          <h2 className="mt-2 font-display text-[32px] leading-tight text-ink lg:text-[44px]">
+          <h2 className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]">
             Note strata
           </h2>
           <div className="mt-8">
@@ -694,7 +625,7 @@ function TerritoryDetailPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="mono-label text-brass">You may also like</p>
-                <h2 className="mt-2 font-display text-[30px] leading-tight text-ink lg:text-[40px]">
+                <h2 className="mt-2 font-display text-[24px] leading-tight text-ink lg:text-[30px]">
                   Neighbouring territories
                 </h2>
               </div>

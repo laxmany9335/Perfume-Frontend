@@ -1,6 +1,6 @@
 /**
  * Olfactory Cartography — Design Tokens Reference
- * Brand: gameofperfumes ("Scent as Territory")
+ * Brand: OGOFF Fragrance ("Scent as Territory")
  *
  * Modern-luxury palette: warm ivory surfaces, charcoal ink, and muted antique
  * gold used sparingly as an accent.

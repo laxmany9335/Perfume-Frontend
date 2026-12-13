@@ -17,16 +17,16 @@ export const Route = createFileRoute("/journal/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "Article Unavailable — gameofperfumes" },
+          { title: "Article Unavailable — OGOFF Fragrance" },
           { name: "robots", content: "noindex" },
         ],
       };
     }
     return {
       meta: [
-        { title: `${loaderData.title} — gameofperfumes Journal` },
+        { title: `${loaderData.title} — OGOFF Fragrance Journal` },
         { name: "description", content: loaderData.excerpt },
-        { property: "og:title", content: `${loaderData.title} — gameofperfumes Journal` },
+        { property: "og:title", content: `${loaderData.title} — OGOFF Fragrance Journal` },
         { property: "og:description", content: loaderData.excerpt },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -63,7 +63,7 @@ function JournalPostPage() {
             <span className="mono-label text-ink/55">{post.reading_time_minutes} MIN READ</span>
           </div>
 
-          <h1 className="mt-5 font-display text-[36px] leading-[1.1] text-ink lg:text-[48px]">
+          <h1 className="mt-5 font-display text-[26px] leading-tight text-ink lg:text-[32px]">
             {post.title}
           </h1>
 
@@ -92,10 +92,10 @@ function JournalPostPage() {
 
         <footer className="mt-16 flex flex-col gap-4 border-t border-stone pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <Link to="/journal" className="brass-underline-link mono-label">
-            �+? All field notes
+            ← All field notes
           </Link>
           <Link to="/atlas" className="brass-underline-link mono-label">
-            Explore the Atlas �+'
+            Explore the Atlas →
           </Link>
         </footer>
       </div>

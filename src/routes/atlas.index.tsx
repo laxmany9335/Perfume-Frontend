@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -61,13 +61,13 @@ export const Route = createFileRoute("/atlas/")({
   },
   head: () => ({
     meta: [
-      { title: "The Atlas — gameofperfumes" },
+      { title: "The Atlas — OGOFF Fragrance" },
       {
         name: "description",
         content:
           "Browse and search small-batch extraits by terrain type: Coastal, Woodland, Mineral, and Floral territories.",
       },
-      { property: "og:title", content: "The Atlas — gameofperfumes" },
+      { property: "og:title", content: "The Atlas — OGOFF Fragrance" },
       {
         property: "og:description",
         content:
@@ -173,7 +173,7 @@ function AtlasPage() {
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="mono-label text-brass">Olfactory cartography</p>
-              <h1 className="mt-2 font-display text-[42px] leading-[1.02] text-ink lg:text-[64px]">
+              <h1 className="mt-2 font-display text-[28px] leading-tight text-ink lg:text-[36px]">
                 The Atlas
               </h1>
               <p className="mt-3 max-w-xl text-[15px] leading-[1.65] text-ink/65 sm:text-[16px]">

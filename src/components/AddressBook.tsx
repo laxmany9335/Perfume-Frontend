@@ -8,6 +8,7 @@ import {
   type SavedAddress,
   type SavedAddressInput,
 } from "@/lib/commerce";
+import { errorMessage } from "@/lib/errors";
 import { AddressMapPicker, type PickedLocation } from "@/components/AddressMapPicker";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 
@@ -178,7 +179,7 @@ export function AddressBook({
       onSelect?.(result.address);
       await onChanged?.();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save this address.");
+      setError(errorMessage(err, "Could not save this address."));
     } finally {
       setSaving(false);
     }
@@ -195,7 +196,7 @@ export function AddressBook({
       toast.success("Address removed.");
       await onChanged?.();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not remove this address.");
+      setError(errorMessage(err, "Could not remove this address."));
     } finally {
       setBusyId(null);
     }
@@ -210,7 +211,7 @@ export function AddressBook({
       toast.success("Default delivery address updated.");
       await onChanged?.();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not update the default address.");
+      setError(errorMessage(err, "Could not update the default address."));
     } finally {
       setBusyId(null);
     }

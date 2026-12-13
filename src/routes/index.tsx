@@ -53,13 +53,13 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "gameofperfumes — Scent is a Place You Carry" },
+      { title: "OGOFF Fragrance — Scent is a Place You Carry" },
       {
         name: "description",
         content:
           "An atlas of small-batch extraits built from memory, mineral, and monsoon. Explore territories mapped by elevation.",
       },
-      { property: "og:title", content: "gameofperfumes — Scent is a Place You Carry" },
+      { property: "og:title", content: "OGOFF Fragrance — Scent is a Place You Carry" },
       {
         property: "og:description",
         content:
@@ -155,7 +155,7 @@ function HomePage() {
 
             <motion.h1
               variants={heroItemVariants}
-              className="mt-7 max-w-2xl font-display text-[clamp(3rem,7vw,5.6rem)] font-normal leading-[0.95] tracking-[-0.02em] text-ink"
+              className="mt-7 max-w-2xl font-display text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink"
             >
               {hero.headline}
             </motion.h1>
@@ -173,7 +173,7 @@ function HomePage() {
             >
               <Link
                 to={siteRoute(hero.primaryCta.to)}
-                className="group inline-flex h-12 items-center justify-center gap-2 bg-olive px-8 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors duration-200 hover:bg-ink"
+                className="group inline-flex h-12 items-center justify-center gap-2 bg-olive px-8 font-sans text-[12px] font-medium uppercase tracking-[0.08em] text-canvas transition-colors duration-200 hover:bg-ink"
               >
                 {hero.primaryCta.label}
                 <ArrowRight
@@ -183,7 +183,7 @@ function HomePage() {
               </Link>
               <Link
                 to={siteRoute(hero.secondaryCta.to)}
-                className="inline-flex h-12 items-center justify-center border border-ink/20 px-7 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:border-brass hover:text-brass"
+                className="inline-flex h-12 items-center justify-center border border-ink/20 px-7 font-sans text-[12px] font-medium uppercase tracking-[0.08em] text-ink transition-colors duration-200 hover:border-brass hover:text-brass"
               >
                 {hero.secondaryCta.label}
               </Link>
@@ -364,7 +364,7 @@ function HomePage() {
               </span>
               <h2
                 id="deal-heading"
-                className="mt-4 max-w-xl font-display text-[30px] leading-[1.05] text-canvas sm:text-[42px]"
+                className="mt-4 max-w-xl font-display text-[26px] leading-[1.1] text-canvas sm:text-[34px]"
               >
                 {deal.name}, {deal.terrain_type.toLowerCase()} {dealCopy.headlineSuffix}
               </h2>
@@ -402,7 +402,7 @@ function HomePage() {
                         <span className="font-mono text-[16px] font-medium tabular-nums">
                           {value}
                         </span>
-                        <span className="text-[8px] uppercase tracking-widest text-canvas/45">
+                        <span className="text-[10px] uppercase tracking-widest text-canvas/55">
                           {unit}
                         </span>
                       </span>
@@ -458,7 +458,7 @@ function HomePage() {
               </p>
               <h2
                 id="bestsellers-heading"
-                className="mt-2 font-display text-[32px] leading-tight text-ink lg:text-[44px]"
+                className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]"
               >
                 {hero.collectionHeading}
               </h2>
@@ -535,7 +535,7 @@ function HomePage() {
               <p className="mono-label text-brass">{fieldNotes.eyebrow}</p>
               <blockquote
                 id="field-notes-heading"
-                className="mt-5 font-display text-[26px] font-light leading-[1.22] text-ink lg:text-[40px]"
+                className="mt-5 font-display text-[22px] font-light leading-[1.3] text-ink lg:text-[30px]"
               >
                 “{leadJournal?.pull_quote ?? fieldNotes.defaultQuote}”
               </blockquote>
@@ -564,7 +564,7 @@ function HomePage() {
             <p className="mono-label text-ink/55">{wornBy.eyebrow}</p>
             <h2
               id="worn-by-heading"
-              className="mt-2 font-display text-[32px] leading-tight text-ink lg:text-[44px]"
+              className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]"
             >
               {wornBy.heading}
             </h2>
@@ -634,7 +634,7 @@ function HomePage() {
               <p className="mono-label text-brass">{surveyCta.eyebrow}</p>
               <h2
                 id="survey-cta-heading"
-                className="mt-3 font-display text-[34px] leading-[1.08] text-ink lg:text-[56px]"
+                className="mt-3 font-display text-[26px] leading-tight text-ink lg:text-[32px]"
               >
                 {surveyCta.heading}
               </h2>
@@ -674,7 +674,7 @@ function HomePage() {
               <p className="mono-label text-brass">{journal.eyebrow}</p>
               <h2
                 id="journal-heading"
-                className="mt-2 font-display text-[32px] leading-tight text-ink lg:text-[44px]"
+                className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]"
               >
                 {journal.heading}
               </h2>
@@ -703,7 +703,7 @@ function HomePage() {
                   </div>
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-canvas-alt px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-brass">
+                      <span className="rounded-full bg-canvas-alt px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.05em] text-brass">
                         {post.category}
                       </span>
                       <span className="mono-label text-ink/45">

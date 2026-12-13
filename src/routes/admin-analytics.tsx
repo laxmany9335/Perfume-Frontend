@@ -18,6 +18,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { saveBlob } from "@/lib/api";
 import { apiConnector } from "@/lib/apiConnector";
 import { API_ROUTES } from "@/lib/apiRoutes";
+import { errorMessage } from "@/lib/errors";
 import { formatPrice } from "@/lib/catalog";
 import {
   adminGetAnalytics,
@@ -31,7 +32,7 @@ import { RequireAdmin } from "@/components/auth/RequireAuth";
 export const Route = createFileRoute("/admin-analytics")({
   head: () => ({
     meta: [
-      { title: "Analytics — gameofperfumes" },
+      { title: "Analytics — OGOFF Fragrance" },
       {
         name: "description",
         content: "Traffic, revenue, conversion funnel, and product love for the atelier.",
@@ -391,7 +392,7 @@ function AdminAnalyticsPage() {
       });
       saveBlob(blob, `analytics-${preset}.csv`);
     } catch (err) {
-      setExportError(err instanceof Error ? err.message : "Could not export analytics.");
+      setExportError(errorMessage(err, "Could not export analytics."));
     } finally {
       setExporting(false);
     }
@@ -412,7 +413,7 @@ function AdminAnalyticsPage() {
       <div className="editorial-section bg-canvas">
         <div className="editorial-container max-w-xl">
           <p className="mono-label text-brass">Restricted</p>
-          <h1 className="mt-4 font-display text-[40px] text-ink">Analytics</h1>
+          <h1 className="mt-4 font-display text-[30px] leading-tight text-ink">Analytics</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-ink/70">
             {user
               ? "This account does not have administrator access."
@@ -443,7 +444,7 @@ function AdminAnalyticsPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mono-label text-brass">Atelier Telemetry</p>
-            <h1 className="mt-4 font-display text-[44px] leading-[1.05] text-ink lg:text-[60px]">
+            <h1 className="mt-4 font-display text-[28px] leading-tight text-ink lg:text-[34px]">
               Analytics
             </h1>
           </div>
@@ -485,9 +486,7 @@ function AdminAnalyticsPage() {
             <p className="mono-label text-ink/60">Reading telemetry...</p>
           ) : analyticsQuery.isError ? (
             <p className="mono-label text-ink">
-              {analyticsQuery.error instanceof Error
-                ? analyticsQuery.error.message
-                : "Could not load analytics."}
+              {errorMessage(analyticsQuery.error, "Could not load analytics.")}
             </p>
           ) : data ? (
             <Dashboard data={data} />

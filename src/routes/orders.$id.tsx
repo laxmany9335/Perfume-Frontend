@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/auth/RequireAuth";
-import { ApiError } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { formatPrice } from "@/lib/catalog";
 import { useSiteContent } from "@/lib/content";
 import {
@@ -35,7 +35,7 @@ import { getProductAsset } from "@/lib/media";
 
 export const Route = createFileRoute("/orders/$id")({
   head: () => ({
-    meta: [{ title: "Order — gameofperfumes" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Order — OGOFF Fragrance" }, { name: "robots", content: "noindex" }],
   }),
   component: OrderDetailGuard,
 });
@@ -182,7 +182,7 @@ function OrderDetailPage() {
     try {
       setOrder((await getOrder(id)) as OrderDetail);
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Could not load order.");
+      toast.error(errorMessage(err, "Could not load order."));
     } finally {
       setLoading(false);
     }
@@ -198,7 +198,7 @@ function OrderDetailPage() {
     try {
       await downloadInvoice(order.orderNumber);
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Could not download invoice.");
+      toast.error(errorMessage(err, "Could not download invoice."));
     } finally {
       setBusy("");
     }
@@ -234,7 +234,7 @@ function OrderDetailPage() {
       setReason("");
       await load();
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Could not update this order.");
+      toast.error(errorMessage(err, "Could not update this order."));
     } finally {
       setBusy("");
     }
@@ -321,7 +321,7 @@ function OrderDetailPage() {
 
         <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-[34px] leading-none text-ink sm:text-[44px]">
+            <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[30px]">
               Order details
             </h1>
             <p className="mono-label mt-3 text-ink/55">
@@ -525,7 +525,7 @@ function OrderDetailPage() {
                         >
                           {orderStatusLabel(step.status)}
                           {step.current && (
-                            <span className="mono-label ml-2 text-[9px] text-olive">Current</span>
+                            <span className="mono-label ml-2 text-[11px] text-olive">Current</span>
                           )}
                         </p>
                         {step.at && (

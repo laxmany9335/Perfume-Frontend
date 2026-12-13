@@ -103,11 +103,11 @@ export function TerritoryCard({
         </Link>
 
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          <span className="inline-flex items-center rounded-full border border-brass/50 bg-canvas/95 px-2.5 py-1 font-mono text-[9px] uppercase leading-none tracking-[0.1em] text-brass backdrop-blur">
+          <span className="inline-flex items-center rounded-full border border-brass/50 bg-canvas/95 px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-[0.05em] text-brass backdrop-blur">
             {territory.terrain_type}
           </span>
           {bestSeller && (
-            <span className="inline-flex items-center rounded-full bg-olive px-2.5 py-1 font-mono text-[9px] uppercase leading-none tracking-[0.1em] text-canvas">
+            <span className="inline-flex items-center rounded-full bg-olive px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-[0.05em] text-canvas">
               Bestseller
             </span>
           )}
@@ -131,7 +131,7 @@ export function TerritoryCard({
           />
         </motion.button>
 
-        <span className="pointer-events-none absolute bottom-2.5 left-3 inline-flex items-center gap-1 rounded-full bg-canvas/85 px-2 py-1 font-mono text-[9px] tracking-[0.08em] text-ink/60 backdrop-blur">
+        <span className="pointer-events-none absolute bottom-2.5 left-3 inline-flex items-center gap-1 rounded-full bg-canvas/85 px-2 py-1 font-mono text-[10px] tracking-[0.04em] text-ink/60 backdrop-blur">
           {territory.coordinates}
         </span>
       </div>
@@ -175,7 +175,7 @@ export function TerritoryCard({
             {savings > 0 && (
               <span className="rounded-md bg-sale/10 px-2 py-1 text-[10px] font-semibold leading-tight text-sale">
                 Save {formatPrice(savings)}
-                <span className="block text-[9px] font-normal opacity-80">on 100ml</span>
+                <span className="block text-[10px] font-normal opacity-80">on 100ml</span>
               </span>
             )}
           </div>

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
-import { ApiError } from "@/lib/api";
+import { errorMessage as formatError } from "@/lib/errors";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 
 export const Route = createFileRoute("/login")({
@@ -15,10 +15,10 @@ export const Route = createFileRoute("/login")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in — gameofperfumes" },
+      { title: "Sign in — OGOFF Fragrance" },
       {
         name: "description",
-        content: "Sign in to your gameofperfumes account with a password or a one-time code.",
+        content: "Sign in to your OGOFF Fragrance account with a password or a one-time code.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -29,9 +29,7 @@ export const Route = createFileRoute("/login")({
 type Tab = "password" | "otp";
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ApiError) return error.message;
-  if (error instanceof Error) return error.message;
-  return "Something went wrong. Please try again.";
+  return formatError(error, "Something went wrong. Please try again.");
 }
 
 function LoginPage() {

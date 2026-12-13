@@ -3,14 +3,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, Star } from "lucide-react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/auth/RequireAuth";
-import { ApiError } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { formatPrice } from "@/lib/catalog";
 import { orderStatusLabel, getMyOrders, type AdminOrder, type OrderItem } from "@/lib/commerce";
 import { getProductAsset } from "@/lib/media";
 
 export const Route = createFileRoute("/orders/")({
   head: () => ({
-    meta: [{ title: "My Orders — gameofperfumes" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "My Orders — OGOFF Fragrance" }, { name: "robots", content: "noindex" }],
   }),
   component: OrdersPageGuard,
 });
@@ -152,7 +152,7 @@ function OrdersPage() {
   useEffect(() => {
     getMyOrders()
       .then(setOrders)
-      .catch((err) => toast.error(err instanceof ApiError ? err.message : "Could not load orders."))
+      .catch((err) => toast.error(errorMessage(err, "Could not load orders.")))
       .finally(() => setLoading(false));
   }, []);
 
@@ -173,7 +173,7 @@ function OrdersPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mono-label text-brass">Account</p>
-            <h1 className="mt-2 font-display text-[40px] leading-none text-ink sm:text-[48px]">
+            <h1 className="mt-2 font-display text-[28px] leading-tight text-ink sm:text-[34px]">
               My Orders
             </h1>
           </div>

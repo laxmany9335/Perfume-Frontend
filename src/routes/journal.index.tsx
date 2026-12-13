@@ -11,17 +11,17 @@ export const Route = createFileRoute("/journal/")({
   },
   head: () => ({
     meta: [
-      { title: "Field Journal — gameofperfumes" },
+      { title: "Field Journal — OGOFF Fragrance" },
       {
         name: "description",
         content:
-          "Archival botanical specimens, monsoon harvest logs, and maceration notes from the gameofperfumes compounding room.",
+          "Archival botanical specimens, monsoon harvest logs, and maceration notes from the OGOFF Fragrance compounding room.",
       },
-      { property: "og:title", content: "Field Journal — gameofperfumes" },
+      { property: "og:title", content: "Field Journal — OGOFF Fragrance" },
       {
         property: "og:description",
         content:
-          "Archival botanical specimens, monsoon harvest logs, and maceration notes from the gameofperfumes compounding room.",
+          "Archival botanical specimens, monsoon harvest logs, and maceration notes from the OGOFF Fragrance compounding room.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,7 +44,7 @@ function JournalIndexPage() {
       <section className="border-b border-stone py-16 lg:py-24">
         <div className="editorial-container">
           <p className="mono-label text-brass">Atelier Ledger · Field Journal</p>
-          <h1 className="mt-4 font-display text-[48px] leading-[1.05] text-ink lg:text-[64px]">
+          <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
             Journal
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">

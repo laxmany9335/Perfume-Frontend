@@ -97,14 +97,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "gameofperfumes — Olfactory Cartography" },
+      { title: "OGOFF Fragrance — Olfactory Cartography" },
       {
         name: "description",
         content:
           "An independent perfume house mapping small-batch extraits as topographic territories.",
       },
-      { name: "author", content: "gameofperfumes" },
-      { property: "og:title", content: "gameofperfumes — Olfactory Cartography" },
+      { name: "author", content: "OGOFF Fragrance" },
+      { property: "og:title", content: "OGOFF Fragrance — Olfactory Cartography" },
       {
         property: "og:description",
         content:
@@ -122,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap",
       },
       {
         rel: "stylesheet",

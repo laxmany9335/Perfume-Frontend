@@ -150,7 +150,7 @@ export function SiteHeader() {
                 <span className="font-display text-[19px] font-light tracking-[-0.02em] text-ink">
                   {content.brand.name}
                 </span>
-                <span className="mono-label mt-1 text-[9px] text-brass">
+                <span className="mono-label mt-1 text-[11px] text-brass">
                   {content.brand.tagline}
                 </span>
               </span>
@@ -231,7 +231,7 @@ export function SiteHeader() {
                 {wishlistCount > 0 && (
                   <span
                     key={wishlistCount}
-                    className="animate-badge-pop absolute right-0 top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-brass px-1 text-[9px] font-semibold leading-4 text-canvas"
+                    className="animate-badge-pop absolute right-0 top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-brass px-1 text-[10px] font-semibold leading-4 text-canvas"
                   >
                     {wishlistCount}
                   </span>

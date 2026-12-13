@@ -12,6 +12,7 @@ import {
   type SupportTicket,
   type TicketCategory,
 } from "@/lib/commerce";
+import { errorMessage } from "@/lib/errors";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/support")({
   },
   head: () => ({
     meta: [
-      { title: "Support Center — gameofperfumes" },
+      { title: "Support Center — OGOFF Fragrance" },
       {
         name: "description",
         content:
@@ -103,7 +104,7 @@ function SupportPage() {
       setCreated(null);
     } catch (err) {
       setActiveTicket(null);
-      setLookupError(err instanceof Error ? err.message : "Could not find that ticket.");
+      setLookupError(errorMessage(err, "Could not find that ticket."));
     } finally {
       setLookupLoading(false);
     }
@@ -149,7 +150,7 @@ function SupportPage() {
       setSubject("");
       setDescription("");
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : "Could not raise the ticket.");
+      setFormError(errorMessage(err, "Could not raise the ticket."));
     } finally {
       setSubmitting(false);
     }
@@ -182,7 +183,7 @@ function SupportPage() {
       setActiveTicket(result.ticket);
       setReply("");
     } catch (err) {
-      setReplyError(err instanceof Error ? err.message : "Could not send your reply.");
+      setReplyError(errorMessage(err, "Could not send your reply."));
     } finally {
       setReplying(false);
     }
@@ -200,7 +201,7 @@ function SupportPage() {
     >
       <div className="editorial-container">
         <p className="mono-label text-brass">Concierge Desk</p>
-        <h1 className="mt-4 font-display text-[48px] leading-[1.05] text-ink lg:text-[64px]">
+        <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
           Support Center
         </h1>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">

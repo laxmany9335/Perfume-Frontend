@@ -23,13 +23,13 @@ export const Route = createFileRoute("/survey")({
   },
   head: () => ({
     meta: [
-      { title: "Find Your Terrain — gameofperfumes" },
+      { title: "Find Your Terrain — OGOFF Fragrance" },
       {
         name: "description",
         content:
           "Answer three olfactory survey questions to identify the territory that matches your climate and skin.",
       },
-      { property: "og:title", content: "Find Your Terrain — gameofperfumes" },
+      { property: "og:title", content: "Find Your Terrain — OGOFF Fragrance" },
       {
         property: "og:description",
         content:
@@ -125,7 +125,7 @@ function SurveyPage() {
               transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
               className="mt-12"
             >
-              <h1 className="font-display text-[36px] leading-[1.1] text-ink lg:text-[48px]">
+              <h1 className="font-display text-[26px] leading-tight text-ink lg:text-[32px]">
                 {currentStep.prompt}
               </h1>
               <p className="mt-3 text-[17px] text-ink/70">{currentStep.subtitle}</p>
@@ -190,7 +190,7 @@ function SurveyPage() {
 
                 <div className="lg:col-span-7">
                   <EditorialTag>{recommended.terrain_type} Match</EditorialTag>
-                  <h1 className="mt-4 font-display text-[40px] leading-[1.05] text-ink lg:text-[64px]">
+                  <h1 className="mt-4 font-display text-[28px] leading-tight text-ink lg:text-[36px]">
                     {recommended.name}
                   </h1>
                   <p className="mt-4 text-[17px] leading-[1.6] text-ink/75">{recommended.story}</p>

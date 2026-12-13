@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useMemo,
   useState,
@@ -13,6 +14,7 @@ import {
   AlertTriangle,
   BarChart3,
   ChevronDown,
+  FileText,
   Inbox,
   LayoutDashboard,
   Mail,
@@ -25,6 +27,7 @@ import {
   Star,
   Store,
   Trash2,
+  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
@@ -61,16 +64,20 @@ import {
   type TicketPriority,
   type TicketStatus,
 } from "@/lib/commerce";
+import { adminGetSubscribers, adminGetUsers } from "@/lib/admin";
+import { errorMessage } from "@/lib/errors";
 import { getProductAsset } from "@/lib/media";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
+import { AdminAlert } from "@/components/admin/AdminUI";
+import { ContentPanel, NewsletterPanel, UsersPanel } from "@/components/admin/AdminExtraPanels";
 import { RequireAdmin } from "@/components/auth/RequireAuth";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Studio — gameofperfumes" },
+      { title: "Admin Studio — OGOFF Fragrance" },
       { name: "description", content: "Manage products, orders, support, and reviews." },
       { name: "robots", content: "noindex" },
     ],
@@ -99,7 +106,8 @@ const TERRAINS: TerrainType[] = ["Coastal", "Woodland", "Mineral", "Floral"];
 
 const PRIORITIES: TicketPriority[] = ["low", "normal", "high", "urgent"];
 
-type AdminSection = "overview" | "products" | "orders" | "tickets" | "reviews";
+type AdminSection =
+  "overview" | "products" | "orders" | "tickets" | "reviews" | "content" | "users" | "newsletter";
 
 type Tone = "neutral" | "success" | "warning" | "danger" | "info";
 
@@ -145,7 +153,7 @@ function formatDateTime(value?: string | null): string {
 }
 
 function errorText(error: unknown, fallback: string): string {
-  return error instanceof Error && error.message ? error.message : fallback;
+  return errorMessage(error, fallback);
 }
 
 function paymentStatusLabel(status?: string | null): string {
@@ -668,6 +676,15 @@ function ProductForm({
         </button>
       </div>
 
+      {error && (
+        <AdminAlert
+          className="mt-4"
+          title="Could not save this product"
+          message={error}
+          onDismiss={() => setError("")}
+        />
+      )}
+
       <FormGroup title="Essentials" description="Shown at the top of the product card.">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <EditorialInput
@@ -921,12 +938,6 @@ function ProductForm({
         </label>
       </FormGroup>
 
-      {error && (
-        <p role="alert" className="mono-label mt-4 text-ink">
-          {error}
-        </p>
-      )}
-
       <div className="mt-6 flex flex-wrap gap-3">
         <EditorialButton type="submit" disabled={saving}>
           {saving ? "Saving..." : product ? "Save changes" : "Create product"}
@@ -1107,100 +1118,160 @@ function ProductsPanel({
         </div>
       )}
 
-      <div className="mt-5 overflow-x-auto border border-stone">
-        <table className="w-full min-w-[720px] border-collapse text-left">
-          <thead>
-            <tr className="border-b border-stone bg-canvas-alt">
-              <th className="mono-label px-4 py-3 text-ink/60">Product</th>
-              <th className="mono-label px-4 py-3 text-ink/60">Terrain</th>
-              <th className="mono-label px-4 py-3 text-ink/60">50ml</th>
-              <th className="mono-label px-4 py-3 text-ink/60">Status</th>
-              <th className="mono-label px-4 py-3 text-right text-ink/60">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {isLoading ? (
-              <tr>
-                <td colSpan={5} className="mono-label px-4 py-8 text-ink/60">
-                  Loading products...
-                </td>
-              </tr>
-            ) : isError ? (
-              <tr>
-                <td colSpan={5} className="mono-label px-4 py-8 text-ink">
-                  {errorText(error, "Could not load products.")}
-                </td>
-              </tr>
-            ) : filtered.length === 0 ? (
-              <tr>
-                <td colSpan={5} className="mono-label px-4 py-8 text-ink/60">
-                  {products.length === 0
-                    ? "No products yet. Create the first one."
-                    : "No products match these filters."}
-                </td>
-              </tr>
-            ) : (
-              filtered.map((product) => (
-                <tr key={product.id} className="border-b border-stone last:border-b-0">
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={
-                          getProductAsset({
-                            imageUrl: product.image_url,
-                            imageKey: product.image_key,
-                            alt: product.name,
-                            width: 160,
-                          }).src
-                        }
-                        alt=""
-                        loading="lazy"
-                        className="h-14 w-11 shrink-0 border border-stone bg-stone/40 object-cover"
-                      />
-                      <div>
-                        <p className="font-display text-[20px] leading-tight text-ink">
-                          {product.name}
-                        </p>
-                        <p className="mono-label text-ink/45">{product.slug}</p>
-                      </div>
+      {isLoading ? (
+        <p className="mono-label mt-5 text-ink/60">Loading products...</p>
+      ) : isError ? (
+        <AdminAlert
+          className="mt-5"
+          title="Could not load products"
+          message={errorText(error, "Could not load products.")}
+          onRetry={onRetry}
+        />
+      ) : filtered.length === 0 ? (
+        <div className="mt-5">
+          <EmptyState
+            title={products.length === 0 ? "No products yet" : "No products match these filters"}
+            description={
+              products.length === 0
+                ? "Create the first territory to open the Atelier."
+                : "Try a different search, terrain, or status."
+            }
+          />
+        </div>
+      ) : (
+        <>
+          <ul className="mt-5 space-y-3 lg:hidden">
+            {filtered.map((product) => (
+              <li key={product.id} className="border border-stone bg-canvas p-4">
+                <div className="flex items-start gap-3">
+                  <img
+                    src={
+                      getProductAsset({
+                        imageUrl: product.image_url,
+                        imageKey: product.image_key,
+                        alt: product.name,
+                        width: 160,
+                      }).src
+                    }
+                    alt=""
+                    loading="lazy"
+                    className="h-16 w-12 shrink-0 border border-stone bg-stone/40 object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-display text-[20px] leading-tight text-ink">
+                      {product.name}
+                    </p>
+                    <p className="truncate mono-label text-ink/45">{product.slug}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <span className="mono-label text-ink/70">{product.terrain_type}</span>
+                      <span className="mono-label text-ink/70">
+                        {formatPrice(product.price_50ml_cents)}
+                      </span>
                     </div>
-                  </td>
-                  <td className="mono-label px-4 py-3 text-ink/70">{product.terrain_type}</td>
-                  <td className="mono-label px-4 py-3 text-ink/70">
-                    {formatPrice(product.price_50ml_cents)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <PublishToggle product={product} onSaved={onRefresh} />
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center justify-end gap-4">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEditing(product);
-                          setFormOpen(true);
-                        }}
-                        className="inline-flex items-center gap-1 mono-label text-ink/70 transition-colors hover:text-ink"
-                      >
-                        <Pencil className="size-3.5" aria-hidden="true" />
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handleDelete(product)}
-                        className="inline-flex items-center gap-1 mono-label text-ink/45 transition-colors hover:text-sale"
-                      >
-                        <Trash2 className="size-3.5" aria-hidden="true" />
-                        Delete
-                      </button>
-                    </div>
-                  </td>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-stone/70 pt-3">
+                  <PublishToggle product={product} onSaved={onRefresh} />
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditing(product);
+                        setFormOpen(true);
+                      }}
+                      className="mono-label inline-flex items-center gap-1 text-ink/70 transition-colors hover:text-ink"
+                    >
+                      <Pencil className="size-3.5" aria-hidden="true" />
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDelete(product)}
+                      className="mono-label inline-flex items-center gap-1 text-ink/45 transition-colors hover:text-sale"
+                    >
+                      <Trash2 className="size-3.5" aria-hidden="true" />
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 hidden overflow-x-auto border border-stone lg:block">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-stone bg-canvas-alt">
+                  <th className="mono-label px-4 py-3 text-ink/60">Product</th>
+                  <th className="mono-label px-4 py-3 text-ink/60">Terrain</th>
+                  <th className="mono-label px-4 py-3 text-ink/60">50ml</th>
+                  <th className="mono-label px-4 py-3 text-ink/60">Status</th>
+                  <th className="mono-label px-4 py-3 text-right text-ink/60">Actions</th>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              </thead>
+              <tbody>
+                {filtered.map((product) => (
+                  <tr key={product.id} className="border-b border-stone last:border-b-0">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={
+                            getProductAsset({
+                              imageUrl: product.image_url,
+                              imageKey: product.image_key,
+                              alt: product.name,
+                              width: 160,
+                            }).src
+                          }
+                          alt=""
+                          loading="lazy"
+                          className="h-14 w-11 shrink-0 border border-stone bg-stone/40 object-cover"
+                        />
+                        <div>
+                          <p className="font-display text-[20px] leading-tight text-ink">
+                            {product.name}
+                          </p>
+                          <p className="mono-label text-ink/45">{product.slug}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="mono-label px-4 py-3 text-ink/70">{product.terrain_type}</td>
+                    <td className="mono-label px-4 py-3 text-ink/70">
+                      {formatPrice(product.price_50ml_cents)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <PublishToggle product={product} onSaved={onRefresh} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-4">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditing(product);
+                            setFormOpen(true);
+                          }}
+                          className="mono-label inline-flex items-center gap-1 text-ink/70 transition-colors hover:text-ink"
+                        >
+                          <Pencil className="size-3.5" aria-hidden="true" />
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(product)}
+                          className="mono-label inline-flex items-center gap-1 text-ink/45 transition-colors hover:text-sale"
+                        >
+                          <Trash2 className="size-3.5" aria-hidden="true" />
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -1590,7 +1661,12 @@ function OrdersPanel({
       {isLoading ? (
         <p className="mono-label mt-6 text-ink/60">Loading orders...</p>
       ) : isError ? (
-        <p className="mono-label mt-6 text-ink">{errorText(error, "Could not load orders.")}</p>
+        <AdminAlert
+          className="mt-5"
+          title="Could not load orders"
+          message={errorText(error, "Could not load orders.")}
+          onRetry={onRetry}
+        />
       ) : filtered.length === 0 ? (
         <div className="mt-5">
           <EmptyState
@@ -1889,7 +1965,12 @@ function TicketsPanel({
       {isLoading ? (
         <p className="mono-label mt-6 text-ink/60">Loading tickets...</p>
       ) : isError ? (
-        <p className="mono-label mt-6 text-ink">{errorText(error, "Could not load tickets.")}</p>
+        <AdminAlert
+          className="mt-5"
+          title="Could not load tickets"
+          message={errorText(error, "Could not load tickets.")}
+          onRetry={onRetry}
+        />
       ) : filtered.length === 0 ? (
         <div className="mt-5">
           <EmptyState
@@ -2083,7 +2164,12 @@ function ReviewsPanel({
       {isLoading ? (
         <p className="mono-label mt-6 text-ink/60">Loading reviews...</p>
       ) : isError ? (
-        <p className="mono-label mt-6 text-ink">{errorText(error, "Could not load reviews.")}</p>
+        <AdminAlert
+          className="mt-5"
+          title="Could not load reviews"
+          message={errorText(error, "Could not load reviews.")}
+          onRetry={onRetry}
+        />
       ) : filtered.length === 0 ? (
         <div className="mt-5">
           <EmptyState
@@ -2112,6 +2198,7 @@ function Overview({
   orders,
   reviews,
   tickets,
+  usersCount,
   go,
   onNewProduct,
 }: {
@@ -2120,6 +2207,7 @@ function Overview({
   orders: AdminOrder[];
   reviews: Review[];
   tickets: SupportTicket[];
+  usersCount: number;
   go: (section: AdminSection) => void;
   onNewProduct: () => void;
 }) {
@@ -2133,10 +2221,9 @@ function Overview({
     const status = reviewStatus(review);
     return status === "pending" || status === "flagged";
   });
-  const drafts = products.filter((product) => product.is_active === false);
   const recentOrders = [...orders]
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, 5);
+    .slice(0, 6);
   const overdueTickets = tickets.filter((ticket) => ticket.slaOverdue);
 
   return (
@@ -2144,28 +2231,22 @@ function Overview({
       <SectionIntro
         eyebrow="Overview"
         title="Today at the atelier"
-        description="A single view of revenue, fulfilment, support, and catalog health."
+        description="A single view of revenue, fulfilment, support, customers and catalog health."
         actions={
           <>
-            <Link
-              to="/atlas"
-              className="inline-flex h-10 items-center gap-2 border border-stone px-3 text-ink/70 transition-colors hover:border-ink hover:text-ink"
+            <button
+              type="button"
+              onClick={onNewProduct}
+              className="inline-flex h-10 items-center gap-2 bg-olive px-4 text-canvas transition-colors hover:bg-ink"
             >
-              <Store className="size-4" aria-hidden="true" />
-              <span className="mono-label">Storefront</span>
-            </Link>
-            <Link
-              to="/admin-analytics"
-              className="inline-flex h-10 items-center gap-2 border border-stone px-3 text-ink/70 transition-colors hover:border-ink hover:text-ink"
-            >
-              <BarChart3 className="size-4" aria-hidden="true" />
-              <span className="mono-label">Analytics</span>
-            </Link>
+              <Plus className="size-4" aria-hidden="true" />
+              <span className="mono-label">New product</span>
+            </button>
           </>
         }
       />
 
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         <StatCard
           label="Revenue"
           value={formatPrice(summary?.revenueCents ?? 0)}
@@ -2200,74 +2281,14 @@ function Overview({
           onClick={() => go("products")}
         />
         <StatCard
-          label="Drafts"
-          value={drafts.length}
-          hint="Not visible in the Atlas"
-          tone={drafts.length > 0 ? "warning" : "neutral"}
-          onClick={() => go("products")}
-        />
-        <StatCard
-          label="Reviews"
-          value={reviews.length}
-          hint="All time"
-          onClick={() => go("reviews")}
-        />
-        <StatCard
-          label="Tickets"
-          value={tickets.length}
-          hint="All time"
-          onClick={() => go("tickets")}
+          label="Customers"
+          value={usersCount}
+          hint="Registered accounts"
+          onClick={() => go("users")}
         />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="border border-stone bg-canvas p-5">
-          <div className="flex items-center justify-between">
-            <p className="mono-label text-brass">Quick actions</p>
-          </div>
-          <div className="mt-4 flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={onNewProduct}
-              className="inline-flex h-10 items-center justify-between border border-stone px-3 text-ink/75 transition-colors hover:border-ink hover:text-ink"
-            >
-              <span className="inline-flex items-center gap-2 mono-label">
-                <Plus className="size-4" aria-hidden="true" /> New product
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => go("orders")}
-              className="inline-flex h-10 items-center justify-between border border-stone px-3 text-ink/75 transition-colors hover:border-ink hover:text-ink"
-            >
-              <span className="inline-flex items-center gap-2 mono-label">
-                <ShoppingCart className="size-4" aria-hidden="true" /> Fulfil orders
-              </span>
-              <span className="mono-label text-ink/45">{openOrders.length}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => go("tickets")}
-              className="inline-flex h-10 items-center justify-between border border-stone px-3 text-ink/75 transition-colors hover:border-ink hover:text-ink"
-            >
-              <span className="inline-flex items-center gap-2 mono-label">
-                <Inbox className="size-4" aria-hidden="true" /> Support inbox
-              </span>
-              <span className="mono-label text-ink/45">{openTickets.length}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => go("reviews")}
-              className="inline-flex h-10 items-center justify-between border border-stone px-3 text-ink/75 transition-colors hover:border-ink hover:text-ink"
-            >
-              <span className="inline-flex items-center gap-2 mono-label">
-                <Star className="size-4" aria-hidden="true" /> Moderate reviews
-              </span>
-              <span className="mono-label text-ink/45">{pendingReviews.length}</span>
-            </button>
-          </div>
-        </div>
-
         <div className="border border-stone bg-canvas p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <p className="mono-label text-brass">Recent orders</p>
@@ -2289,7 +2310,7 @@ function Overview({
                   className="flex flex-wrap items-center justify-between gap-2 py-3"
                 >
                   <div>
-                    <p className="font-display text-[18px] leading-tight text-ink">
+                    <p className="text-[15px] font-medium leading-tight text-ink">
                       {order.orderNumber}
                     </p>
                     <p className="mono-label text-ink/50">
@@ -2305,30 +2326,18 @@ function Overview({
             </div>
           )}
         </div>
-      </div>
-
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="border border-stone bg-canvas p-5">
-          <p className="mono-label text-brass">Orders to fulfil</p>
-          {openOrders.length === 0 ? (
-            <p className="mono-label mt-4 text-ink/45">Everything is dispatched.</p>
-          ) : (
-            <ul className="mt-3 divide-y divide-stone">
-              {openOrders.slice(0, 5).map((order) => (
-                <li key={order.id} className="flex items-center justify-between gap-2 py-2.5">
-                  <div>
-                    <p className="text-[14px] text-ink">{order.orderNumber}</p>
-                    <p className="mono-label text-ink/45">{order.fullName}</p>
-                  </div>
-                  <Badge tone={orderTone(order.status)}>{orderStatusLabel(order.status)}</Badge>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
 
         <div className="border border-stone bg-canvas p-5">
-          <p className="mono-label text-brass">Support queue</p>
+          <div className="flex items-center justify-between">
+            <p className="mono-label text-brass">Support queue</p>
+            <button
+              type="button"
+              onClick={() => go("tickets")}
+              className="mono-label text-ink/55 transition-colors hover:text-ink"
+            >
+              View all →
+            </button>
+          </div>
           {openTickets.length === 0 ? (
             <p className="mono-label mt-4 text-ink/45">No open tickets.</p>
           ) : (
@@ -2353,12 +2362,20 @@ function Overview({
   );
 }
 
-const NAV: Array<{ key: AdminSection; label: string; icon: typeof LayoutDashboard }> = [
-  { key: "overview", label: "Overview", icon: LayoutDashboard },
-  { key: "products", label: "Products", icon: Package },
-  { key: "orders", label: "Orders", icon: ShoppingCart },
-  { key: "tickets", label: "Tickets", icon: Inbox },
-  { key: "reviews", label: "Reviews", icon: Star },
+const NAV: Array<{
+  key: AdminSection;
+  label: string;
+  icon: typeof LayoutDashboard;
+  group: string;
+}> = [
+  { key: "overview", label: "Overview", icon: LayoutDashboard, group: "Studio" },
+  { key: "products", label: "Products", icon: Package, group: "Commerce" },
+  { key: "orders", label: "Orders", icon: ShoppingCart, group: "Commerce" },
+  { key: "users", label: "Users", icon: Users, group: "Customers" },
+  { key: "newsletter", label: "Newsletter", icon: Mail, group: "Customers" },
+  { key: "content", label: "Content", icon: FileText, group: "Content" },
+  { key: "tickets", label: "Tickets", icon: Inbox, group: "Support" },
+  { key: "reviews", label: "Reviews", icon: Star, group: "Support" },
 ];
 
 function AdminPage() {
@@ -2392,6 +2409,16 @@ function AdminPage() {
     queryFn: adminGetTickets,
     enabled: isAdmin,
   });
+  const usersQuery = useQuery({
+    queryKey: ["admin", "users"],
+    queryFn: adminGetUsers,
+    enabled: isAdmin,
+  });
+  const subscribersQuery = useQuery({
+    queryKey: ["admin", "newsletter"],
+    queryFn: adminGetSubscribers,
+    enabled: isAdmin,
+  });
 
   const products = useMemo(() => productsQuery.data ?? [], [productsQuery.data]);
   const orders = useMemo(() => ordersQuery.data ?? [], [ordersQuery.data]);
@@ -2415,6 +2442,9 @@ function AdminPage() {
     orders: openOrders,
     tickets: openTickets,
     reviews: pendingReviews,
+    content: null,
+    users: usersQuery.data?.length ?? null,
+    newsletter: subscribersQuery.data?.length ?? null,
   };
 
   function refreshProducts() {
@@ -2458,7 +2488,7 @@ function AdminPage() {
       <div className="editorial-section bg-canvas">
         <div className="editorial-container max-w-xl">
           <p className="mono-label text-brass">Restricted</p>
-          <h1 className="mt-4 font-display text-[40px] text-ink">Admin Studio</h1>
+          <h1 className="mt-4 font-display text-[30px] leading-tight text-ink">Admin Studio</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-ink/70">
             {user
               ? "This account does not have administrator access."
@@ -2487,11 +2517,11 @@ function AdminPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mono-label text-brass">Atelier Console</p>
-            <h1 className="mt-3 font-display text-[42px] leading-[1.05] text-ink lg:text-[52px]">
+            <h1 className="mt-3 font-display text-[26px] leading-tight text-ink lg:text-[32px]">
               Admin Studio
             </h1>
             <p className="mt-2 text-[14px] text-ink/55">
-              Catalog, dispatch, support and reviews in one place.
+              Catalog, orders, customers and content in one place.
             </p>
           </div>
           <div className="flex flex-col items-start gap-2 sm:items-end">
@@ -2509,41 +2539,65 @@ function AdminPage() {
 
         <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[210px_1fr]">
           <nav aria-label="Admin sections" className="lg:sticky lg:top-24 lg:self-start">
-            <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
-              {NAV.map((item) => {
+            <ul className="flex flex-wrap gap-2 lg:flex-col">
+              {NAV.map((item, index) => {
                 const Icon = item.icon;
                 const active = section === item.key;
                 const count = counts[item.key];
+                const showGroup = index === 0 || NAV[index - 1]?.group !== item.group;
                 return (
-                  <li key={item.key} className="shrink-0 lg:shrink">
-                    <button
-                      type="button"
-                      onClick={() => setSection(item.key)}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "flex w-full items-center gap-2 whitespace-nowrap rounded-[2px] border px-3 py-2.5 text-left transition-colors",
-                        active
-                          ? "border-olive bg-olive text-canvas"
-                          : "border-stone text-ink/70 hover:border-ink hover:text-ink",
-                      )}
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                      <span className="mono-label">{item.label}</span>
-                      {count !== null && count > 0 && (
-                        <span
-                          className={cn(
-                            "ml-auto rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none",
-                            active ? "bg-canvas/20 text-canvas" : "bg-canvas-alt text-ink/60",
-                          )}
-                        >
-                          {count}
-                        </span>
-                      )}
-                    </button>
-                  </li>
+                  <Fragment key={item.key}>
+                    {showGroup && (
+                      <li className={cn("hidden shrink-0 lg:block", index > 0 && "pt-3")}>
+                        <p className="mono-label px-3 pb-1 text-ink/35">{item.group}</p>
+                      </li>
+                    )}
+                    <li className="shrink-0 lg:shrink">
+                      <button
+                        type="button"
+                        onClick={() => setSection(item.key)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex w-full items-center gap-2 whitespace-nowrap rounded-[2px] border px-3 py-2.5 text-left transition-colors",
+                          active
+                            ? "border-olive bg-olive text-canvas"
+                            : "border-stone text-ink/70 hover:border-ink hover:text-ink",
+                        )}
+                      >
+                        <Icon className="size-4" aria-hidden="true" />
+                        <span className="mono-label">{item.label}</span>
+                        {count !== null && count > 0 && (
+                          <span
+                            className={cn(
+                              "ml-auto rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none",
+                              active ? "bg-canvas/20 text-canvas" : "bg-canvas-alt text-ink/60",
+                            )}
+                          >
+                            {count}
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  </Fragment>
                 );
               })}
             </ul>
+            <div className="mt-4 flex gap-2">
+              <Link
+                to="/atlas"
+                className="inline-flex h-9 flex-1 items-center justify-center gap-2 border border-stone px-2 text-ink/60 transition-colors hover:border-ink hover:text-ink"
+              >
+                <Store className="size-4" aria-hidden="true" />
+                <span className="mono-label">Storefront</span>
+              </Link>
+              <Link
+                to="/admin-analytics"
+                className="inline-flex h-9 flex-1 items-center justify-center gap-2 border border-stone px-2 text-ink/60 transition-colors hover:border-ink hover:text-ink"
+              >
+                <BarChart3 className="size-4" aria-hidden="true" />
+                <span className="mono-label">Analytics</span>
+              </Link>
+            </div>
           </nav>
 
           <div className="min-w-0">
@@ -2554,6 +2608,7 @@ function AdminPage() {
                 orders={orders}
                 reviews={reviews}
                 tickets={tickets}
+                usersCount={usersQuery.data?.length ?? 0}
                 go={setSection}
                 onNewProduct={() => {
                   setSection("products");
@@ -2603,6 +2658,9 @@ function AdminPage() {
                 onRefresh={refreshReviews}
               />
             )}
+            {section === "content" && <ContentPanel />}
+            {section === "users" && <UsersPanel />}
+            {section === "newsletter" && <NewsletterPanel />}
           </div>
         </div>
       </div>

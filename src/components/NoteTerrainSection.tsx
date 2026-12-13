@@ -144,7 +144,7 @@ export function NoteTerrainSection({ territory }: { territory: Territory }) {
               <p className="mono-label text-brass">Section 03 · Note Terrain</p>
               <h2
                 id="note-terrain-heading"
-                className="mt-4 font-display text-[36px] leading-[1.08] text-ink lg:text-[48px]"
+                className="mt-4 font-display text-[28px] leading-tight text-ink lg:text-[34px]"
               >
                 Geological strata of {territory.name}.
               </h2>

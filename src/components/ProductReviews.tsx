@@ -8,6 +8,7 @@ import {
   type Review,
   type ReviewInput,
 } from "@/lib/commerce";
+import { errorMessage } from "@/lib/errors";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 
 function Stars({ rating, className = "" }: { rating: number; className?: string }) {
@@ -110,7 +111,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
       setSubmitted(true);
       await queryClient.invalidateQueries({ queryKey: ["reviews", slug] });
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : "Could not publish your review.");
+      setFormError(errorMessage(err, "Could not publish your review."));
     } finally {
       setSubmitting(false);
     }
@@ -122,13 +123,13 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone pb-6">
           <div>
             <p className="mono-label text-brass">Wearer Reports</p>
-            <h2 className="mt-3 font-display text-[36px] text-ink lg:text-[48px]">
+            <h2 className="mt-3 font-display text-[26px] text-ink lg:text-[32px]">
               Reviews of {productName}
             </h2>
           </div>
           <div className="text-left sm:text-right">
             <div className="flex items-center gap-2">
-              <span className="font-display text-[40px] leading-none text-ink">
+              <span className="font-display text-[34px] leading-none text-ink">
                 {summary ? summary.averageRating.toFixed(1) : "—"}
               </span>
               <div>
@@ -148,7 +149,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
               <p className="mono-label text-ink/60">Loading reviews...</p>
             ) : isError ? (
               <p className="mono-label text-ink/60">
-                {error instanceof Error ? error.message : "Could not load reviews."}
+                {errorMessage(error, "Could not load reviews.")}
               </p>
             ) : reviews.length === 0 ? (
               <div className="border border-stone bg-canvas p-8">

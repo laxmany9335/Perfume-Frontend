@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 import { getMyTickets, requestOtpCode, type SupportTicket } from "@/lib/commerce";
+import { errorMessage } from "@/lib/errors";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 import { AddressBook } from "@/components/AddressBook";
@@ -10,10 +11,10 @@ import { AddressBook } from "@/components/AddressBook";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "Account — gameofperfumes" },
+      { title: "Account — OGOFF Fragrance" },
       {
         name: "description",
-        content: "Manage your gameofperfumes account, addresses, and support tickets.",
+        content: "Manage your OGOFF Fragrance account, addresses, and support tickets.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -84,7 +85,7 @@ function AccountPage() {
       await login(trimmedEmail, password);
       setPassword("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not sign in.");
+      setError(errorMessage(err, "Could not sign in."));
     } finally {
       setSubmitting(false);
     }
@@ -104,7 +105,7 @@ function AccountPage() {
       setOtpStage("code");
       setOtpDevCode(result.code ?? "");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not send the code.");
+      setError(errorMessage(err, "Could not send the code."));
     } finally {
       setOtpSending(false);
     }
@@ -122,7 +123,7 @@ function AccountPage() {
       await loginWithOtp(email.trim(), otpCode.trim(), fullName);
       setOtpCode("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not verify the code.");
+      setError(errorMessage(err, "Could not verify the code."));
     } finally {
       setSubmitting(false);
     }
@@ -143,7 +144,7 @@ function AccountPage() {
     >
       <div className="editorial-container max-w-5xl">
         <p className="mono-label text-brass">Account Ledger</p>
-        <h1 className="mt-4 font-display text-[48px] leading-[1.05] text-ink lg:text-[64px]">
+        <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
           Account
         </h1>
 
@@ -177,7 +178,7 @@ function AccountPage() {
               {mode === "login" ? "Sign in to your ledger." : "Sign in without a password."}
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-              Manage your saved addresses and keep your gameofperfumes support notes in one place.
+              Manage your saved addresses and keep your OGOFF Fragrance support notes in one place.
             </p>
             <p className="mt-3 text-[15px] text-ink/70">
               New here?{" "}

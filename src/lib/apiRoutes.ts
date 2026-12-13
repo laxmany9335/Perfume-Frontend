@@ -155,6 +155,15 @@ export const API_ROUTES = {
     tickets: `${API}/admin/tickets`,
     ticket: (ticketNumber: string) => `${API}/admin/tickets/${enc(ticketNumber)}`,
     analytics: `${API}/admin/analytics`,
+    siteContent: `${API}/admin/site-content`,
+    contentJournal: `${API}/admin/content/journal`,
+    contentWornQuotes: `${API}/admin/content/worn-quotes`,
+    contentSurveySteps: `${API}/admin/content/survey-steps`,
+    contentFaqs: `${API}/admin/content/faqs`,
+    users: `${API}/admin/users`,
+    user: (id: string) => `${API}/admin/users/${enc(id)}`,
+    newsletter: `${API}/admin/newsletter`,
+    subscriber: (id: string) => `${API}/admin/newsletter/${enc(id)}`,
   },
 } as const;
 

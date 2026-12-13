@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
@@ -10,6 +10,7 @@ import { useSiteContent } from "@/lib/content";
 import { createPaymentOrder, verifyPayment } from "@/lib/commerce";
 import { submitOrder } from "@/lib/orders.functions";
 import { ApiError } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { computeSubtotalCents, useCartStore } from "@/store/cart";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
@@ -20,10 +21,10 @@ import type { SavedAddress } from "@/lib/commerce";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — gameofperfumes" },
+      { title: "Checkout — OGOFF Fragrance" },
       {
         name: "description",
-        content: "Complete your order for small-batch gameofperfumes extraits.",
+        content: "Complete your order for small-batch OGOFF Fragrance extraits.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -209,7 +210,7 @@ function CheckoutPage() {
         key: order.key_id,
         amount: order.amount,
         currency: order.currency,
-        name: "gameofperfumes",
+        name: "OGOFF Fragrance",
         description: `Order ${order.orderNumber}`,
         order_id: order.razorpay_order_id,
         prefill: { name: selectedAddress?.fullName ?? user?.fullName ?? "", email },
@@ -295,12 +296,7 @@ function CheckoutPage() {
         throw error;
       }
     } catch (err) {
-      const message =
-        err instanceof ApiError
-          ? err.message
-          : err instanceof Error
-            ? err.message
-            : "Could not place order.";
+      const message = errorMessage(err, "Could not place order.");
       setSubmitError(message);
       if (!(err instanceof Error && err.message.startsWith("Payment cancelled"))) {
         toast.error(message);
@@ -324,7 +320,7 @@ function CheckoutPage() {
         <div className="flex flex-col justify-between gap-8 border-b border-stone pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="mono-label text-brass">Secure Dispatch</p>
-            <h1 className="mt-4 font-display text-[48px] leading-[1.05] text-ink lg:text-[64px]">
+            <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
               Checkout
             </h1>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink/65">
@@ -445,7 +441,7 @@ function CheckoutPage() {
                   <span className="flex-1">
                     <span className="flex flex-wrap items-center gap-2 font-display text-[21px] text-ink">
                       Pay securely online
-                      <span className="border border-brass/60 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-brass">
+                      <span className="border border-brass/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-brass">
                         Recommended
                       </span>
                     </span>

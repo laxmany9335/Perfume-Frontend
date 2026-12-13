@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { formatPrice } from "@/lib/catalog";
 import { trackOrder, orderStatusLabel, type TrackedOrder } from "@/lib/commerce";
+import { errorMessage } from "@/lib/errors";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 
@@ -17,10 +18,10 @@ export const Route = createFileRoute("/track")({
   },
   head: () => ({
     meta: [
-      { title: "Track Order — gameofperfumes" },
+      { title: "Track Order — OGOFF Fragrance" },
       {
         name: "description",
-        content: "Follow your gameofperfumes dispatch from compounding room to doorstep.",
+        content: "Follow your OGOFF Fragrance dispatch from compounding room to doorstep.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -71,7 +72,7 @@ function TrackPage() {
       setResult(data);
     } catch (err) {
       setResult(null);
-      setError(err instanceof Error ? err.message : "Could not find that order.");
+      setError(errorMessage(err, "Could not find that order."));
     } finally {
       setLoading(false);
     }
@@ -111,7 +112,7 @@ function TrackPage() {
     >
       <div className="editorial-container">
         <p className="mono-label text-brass">Dispatch Tracking</p>
-        <h1 className="mt-4 font-display text-[48px] leading-[1.05] text-ink lg:text-[64px]">
+        <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
           Track Order
         </h1>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">
@@ -132,7 +133,7 @@ function TrackPage() {
                   label="Order Number"
                   value={orderNumber}
                   onChange={(e) => setOrderNumber(e.target.value)}
-                  placeholder="GOP-26-123456"
+                  placeholder="OGOFF-26-123456"
                   autoComplete="off"
                 />
                 <EditorialInput

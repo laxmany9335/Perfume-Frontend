@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
-import { ApiError } from "@/lib/api";
+import { errorMessage as formatError } from "@/lib/errors";
 import { EditorialButton, EditorialInput } from "@/components/EditorialPrimitives";
 
 export const Route = createFileRoute("/forgot-password")({
@@ -15,10 +15,10 @@ export const Route = createFileRoute("/forgot-password")({
   },
   head: () => ({
     meta: [
-      { title: "Reset password — gameofperfumes" },
+      { title: "Reset password — OGOFF Fragrance" },
       {
         name: "description",
-        content: "Reset your gameofperfumes password with a one-time code sent to your email.",
+        content: "Reset your OGOFF Fragrance password with a one-time code sent to your email.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -29,9 +29,7 @@ export const Route = createFileRoute("/forgot-password")({
 type Step = 1 | 2 | 3;
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ApiError) return error.message;
-  if (error instanceof Error) return error.message;
-  return "Something went wrong. Please try again.";
+  return formatError(error, "Something went wrong. Please try again.");
 }
 
 function passwordIssues(password: string): string[] {
