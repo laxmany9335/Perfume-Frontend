@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Heart, ShoppingBag, Truck } from "lucide-react";
+import { ArrowUpRight, Check, Heart, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import type { Territory } from "@/lib/catalog";
 import { bundleSavingsCents, formatPrice } from "@/lib/catalog";
@@ -77,7 +77,7 @@ export function TerritoryCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-xl border border-stone bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-brass/60 hover:shadow-lift",
+        "group relative flex h-full flex-col overflow-hidden rounded-sm border border-stone bg-canvas transition-all duration-500 hover:-translate-y-1 hover:border-brass/50 hover:shadow-lift",
         className,
       )}
     >
@@ -96,18 +96,18 @@ export function TerritoryCard({
               height={asset.height}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
+              className="size-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.06]"
             />
-            <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/5" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           </div>
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          <span className="inline-flex items-center rounded-full border border-brass/50 bg-canvas/95 px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-[0.05em] text-brass backdrop-blur">
+        <div className="pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 p-3">
+          <span className="bg-canvas/90 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-brass backdrop-blur">
             {territory.terrain_type}
           </span>
           {bestSeller && (
-            <span className="inline-flex items-center rounded-full bg-olive px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-[0.05em] text-canvas">
+            <span className="bg-ink/90 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-canvas backdrop-blur">
               Bestseller
             </span>
           )}
@@ -123,7 +123,7 @@ export function TerritoryCard({
               : `Save ${territory.name} to wishlist`
           }
           aria-pressed={wishlisted}
-          className="absolute right-2.5 top-2.5 inline-flex size-9 items-center justify-center rounded-full border border-stone/80 bg-canvas/90 text-ink/70 shadow-soft backdrop-blur transition-colors hover:text-sale"
+          className="absolute right-2.5 top-2.5 inline-flex size-9 items-center justify-center rounded-full border border-stone/70 bg-canvas/90 text-ink/70 shadow-soft backdrop-blur transition-colors hover:text-sale"
         >
           <Heart
             className={cn("size-4 transition-all", wishlisted && "scale-110 fill-sale text-sale")}
@@ -131,67 +131,66 @@ export function TerritoryCard({
           />
         </motion.button>
 
-        <span className="pointer-events-none absolute bottom-2.5 left-3 inline-flex items-center gap-1 rounded-full bg-canvas/85 px-2 py-1 font-mono text-[10px] tracking-[0.04em] text-ink/60 backdrop-blur">
+        <span className="pointer-events-none absolute bottom-2.5 left-3 text-[9px] uppercase tracking-[0.18em] text-canvas/85 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
           {territory.coordinates}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="mono-label text-ink/50">{territory.concentration}</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-1 text-[10px] font-semibold text-success">
-            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+          <span className="mono-label text-[10px] text-ink/45">{territory.concentration}</span>
+          <span className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-success">
+            <span className="size-1 rounded-full bg-success" aria-hidden="true" />
             In batch
           </span>
         </div>
 
-        <h3 className="mt-2 font-display text-[24px] leading-tight text-ink">
+        <h3 className="mt-2.5 font-display text-[25px] leading-[1.04] text-ink">
           <Link
             to="/atlas/$slug"
             params={{ slug: territory.slug }}
-            className="transition-colors hover:text-olive"
+            className="transition-colors hover:text-brass"
           >
             {territory.name}
           </Link>
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-ink/60">
+        <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-ink/55">
           {territory.one_liner}
         </p>
 
-        <div className="mt-auto pt-4">
-          <div className="flex items-end justify-between gap-2">
+        <div className="mt-auto pt-5">
+          <div className="flex items-end justify-between gap-3 border-t border-stone pt-4">
             <div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-[19px] font-semibold tracking-tight text-ink">
-                  {formatPrice(territory.price_50ml_cents)}
+              <p className="font-display text-[23px] leading-none text-ink">
+                {formatPrice(territory.price_50ml_cents)}
+                <span className="ml-1 font-sans text-[11px] tracking-[0.04em] text-ink/45">
+                  / 50ml
                 </span>
-                <span className="text-[12px] text-ink/45">/ 50ml</span>
-              </div>
-              <p className="text-[11px] text-ink/45">
+              </p>
+              <p className="mt-1 text-[11px] text-ink/45">
                 100ml · {formatPrice(territory.price_100ml_cents)}
               </p>
             </div>
             {savings > 0 && (
-              <span className="rounded-md bg-sale/10 px-2 py-1 text-[10px] font-semibold leading-tight text-sale">
+              <span className="text-right text-[10px] font-medium uppercase leading-tight tracking-[0.1em] text-sale">
                 Save {formatPrice(savings)}
-                <span className="block text-[10px] font-normal opacity-80">on 100ml</span>
+                <span className="mt-0.5 block text-[10px] font-normal normal-case tracking-normal text-ink/40">
+                  on 100ml
+                </span>
               </span>
             )}
           </div>
 
-          <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-success">
-            <Truck className="size-3.5" aria-hidden="true" />
-            Free delivery over ₹180
-          </p>
-
-          <div className="mt-3 flex items-stretch gap-2">
+          <div className="mt-4 flex items-stretch gap-2">
             <button
               type="button"
               onClick={quickAdd}
               className={cn(
-                "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.08em] transition-colors",
-                added ? "bg-success text-success-foreground" : "bg-olive text-canvas hover:bg-ink",
+                "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-sm border text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-300",
+                added
+                  ? "border-success bg-success text-success-foreground"
+                  : "border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-canvas",
               )}
             >
               {added ? (
@@ -208,7 +207,7 @@ export function TerritoryCard({
               to="/atlas/$slug"
               params={{ slug: territory.slug }}
               aria-label={`View ${territory.name} details`}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-stone text-ink/70 transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
+              className="inline-flex size-11 items-center justify-center rounded-sm border border-stone text-ink/70 transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
             >
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>

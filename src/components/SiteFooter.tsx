@@ -74,7 +74,7 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <Link
               to="/"
-              className="font-display text-[30px] font-light tracking-[-0.02em] text-canvas transition-colors hover:text-brass"
+              className="font-display text-[38px] font-normal tracking-[-0.01em] text-canvas transition-colors hover:text-brass"
             >
               {brand.name}
             </Link>
@@ -99,12 +99,12 @@ export function SiteFooter() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@domain.com"
-                  className="h-11 flex-1 rounded-lg border border-canvas/20 bg-canvas/5 px-4 font-sans text-[14px] text-canvas placeholder:text-canvas/40 transition-colors focus:border-brass focus:bg-canvas/10 focus:outline-none"
+                  className="h-11 flex-1 rounded-sm border border-canvas/20 bg-canvas/5 px-4 font-sans text-[14px] text-canvas placeholder:text-canvas/40 transition-colors focus:border-brass focus:bg-canvas/10 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="group inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-olive px-5 font-mono text-[11px] uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-canvas hover:text-ink disabled:opacity-50"
+                  className="group inline-flex h-11 items-center justify-center gap-1.5 rounded-sm bg-olive px-5 text-[10px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors hover:bg-canvas hover:text-ink disabled:opacity-50"
                 >
                   {status === "submitting" ? "Recording…" : footer.subscribeLabel}
                   <ArrowRight

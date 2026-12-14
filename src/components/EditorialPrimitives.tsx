@@ -18,7 +18,7 @@ export function EditorialButton({
     <button
       type={type}
       className={cn(
-        "inline-flex h-12 items-center justify-center gap-2 rounded-md px-8 font-mono text-[12px] uppercase tracking-[0.08em] shadow-soft transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex h-12 items-center justify-center gap-2 rounded-sm px-8 text-[11px] font-medium uppercase tracking-[0.16em] shadow-soft transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50",
         variant === "primary"
           ? "bg-olive text-canvas hover:bg-ink"
           : "border border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas",
@@ -44,7 +44,7 @@ export function EditorialInput({ label, error, id, className, ...props }: Editor
       <input
         id={id}
         className={cn(
-          "h-12 w-full rounded-md border border-transparent bg-stone px-4 font-sans text-[15px] text-ink placeholder:text-ink/50 transition-colors duration-200 focus:border-olive focus:outline-none",
+          "h-12 w-full rounded-sm border border-transparent bg-stone px-4 font-sans text-[15px] text-ink placeholder:text-ink/50 transition-colors duration-200 focus:border-olive focus:outline-none",
           error && "border-ink",
           className,
         )}

@@ -86,6 +86,68 @@ const TRUST_ICONS: Record<SiteTrustItem["icon"], typeof Truck> = {
   shield: ShieldCheck,
 };
 
+function BatchSeal({ className = "" }: { className?: string }) {
+  return (
+    <div
+      className={`pointer-events-none select-none rounded-full bg-canvas/90 shadow-soft backdrop-blur-sm ${className}`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 120 120" className="size-full" fill="none">
+        <defs>
+          <path
+            id="seal-ring"
+            d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
+          />
+        </defs>
+        <circle cx="60" cy="60" r="58" stroke="var(--brass)" strokeWidth="0.9" />
+        <circle
+          cx="60"
+          cy="60"
+          r="51"
+          stroke="var(--stone)"
+          strokeWidth="0.6"
+          strokeDasharray="1.5 3"
+        />
+        <g className="animate-spin-slow" style={{ transformOrigin: "60px 60px" }}>
+          <text
+            fill="var(--brass)"
+            fontSize="8.4"
+            fontFamily="Jost, sans-serif"
+            letterSpacing="2.4"
+          >
+            <textPath href="#seal-ring" startOffset="0%">
+              SMALL-BATCH EXTRAIT · PUNE ATELIER ·
+            </textPath>
+          </text>
+        </g>
+        <text
+          x="60"
+          y="57"
+          textAnchor="middle"
+          fill="var(--ink)"
+          fontSize="15"
+          fontFamily="'Cormorant Garamond', serif"
+          letterSpacing="0.5"
+        >
+          EST.
+        </text>
+        <text
+          x="60"
+          y="71"
+          textAnchor="middle"
+          fill="var(--ink)"
+          fontSize="9"
+          fontFamily="Jost, sans-serif"
+          letterSpacing="2"
+          opacity="0.75"
+        >
+          2019
+        </text>
+      </svg>
+    </div>
+  );
+}
+
 function useMidnightCountdown() {
   const [left, setLeft] = useState<{ h: string; m: string; s: string } | null>(null);
   useEffect(() => {
@@ -135,12 +197,24 @@ function HomePage() {
   });
   const dealSavings = bundleSavingsCents(deal);
 
+  const headlineWords = hero.headline.trim().split(/\s+/);
+  const accentCount = headlineWords.length > 3 ? 2 : 0;
+  const accentHeadline = headlineWords.slice(headlineWords.length - accentCount).join(" ");
+  const leadHeadline =
+    accentCount > 0
+      ? `${headlineWords.slice(0, headlineWords.length - accentCount).join(" ")} `
+      : hero.headline;
+
   return (
     <motion.div variants={pageTransitionVariants} initial="initial" animate="animate" exit="exit">
       {/* Hero */}
       <section className="gold-sheen relative overflow-hidden bg-canvas">
         <HeroTopoField seed={1852} />
-        <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-14 py-16 lg:grid-cols-12 lg:gap-12 lg:py-28">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/40 to-transparent"
+          aria-hidden="true"
+        />
+        <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-16 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24 xl:py-28">
           <motion.div
             variants={heroCopyVariants}
             initial="hidden"
@@ -148,32 +222,35 @@ function HomePage() {
             className="lg:col-span-6"
           >
             <motion.div variants={heroItemVariants} className="flex flex-wrap items-center gap-3">
-              <span className="h-px w-10 bg-brass" aria-hidden="true" />
-              <span className="mono-label text-brass">{hero.badgePrefix}</span>
+              <span className="h-px w-12 bg-brass" aria-hidden="true" />
+              <span className="eyebrow">{hero.badgePrefix}</span>
               <span className="mono-label text-ink/40">· {featuredTerrain.batch_number}</span>
             </motion.div>
 
             <motion.h1
               variants={heroItemVariants}
-              className="mt-7 max-w-2xl font-display text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink"
+              className="mt-8 max-w-[15ch] font-display text-[clamp(2.85rem,5.7vw,4.75rem)] font-normal leading-[0.98] tracking-[-0.015em] text-ink"
             >
-              {hero.headline}
+              {leadHeadline}
+              {accentHeadline && (
+                <span className="italic text-brass">{accentHeadline}</span>
+              )}
             </motion.h1>
 
             <motion.p
               variants={heroItemVariants}
-              className="mt-7 max-w-md text-[16px] leading-[1.8] text-ink/65 sm:text-[17px]"
+              className="mt-7 max-w-md text-[16px] leading-[1.85] text-ink/65 sm:text-[17px]"
             >
               {hero.subhead}
             </motion.p>
 
             <motion.div
               variants={heroItemVariants}
-              className="mt-9 flex flex-wrap items-center gap-3"
+              className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4"
             >
               <Link
                 to={siteRoute(hero.primaryCta.to)}
-                className="group inline-flex h-12 items-center justify-center gap-2 bg-olive px-8 font-sans text-[12px] font-medium uppercase tracking-[0.08em] text-canvas transition-colors duration-200 hover:bg-ink"
+                className="group inline-flex h-13 items-center justify-center gap-3 bg-ink px-8 text-[11px] font-medium uppercase tracking-[0.18em] text-canvas transition-colors duration-300 hover:bg-olive"
               >
                 {hero.primaryCta.label}
                 <ArrowRight
@@ -183,7 +260,7 @@ function HomePage() {
               </Link>
               <Link
                 to={siteRoute(hero.secondaryCta.to)}
-                className="inline-flex h-12 items-center justify-center border border-ink/20 px-7 font-sans text-[12px] font-medium uppercase tracking-[0.08em] text-ink transition-colors duration-200 hover:border-brass hover:text-brass"
+                className="brass-underline-link mono-label text-ink/80 transition-colors duration-200 hover:text-brass"
               >
                 {hero.secondaryCta.label}
               </Link>
@@ -198,7 +275,9 @@ function HomePage() {
                   key={label}
                   className="flex-1 border-r border-stone/70 pr-4 last:border-r-0 last:pr-0"
                 >
-                  <dt className="font-display text-[30px] leading-none text-ink">{value}</dt>
+                  <dt className="font-display text-[34px] font-normal leading-none text-ink">
+                    {value}
+                  </dt>
                   <dd className="mono-label mt-2 text-ink/50">{label}</dd>
                 </div>
               ))}
@@ -207,42 +286,42 @@ function HomePage() {
 
           {/* Hero visual */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE_EDITORIAL, delay: 0.15 }}
+            transition={{ duration: 0.9, ease: EASE_EDITORIAL, delay: 0.15 }}
             className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none"
           >
-            <div className="relative mx-auto w-full max-w-[460px]">
-              <div
-                className="pointer-events-none absolute -inset-3 border border-brass/25"
-                aria-hidden="true"
-              />
-              <div className="editorial-grain relative overflow-hidden border border-stone bg-canvas-alt shadow-lift">
-                <img
-                  src={heroAsset.src}
-                  alt={heroAsset.alt}
-                  width={heroAsset.width}
-                  height={heroAsset.height}
-                  fetchPriority="high"
-                  className="aspect-[4/5] size-full object-cover"
-                />
+            <div className="relative mx-auto w-full max-w-[440px] lg:ml-auto lg:mr-0">
+              <div className="luxe-frame shadow-lift">
+                <div className="editorial-grain relative overflow-hidden">
+                  <img
+                    src={heroAsset.src}
+                    alt={heroAsset.alt}
+                    width={heroAsset.width}
+                    height={heroAsset.height}
+                    fetchPriority="high"
+                    className="aspect-[4/5] size-full object-cover"
+                  />
+                </div>
               </div>
 
-              <div className="mt-5 flex items-end justify-between gap-4 border-b border-stone pb-5">
+              <BatchSeal className="absolute -left-7 -top-7 size-[104px] sm:-left-9 sm:-top-9 sm:size-[120px]" />
+
+              <div className="mt-6 flex items-end justify-between gap-4 border-b border-stone pb-5">
                 <div>
-                  <p className="mono-label text-brass">{hero.featuredLabel}</p>
-                  <p className="mt-1.5 font-display text-[26px] leading-tight text-ink">
+                  <p className="eyebrow">{hero.featuredLabel}</p>
+                  <p className="mt-2 font-display text-[30px] leading-none text-ink">
                     {featuredTerrain.name}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[15px] font-medium text-ink">
+                  <p className="font-display text-[20px] leading-none text-ink">
                     {formatPrice(featuredTerrain.price_50ml_cents)}
                   </p>
                   <Link
                     to="/atlas/$slug"
                     params={{ slug: featuredTerrain.slug }}
-                    className="mono-label mt-1 inline-flex items-center gap-1 text-brass transition-colors hover:text-ink"
+                    className="brass-underline-link mono-label mt-2 ml-auto text-brass transition-colors hover:text-ink"
                   >
                     {hero.shopLabel} <ChevronRight className="size-3" aria-hidden="true" />
                   </Link>
@@ -268,13 +347,13 @@ function HomePage() {
         aria-labelledby="shop-category-heading"
         className="border-y border-stone bg-canvas-alt"
       >
-        <div className="editorial-container py-10 lg:py-14">
+        <div className="editorial-container py-12 lg:py-16">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="mono-label text-brass">{categoryRail.eyebrow}</p>
+              <p className="eyebrow">{categoryRail.eyebrow}</p>
               <h2
                 id="shop-category-heading"
-                className="mt-2 font-display text-[28px] leading-tight text-ink lg:text-[36px]"
+                className="mt-3 font-display text-[34px] font-normal leading-[1.04] text-ink lg:text-[46px]"
               >
                 {categoryRail.heading}
               </h2>
@@ -289,7 +368,7 @@ function HomePage() {
             initial="hidden"
             whileInView="visible"
             viewport={EDITORIAL_VIEWPORT}
-            className="no-scrollbar mt-7 flex snap-x gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-5"
+            className="no-scrollbar mt-9 flex snap-x gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-5"
           >
             {content.terrainTypes.map((terrain) => {
               const Icon = TERRAIN_ICONS[terrain];
@@ -299,17 +378,17 @@ function HomePage() {
                   <Link
                     to="/atlas"
                     search={{ terrain }}
-                    className="group flex h-full min-w-[190px] flex-col gap-3 rounded-xl border border-stone bg-canvas p-4 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-lift sm:min-w-0"
+                    className="group flex h-full min-w-[190px] flex-col justify-between gap-7 rounded-sm border border-stone bg-canvas p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brass/60 hover:shadow-lift sm:min-w-0"
                   >
-                    <span className="inline-flex size-11 items-center justify-center rounded-full bg-canvas-alt text-olive transition-colors group-hover:bg-olive group-hover:text-canvas">
+                    <span className="inline-flex size-12 items-center justify-center rounded-full border border-stone text-olive transition-colors duration-300 group-hover:border-brass group-hover:bg-brass/5 group-hover:text-brass">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="flex items-center justify-between font-display text-[20px] text-ink">
+                      <p className="flex items-center justify-between gap-2 font-display text-[23px] leading-none text-ink">
                         {content.terrainMeta[terrain].label}
                         <span className="mono-label text-[10px] text-ink/40">{count}</span>
                       </p>
-                      <p className="mt-0.5 text-[12px] leading-snug text-ink/55">
+                      <p className="mt-2 text-[12px] leading-snug text-ink/55">
                         {content.terrainMeta[terrain].tagline}
                       </p>
                     </div>
@@ -321,20 +400,20 @@ function HomePage() {
             <motion.div variants={cardRevealVariants} className="shrink-0">
               <Link
                 to={siteRoute(categoryRail.discoverySet.to)}
-                className="group flex h-full min-w-[190px] flex-col gap-3 rounded-xl border border-brass/40 bg-ink p-4 text-canvas transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:min-w-0"
+                className="group flex h-full min-w-[190px] flex-col justify-between gap-7 rounded-sm border border-brass/40 bg-ink p-5 text-canvas transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:min-w-0"
               >
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-brass/20 text-brass">
+                <span className="inline-flex size-12 items-center justify-center rounded-full border border-brass/40 bg-brass/10 text-brass">
                   <Gift className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="flex items-center justify-between font-display text-[20px]">
+                  <p className="flex items-center justify-between gap-2 font-display text-[23px] leading-none">
                     {categoryRail.discoverySet.label}
                     <ChevronRight
                       className="size-4 text-brass transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </p>
-                  <p className="mt-0.5 text-[12px] leading-snug text-canvas/60">
+                  <p className="mt-2 text-[12px] leading-snug text-canvas/60">
                     {categoryRail.discoverySet.tagline}
                   </p>
                 </div>
@@ -346,37 +425,40 @@ function HomePage() {
 
       {/* Deal of the day */}
       <section aria-labelledby="deal-heading" className="bg-canvas">
-        <div className="editorial-container py-12 lg:py-16">
+        <div className="editorial-container py-14 lg:py-20">
           <motion.div
             variants={revealVariants}
             initial="hidden"
             whileInView="visible"
             viewport={EDITORIAL_VIEWPORT}
-            className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl bg-ink p-6 text-canvas sm:p-10 lg:grid-cols-12 lg:gap-6"
+            className="relative grid grid-cols-1 items-center gap-10 overflow-hidden rounded-sm bg-ink p-7 text-canvas sm:p-11 lg:grid-cols-12 lg:gap-6"
           >
             <div className="pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true">
               <div className="animate-shine absolute inset-y-0 w-1/3 bg-canvas/60 blur-2xl" />
             </div>
 
             <div className="relative z-10 lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sale px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sale-foreground">
+              <span className="inline-flex items-center gap-2 border border-brass/40 bg-brass/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-brass">
                 <Sparkles className="size-3" aria-hidden="true" /> {dealCopy.badge}
               </span>
               <h2
                 id="deal-heading"
-                className="mt-4 max-w-xl font-display text-[26px] leading-[1.1] text-canvas sm:text-[34px]"
+                className="mt-5 max-w-xl font-display text-[34px] font-normal leading-[1.02] text-canvas sm:text-[46px]"
               >
-                {deal.name}, {deal.terrain_type.toLowerCase()} {dealCopy.headlineSuffix}
+                {deal.name},{" "}
+                <span className="italic text-brass">
+                  {deal.terrain_type.toLowerCase()} {dealCopy.headlineSuffix}
+                </span>
               </h2>
-              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-canvas/65">
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-canvas/65">
                 {deal.one_liner}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-end gap-5">
+              <div className="mt-7 flex flex-wrap items-end gap-6">
                 <div>
                   <p className="mono-label text-canvas/50">{dealCopy.unitLabel}</p>
                   <p className="mt-1 flex items-baseline gap-2">
-                    <span className="font-display text-[34px] leading-none text-canvas">
+                    <span className="font-display text-[42px] font-normal leading-none text-canvas">
                       {formatPrice(deal.price_50ml_cents)}
                     </span>
                     {dealSavings > 0 && (
@@ -388,7 +470,7 @@ function HomePage() {
                 </div>
 
                 <div>
-                  <p className="mono-label mb-1 text-brass">{dealCopy.endsInLabel}</p>
+                  <p className="mono-label mb-1.5 text-brass">{dealCopy.endsInLabel}</p>
                   <div className="flex items-center gap-1.5" aria-live="polite">
                     {[
                       [countdown?.h ?? "--", "H"],
@@ -397,12 +479,12 @@ function HomePage() {
                     ].map(([value, unit]) => (
                       <span
                         key={unit}
-                        className="flex min-w-[42px] flex-col items-center rounded-md bg-canvas/10 px-2 py-1 text-canvas"
+                        className="flex min-w-[46px] flex-col items-center rounded-sm border border-canvas/15 bg-canvas/[0.06] px-2 py-1.5 text-canvas"
                       >
-                        <span className="font-mono text-[16px] font-medium tabular-nums">
+                        <span className="font-mono text-[17px] font-medium tabular-nums leading-none">
                           {value}
                         </span>
-                        <span className="text-[10px] uppercase tracking-widest text-canvas/55">
+                        <span className="mt-1 text-[9px] uppercase tracking-[0.18em] text-canvas/50">
                           {unit}
                         </span>
                       </span>
@@ -411,11 +493,11 @@ function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/atlas/$slug"
                   params={{ slug: deal.slug }}
-                  className="group inline-flex h-11 items-center gap-2 rounded-lg bg-canvas px-6 font-mono text-[11px] uppercase tracking-[0.1em] text-ink transition-colors hover:bg-brass hover:text-ink"
+                  className="group inline-flex h-12 items-center gap-2 rounded-sm bg-canvas px-7 text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-brass"
                 >
                   {dealCopy.primaryCta}
                   <ArrowRight
@@ -425,7 +507,7 @@ function HomePage() {
                 </Link>
                 <Link
                   to="/atlas"
-                  className="inline-flex h-11 items-center rounded-lg border border-canvas/30 px-6 font-mono text-[11px] uppercase tracking-[0.1em] text-canvas transition-colors hover:border-canvas hover:bg-canvas/10"
+                  className="inline-flex h-12 items-center rounded-sm border border-canvas/30 px-7 text-[11px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors hover:border-canvas hover:bg-canvas/10"
                 >
                   {dealCopy.secondaryCta}
                 </Link>
@@ -433,14 +515,14 @@ function HomePage() {
             </div>
 
             <div className="relative z-10 lg:col-span-5">
-              <div className="editorial-grain ml-auto w-full max-w-[300px] overflow-hidden rounded-xl border border-canvas/15">
+              <div className="editorial-grain ml-auto w-full max-w-[320px] overflow-hidden rounded-sm border border-canvas/15 p-2">
                 <img
                   src={dealAsset.src}
                   alt={dealAsset.alt}
                   width={dealAsset.width}
                   height={dealAsset.height}
                   loading="lazy"
-                  className="aspect-[4/5] size-full object-cover"
+                  className="aspect-[4/5] size-full rounded-[2px] object-cover"
                 />
               </div>
             </div>
@@ -453,12 +535,12 @@ function HomePage() {
         <div className="editorial-container pb-14 lg:pb-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mono-label text-brass">
+              <p className="eyebrow">
                 {hero.collectionEyebrow} · {territories.length} territories
               </p>
               <h2
                 id="bestsellers-heading"
-                className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]"
+                className="mt-3 font-display text-[32px] font-normal leading-[1.04] text-ink lg:text-[44px]"
               >
                 {hero.collectionHeading}
               </h2>
@@ -486,17 +568,20 @@ function HomePage() {
 
       {/* Trust strip */}
       <section className="border-y border-stone bg-canvas-alt">
-        <div className="editorial-container grid grid-cols-2 gap-4 py-8 sm:grid-cols-4 lg:py-10">
+        <div className="editorial-container grid grid-cols-2 divide-x divide-stone/70 py-9 sm:grid-cols-4 lg:py-11">
           {content.trustItems.map(({ icon, title, detail }) => {
             const Icon = TRUST_ICONS[icon];
             return (
-              <div key={title} className="flex items-start gap-3">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas text-olive">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
+              <div
+                key={title}
+                className="flex items-start gap-3 px-4 first:pl-0 last:pr-0 sm:px-5"
+              >
+                <Icon className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden="true" />
                 <div>
-                  <p className="text-[14px] font-semibold text-ink">{title}</p>
-                  <p className="text-[12px] leading-snug text-ink/55">{detail}</p>
+                  <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
+                    {title}
+                  </p>
+                  <p className="mt-1 text-[12px] leading-snug text-ink/55">{detail}</p>
                 </div>
               </div>
             );
@@ -532,10 +617,10 @@ function HomePage() {
               viewport={EDITORIAL_VIEWPORT}
               className="lg:col-span-6 lg:pl-8"
             >
-              <p className="mono-label text-brass">{fieldNotes.eyebrow}</p>
+              <p className="eyebrow">{fieldNotes.eyebrow}</p>
               <blockquote
                 id="field-notes-heading"
-                className="mt-5 font-display text-[22px] font-light leading-[1.3] text-ink lg:text-[30px]"
+                className="mt-6 font-display text-[26px] font-normal italic leading-[1.28] text-ink lg:text-[40px]"
               >
                 “{leadJournal?.pull_quote ?? fieldNotes.defaultQuote}”
               </blockquote>
@@ -561,10 +646,10 @@ function HomePage() {
       >
         <div className="editorial-container mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mono-label text-ink/55">{wornBy.eyebrow}</p>
+            <p className="eyebrow">{wornBy.eyebrow}</p>
             <h2
               id="worn-by-heading"
-              className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]"
+              className="mt-3 font-display text-[32px] font-normal leading-[1.04] text-ink lg:text-[44px]"
             >
               {wornBy.heading}
             </h2>
@@ -631,10 +716,10 @@ function HomePage() {
               viewport={EDITORIAL_VIEWPORT}
               className="lg:col-span-6 lg:pl-8"
             >
-              <p className="mono-label text-brass">{surveyCta.eyebrow}</p>
+              <p className="eyebrow">{surveyCta.eyebrow}</p>
               <h2
                 id="survey-cta-heading"
-                className="mt-3 font-display text-[26px] leading-tight text-ink lg:text-[32px]"
+                className="mt-4 font-display text-[34px] font-normal leading-[1.04] text-ink lg:text-[46px]"
               >
                 {surveyCta.heading}
               </h2>
@@ -671,10 +756,10 @@ function HomePage() {
         <div className="editorial-container">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="mono-label text-brass">{journal.eyebrow}</p>
+              <p className="eyebrow">{journal.eyebrow}</p>
               <h2
                 id="journal-heading"
-                className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]"
+                className="mt-3 font-display text-[32px] font-normal leading-[1.04] text-ink lg:text-[44px]"
               >
                 {journal.heading}
               </h2>

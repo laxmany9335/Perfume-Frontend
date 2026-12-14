@@ -30,9 +30,10 @@
  */
 
 @theme inline {
-  --font-display: "Roboto", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-sans: "Roboto", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display:
+    "Cormorant Garamond", "Times New Roman", Georgia, "Playfair Display", serif;
+  --font-sans: "Jost", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Jost", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --radius-none: 0px;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -174,8 +175,10 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
@@ -184,10 +187,15 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.008em;
     font-optical-sizing: auto;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 400;
+    letter-spacing: -0.012em;
   }
 
   p {
@@ -326,9 +334,35 @@
   font-family: var(--font-sans) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
-  line-height: 1.45 !important;
-  letter-spacing: 0.01em !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.08em !important;
   text-transform: none !important;
+}
+
+/* Small tracked uppercase kicker used above section headings. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* Double hairline frame for hero and feature imagery. */
+@utility luxe-frame {
+  position: relative;
+  padding: 10px;
+  border: 1px solid color-mix(in oklch, var(--brass) 40%, var(--stone));
+  background: color-mix(in oklch, var(--canvas) 88%, var(--gold-soft) 12%);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid color-mix(in oklch, var(--brass) 22%, transparent);
+    pointer-events: none;
+  }
 }
 
 @utility no-scrollbar {
@@ -555,6 +589,18 @@
   animation-play-state: paused;
 }
 
+/* Slow orbital rotation for cartographic seals and stamps. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 42s linear infinite;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -568,7 +614,8 @@
   .animate-badge-pop,
   .animate-pulse-ring,
   .animate-wiggle,
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .animate-spin-slow {
     animation: none !important;
   }
   *,

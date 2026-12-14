@@ -147,10 +147,10 @@ export function SiteHeader() {
                 <BrandMark />
               </span>
               <span className="hidden flex-col leading-none sm:flex">
-                <span className="font-display text-[19px] font-light tracking-[-0.02em] text-ink">
+                <span className="font-display text-[23px] font-normal tracking-[-0.01em] text-ink">
                   {content.brand.name}
                 </span>
-                <span className="mono-label mt-1 text-[11px] text-brass">
+                <span className="mono-label mt-1 text-[10px] uppercase tracking-[0.22em] text-brass">
                   {content.brand.tagline}
                 </span>
               </span>
@@ -176,11 +176,11 @@ export function SiteHeader() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search extraits, notes, terrain…"
-                  className="h-11 w-full rounded-full border border-stone bg-canvas-alt/70 pl-11 pr-24 font-sans text-[14px] text-ink placeholder:text-ink/45 transition-all duration-200 focus:border-olive focus:bg-canvas focus:outline-none focus:ring-2 focus:ring-olive/15"
+                  className="h-11 w-full rounded-sm border border-stone bg-canvas-alt/70 pl-11 pr-24 font-sans text-[14px] text-ink placeholder:text-ink/45 transition-all duration-200 focus:border-olive focus:bg-canvas focus:outline-none focus:ring-2 focus:ring-olive/15"
                 />
                 <button
                   type="submit"
-                  className="absolute right-1.5 top-1/2 inline-flex h-8 -translate-y-1/2 items-center rounded-full bg-olive px-4 font-mono text-[10px] uppercase tracking-[0.1em] text-canvas transition-colors hover:bg-ink"
+                  className="absolute right-1.5 top-1/2 inline-flex h-8 -translate-y-1/2 items-center rounded-sm bg-olive px-4 text-[10px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors hover:bg-ink"
                 >
                   Search
                 </button>
@@ -190,7 +190,7 @@ export function SiteHeader() {
             <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
               <Link
                 to={user ? "/account" : "/login"}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-2.5 transition-colors hover:bg-canvas-alt md:px-3 ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-2.5 transition-colors hover:bg-canvas-alt md:px-3 ${
                   pathname === "/account" || pathname === "/login" ? "text-olive" : "text-ink/80"
                 }`}
               >
@@ -203,7 +203,7 @@ export function SiteHeader() {
               {user && (
                 <Link
                   to="/orders"
-                  className={`hidden min-h-11 items-center gap-2 rounded-full px-3 transition-colors hover:bg-canvas-alt sm:inline-flex ${
+                  className={`hidden min-h-11 items-center gap-2 rounded-sm px-3 transition-colors hover:bg-canvas-alt sm:inline-flex ${
                     pathname.startsWith("/orders") ? "text-olive" : "text-ink/80"
                   }`}
                 >
@@ -225,7 +225,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={openWishlist}
                 aria-label={`Open wishlist, ${wishlistCount} items`}
-                className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-ink/80 transition-colors hover:bg-canvas-alt hover:text-olive"
+                className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-ink/80 transition-colors hover:bg-canvas-alt hover:text-olive"
               >
                 <Heart className="size-[19px]" aria-hidden="true" />
                 {wishlistCount > 0 && (
@@ -242,7 +242,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={openCart}
                 aria-label={`Open shopping bag, ${bagCount} items`}
-                className="relative inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-ink transition-colors hover:bg-canvas-alt hover:text-olive sm:px-3"
+                className="relative inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-ink transition-colors hover:bg-canvas-alt hover:text-olive sm:px-3"
               >
                 <ShoppingBag className="size-[19px]" aria-hidden="true" />
                 <span className="hidden text-[12px] font-medium md:inline">Bag</span>
@@ -259,7 +259,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen((prev) => !prev)}
                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={mobileOpen}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-canvas-alt md:hidden"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-ink transition-colors hover:bg-canvas-alt md:hidden"
               >
                 {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
               </button>
@@ -282,7 +282,7 @@ export function SiteHeader() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search extraits, notes, terrain…"
-                className="h-11 w-full rounded-full border border-stone bg-canvas-alt/70 pl-10 pr-4 font-sans text-[14px] text-ink placeholder:text-ink/45 focus:border-olive focus:bg-canvas focus:outline-none"
+                className="h-11 w-full rounded-sm border border-stone bg-canvas-alt/70 pl-10 pr-4 font-sans text-[14px] text-ink placeholder:text-ink/45 focus:border-olive focus:bg-canvas focus:outline-none"
               />
             </div>
           </form>
@@ -298,7 +298,7 @@ export function SiteHeader() {
           >
             <Link
               to="/atlas"
-              className="mono-label shrink-0 rounded-full px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive"
+              className="mono-label shrink-0 rounded-sm px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive"
             >
               All Territories
             </Link>
@@ -308,7 +308,7 @@ export function SiteHeader() {
                 key={terrain}
                 to="/atlas"
                 search={{ terrain }}
-                className="mono-label shrink-0 rounded-full px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive"
+                className="mono-label shrink-0 rounded-sm px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive"
               >
                 {terrainMeta[terrain].label}
               </Link>
@@ -316,7 +316,7 @@ export function SiteHeader() {
             <span className="mx-1 h-4 w-px shrink-0 bg-stone" aria-hidden="true" />
             <Link
               to="/survey"
-              className="mono-label shrink-0 rounded-full px-3 py-2 text-brass transition-colors hover:bg-canvas-alt hover:text-olive"
+              className="mono-label shrink-0 rounded-sm px-3 py-2 text-brass transition-colors hover:bg-canvas-alt hover:text-olive"
             >
               {content.categoryRail.discoverySet.label}
             </Link>
@@ -366,7 +366,7 @@ export function SiteHeader() {
                     key={terrain}
                     to="/atlas"
                     search={{ terrain }}
-                    className="rounded-full border border-stone px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink/70 transition-colors hover:border-olive hover:text-olive"
+                    className="rounded-sm border border-stone px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink/70 transition-colors hover:border-olive hover:text-olive"
                   >
                     {terrainMeta[terrain].label}
                   </Link>
