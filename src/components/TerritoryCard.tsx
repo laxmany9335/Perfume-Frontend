@@ -173,9 +173,7 @@ export function TerritoryCard({
               onClick={quickAdd}
               className={cn(
                 "inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full px-4 text-[13px] font-medium transition-colors duration-300",
-                added
-                  ? "bg-success text-success-foreground"
-                  : "bg-ink text-canvas hover:bg-umber",
+                added ? "bg-success text-success-foreground" : "bg-ink text-canvas hover:bg-umber",
               )}
             >
               {added ? (

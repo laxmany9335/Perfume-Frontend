@@ -147,7 +147,7 @@ function ForgotPasswordPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center bg-canvas px-5 py-16">
+    <div className="mx-auto my-12 flex min-h-[540px] w-full max-w-md flex-col justify-center rounded-[28px] border border-stone/70 bg-canvas px-6 py-10 shadow-lift sm:px-9">
       <p className="mono-label text-ink/55">Account</p>
       <h1 className="mt-2 font-display text-4xl leading-none text-ink">Reset password</h1>
       <p className="mt-3 text-sm text-ink/70">
@@ -157,7 +157,7 @@ function ForgotPasswordPage() {
       <ol className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink/40">
         {(["Email", "Verify", "Password"] as const).map((label, index) => {
           const value = (index + 1) as Step;
-          const state = step === value ? "text-ink" : step > value ? "text-olive" : "text-ink/40";
+          const state = step === value ? "text-ink" : step > value ? "text-brass" : "text-ink/40";
           return (
             <li key={label} className={`flex items-center gap-2 ${state}`}>
               <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current">
@@ -266,12 +266,17 @@ function ForgotPasswordPage() {
       )}
 
       {error && (
-        <p role="alert" className="mt-4 font-mono text-[11px] leading-relaxed text-ink">
+        <p
+          role="alert"
+          className="mt-4 font-mono text-[11px] font-medium leading-relaxed text-sale"
+        >
           {error}
         </p>
       )}
       {notice && !error && (
-        <p className="mt-4 font-mono text-[11px] leading-relaxed text-olive">{notice}</p>
+        <p className="mt-4 font-mono text-[11px] font-medium leading-relaxed text-success">
+          {notice}
+        </p>
       )}
 
       <p className="mt-8 text-sm text-ink/70">

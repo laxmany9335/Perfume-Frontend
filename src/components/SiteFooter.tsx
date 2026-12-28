@@ -5,8 +5,7 @@ import { subscribeNewsletter } from "@/lib/orders.functions";
 import { siteRoute, useSiteContent, type SiteLink } from "@/lib/content";
 
 function FooterLink({ link }: { link: SiteLink }) {
-  const className =
-    "text-[14px] leading-relaxed text-canvas/75 transition-colors hover:text-gold";
+  const className = "text-[14px] leading-relaxed text-canvas/75 transition-colors hover:text-gold";
 
   if (link.terrain) {
     return (
@@ -56,7 +55,8 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="bg-umber text-canvas">
+    <footer className="bg-ink text-canvas">
+      <div className="gold-rule" aria-hidden="true" />
       {/* Newsletter band */}
       <div className="border-b border-canvas/10">
         <div className="editorial-container grid gap-8 py-12 md:grid-cols-12 md:items-center lg:py-14">
@@ -74,11 +74,7 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-6">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="flex flex-col gap-2.5 sm:flex-row"
-            >
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2.5 sm:flex-row">
               <label htmlFor="footer-newsletter" className="sr-only">
                 Email address for newsletter
               </label>
@@ -93,7 +89,7 @@ export function SiteFooter() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-canvas px-7 text-[13px] font-semibold text-umber transition-colors hover:bg-gold disabled:opacity-50"
+                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-7 text-[13px] font-semibold text-ink transition-colors hover:bg-gold-soft disabled:opacity-50"
               >
                 {status === "submitting" ? "Subscribing…" : footer.subscribeLabel}
                 <ArrowRight
@@ -105,9 +101,7 @@ export function SiteFooter() {
             {message && (
               <p
                 role="status"
-                className={`mt-3 text-[12.5px] ${
-                  status === "error" ? "text-rose-300" : "text-gold"
-                }`}
+                className={`mt-3 text-[12.5px] ${status === "error" ? "text-sale-soft" : "text-gold"}`}
               >
                 {message}
               </p>

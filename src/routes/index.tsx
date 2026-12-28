@@ -261,7 +261,7 @@ function HomePage() {
             >
               <Link
                 to={siteRoute(hero.primaryCta.to)}
-                className="group inline-flex h-12 items-center justify-center gap-3 bg-ink px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors duration-300 hover:bg-umber"
+                className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-umber px-8 text-[12px] font-semibold uppercase tracking-[0.14em] text-canvas shadow-soft transition-all duration-300 hover:bg-ink hover:shadow-lift"
               >
                 {hero.primaryCta.label}
                 <ArrowRight
@@ -271,7 +271,7 @@ function HomePage() {
               </Link>
               <Link
                 to={siteRoute(hero.secondaryCta.to)}
-                className="inline-flex h-12 items-center justify-center gap-2 border border-ink/20 bg-canvas/40 px-6 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-colors duration-300 hover:border-ink"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/25 bg-canvas/40 px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-all duration-300 hover:border-ink hover:bg-canvas"
               >
                 {hero.secondaryCta.label}
               </Link>
@@ -422,7 +422,11 @@ function HomePage() {
       </section>
 
       {/* Discovery set */}
-      <section id="discovery" aria-labelledby="discovery-heading" className="bg-canvas pb-16 lg:pb-24">
+      <section
+        id="discovery"
+        aria-labelledby="discovery-heading"
+        className="bg-canvas pb-16 lg:pb-24"
+      >
         <div className="editorial-container">
           <div className="grid grid-cols-1 gap-10 rounded-[32px] bg-ink px-6 py-12 text-canvas sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-14 lg:py-16">
             <div className="lg:col-span-5">

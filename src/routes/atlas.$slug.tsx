@@ -633,11 +633,7 @@ function TerritoryDetailPage() {
             </div>
             <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {related.map((item) => (
-                <TerritoryCard
-                  key={item.id}
-                  territory={item}
-                  aspectClass="aspect-[4/5]"
-                />
+                <TerritoryCard key={item.id} territory={item} aspectClass="aspect-[4/5]" />
               ))}
             </div>
           </div>

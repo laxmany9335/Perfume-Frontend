@@ -18,10 +18,10 @@ export function EditorialButton({
     <button
       type={type}
       className={cn(
-        "inline-flex h-12 items-center justify-center gap-2 rounded-sm px-8 text-[11px] font-medium uppercase tracking-[0.16em] shadow-soft transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-[11px] font-semibold uppercase tracking-[0.16em] shadow-soft transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50",
         variant === "primary"
-          ? "bg-olive text-canvas hover:bg-ink"
-          : "border border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas",
+          ? "bg-olive text-canvas hover:bg-ink hover:shadow-lift"
+          : "border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-canvas",
         fullWidth && "w-full",
         className,
       )}
@@ -45,13 +45,13 @@ export function EditorialInput({ label, error, id, className, ...props }: Editor
         id={id}
         className={cn(
           "h-12 w-full rounded-lg border border-ink/15 bg-canvas px-4 font-sans text-[15px] text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] placeholder:text-ink/40 transition-colors duration-200 hover:border-ink/25 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/15",
-          error && "border-sale",
+          error && "border-sale focus:border-sale focus:ring-sale/15",
           className,
         )}
         {...props}
       />
       {error && (
-        <p role="alert" className="font-mono text-[11px] text-sale">
+        <p role="alert" className="font-mono text-[11px] font-medium text-sale">
           {error}
         </p>
       )}
@@ -63,7 +63,7 @@ export function EditorialTag({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        "inline-flex items-center border border-brass px-[10px] py-[4px] font-mono text-[11px] uppercase leading-none tracking-[0.08em] text-brass",
+        "inline-flex items-center rounded-full border border-brass/45 bg-brass/5 px-[11px] py-[5px] font-mono text-[11px] uppercase leading-none tracking-[0.08em] text-brass",
         className,
       )}
     >

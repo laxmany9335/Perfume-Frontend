@@ -41,7 +41,7 @@ function NotFoundComponent() {
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex h-12 items-center justify-center rounded-md bg-umber px-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-ink"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-umber px-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-canvas shadow-soft transition-all hover:bg-ink hover:shadow-lift"
           >
             Go home
           </Link>
@@ -74,13 +74,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex h-12 items-center justify-center rounded-md bg-umber px-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-ink"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-umber px-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-canvas shadow-soft transition-all hover:bg-ink hover:shadow-lift"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex h-12 items-center justify-center rounded-md border border-ink px-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-canvas"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-ink px-8 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-canvas"
           >
             Go home
           </a>

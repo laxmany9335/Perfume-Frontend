@@ -36,6 +36,7 @@
   --radius-4xl: 20px;
   --color-canvas: var(--canvas);
   --color-canvas-alt: var(--canvas-alt);
+  --color-heading: var(--heading);
   --color-ink: var(--ink);
   --color-umber: var(--umber);
   --color-stone: var(--stone);
@@ -48,6 +49,7 @@
   --color-success-foreground: var(--success-foreground);
   --color-sale: var(--sale);
   --color-sale-foreground: var(--sale-foreground);
+  --color-sale-soft: var(--sale-soft);
   --color-terrain-coastal: var(--terrain-coastal);
   --color-terrain-woodland: var(--terrain-woodland);
   --color-terrain-mineral: var(--terrain-mineral);
@@ -88,26 +90,26 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Soft, warm elevation — no cold drop shadows. */
-  --shadow-soft: 0 1px 1px oklch(0.2 0.006 60 / 0.04), 0 6px 18px -8px oklch(0.2 0.006 60 / 0.08);
-  --shadow-lift: 0 1px 2px oklch(0.2 0.006 60 / 0.05), 0 24px 48px -24px oklch(0.2 0.006 60 / 0.22);
-  --shadow-pop: 0 14px 34px -12px oklch(0.2 0.006 60 / 0.26);
+  --shadow-soft: 0 1px 2px oklch(0.22 0.01 55 / 0.05), 0 8px 24px -12px oklch(0.22 0.01 55 / 0.1);
+  --shadow-lift: 0 2px 4px oklch(0.22 0.01 55 / 0.06), 0 28px 56px -28px oklch(0.22 0.01 55 / 0.28);
+  --shadow-pop: 0 18px 40px -16px oklch(0.22 0.01 55 / 0.3);
 }
 
 :root {
   --radius: 4px;
 
-  /* Core palette — ink black, ivory, dark umber, champagne gold. */
-  --canvas: oklch(0.97 0.008 85); /* #F4EFE6 — ivory */
-  --canvas-alt: oklch(0.945 0.012 84); /* #EDE6D8 — bone */
-  --stone: oklch(0.895 0.012 82); /* #DED5C6 — hairline warm grey */
-  --heading: oklch(0.38 0.022 52);
-  --ink: oklch(0.26 0.012 55); /* #101010 — ink black */
-  --umber: oklch(0.245 0.022 48); /* #3B2924 — dark umber */
+  /* Core palette — warm ivory, espresso ink, antique gold. */
+  --canvas: oklch(0.975 0.007 86); /* #FAF7F0 — warm ivory */
+  --canvas-alt: oklch(0.953 0.012 84); /* #F1ECE1 — bone */
+  --stone: oklch(0.89 0.014 80); /* #DCD3C4 — hairline warm grey */
+  --heading: oklch(0.29 0.018 52); /* deep espresso for display headings */
+  --ink: oklch(0.225 0.012 58); /* #171614 — ink black */
+  --umber: oklch(0.238 0.026 46); /* #2E221D — dark espresso umber */
   --olive: var(--umber); /* primary CTA fill (warm dark) */
-  --brass: oklch(0.52 0.078 72); /* #7C5E33 — burnished gold for text */
-  --gold: oklch(0.79 0.082 82); /* #C5A46D — champagne gold (decorative / on dark) */
-  --gold-soft: oklch(0.87 0.05 84); /* #D9C193 */
-  --gold-deep: oklch(0.43 0.06 70); /* #5E4722 */
+  --brass: oklch(0.5 0.082 72); /* #7A5B2C — burnished antique gold for text */
+  --gold: oklch(0.8 0.086 84); /* #CDA96F — champagne gold (decorative / on dark) */
+  --gold-soft: oklch(0.885 0.052 86); /* #E3CDA2 */
+  --gold-deep: oklch(0.41 0.062 70); /* #56401F */
 
   /* One muted accent per territory. */
   --terrain-coastal: oklch(0.55 0.031 187); /* sea-teal */
@@ -117,10 +119,11 @@
   --terrain-silt: oklch(0.62 0.08 72); /* silt-ochre */
 
   /* Commerce accents (muted, never neon). */
-  --success: oklch(0.54 0.05 150);
-  --success-foreground: oklch(0.97 0.006 90);
-  --sale: oklch(0.55 0.08 45);
-  --sale-foreground: oklch(0.97 0.006 90);
+  --success: oklch(0.5 0.06 152);
+  --success-foreground: oklch(0.975 0.006 90);
+  --sale: oklch(0.53 0.11 38);
+  --sale-foreground: oklch(0.975 0.006 90);
+  --sale-soft: oklch(0.8 0.085 50);
 
   /* Semantic mappings derived from the palette. */
   --background: var(--canvas);
@@ -134,7 +137,7 @@
   --secondary: var(--canvas-alt);
   --secondary-foreground: var(--ink);
   --muted: var(--stone);
-  --muted-foreground: oklch(0.44 0.014 70);
+  --muted-foreground: oklch(0.43 0.016 68);
   --accent: var(--canvas-alt);
   --accent-foreground: var(--ink);
   --destructive: var(--sale);
@@ -216,7 +219,8 @@
     line-height: 1.65;
     font-feature-settings:
       "kern" 1,
-      "liga" 1;
+      "liga" 1,
+      "calt" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
@@ -227,6 +231,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    color: var(--heading);
     font-weight: 500;
     letter-spacing: -0.012em;
     font-optical-sizing: auto;
@@ -252,6 +257,7 @@
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--brass);
     outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ::selection {
@@ -297,14 +303,16 @@
   }
 }
 
-/* Near-flat ivory canvas. Quiet, not glowing. */
+/* Warm ivory canvas with a faint champagne glow at the top. */
 @utility premium-canvas {
   background-color: var(--canvas);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in oklch, var(--canvas) 96%, var(--gold) 4%),
-    var(--canvas) 34%
-  );
+  background-image:
+    radial-gradient(
+      120% 70% at 50% -12%,
+      color-mix(in oklch, var(--gold) 8%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(180deg, color-mix(in oklch, var(--canvas) 96%, var(--gold) 4%), var(--canvas) 30%);
 }
 
 /* Faint warm sheen for dark feature bands. */
@@ -473,7 +481,7 @@
 @utility card-surface {
   background-color: var(--canvas);
   border: 1px solid var(--stone);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
   transition:
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -481,7 +489,7 @@
   &:hover {
     border-color: color-mix(in oklch, var(--brass) 45%, var(--stone));
     box-shadow: var(--shadow-lift);
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
 }
 
@@ -683,10 +691,5 @@
   }
 }
 
-/* Softer warm heading colour on light surfaces (keeps light headings on dark sections). */
-h1:not([class*="text-canvas"]),
-h2:not([class*="text-canvas"]),
-h3:not([class*="text-canvas"]),
-h4:not([class*="text-canvas"]) {
-  color: var(--heading);
-}
+/* Display headings inherit their colour from the base layer above, so any
+   Tailwind text-* utility (text-ink, text-canvas, text-brass, ...) overrides it. */

@@ -125,7 +125,7 @@ function LoginPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center bg-canvas px-5 py-10">
+    <div className="mx-auto my-12 flex min-h-[540px] w-full max-w-md flex-col justify-center rounded-[28px] border border-stone/70 bg-canvas px-6 py-10 shadow-lift sm:px-9">
       <p className="mono-label text-ink/55">Account</p>
       <h1 className="mt-2 font-display text-4xl leading-none text-ink">Sign in</h1>
       <p className="mt-3 text-sm text-ink/70">
@@ -143,8 +143,8 @@ function LoginPage() {
             }}
             className={`-mb-px border-b-2 px-4 py-3 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
               tab === value
-                ? "border-olive text-ink"
-                : "border-transparent text-ink/45 hover:text-ink"
+                ? "border-brass text-ink"
+                : "border-transparent text-ink/45 hover:text-brass"
             }`}
           >
             {value === "password" ? "Password" : "One-time code"}
@@ -236,12 +236,17 @@ function LoginPage() {
       )}
 
       {error && (
-        <p role="alert" className="mt-4 font-mono text-[11px] leading-relaxed text-ink">
+        <p
+          role="alert"
+          className="mt-4 font-mono text-[11px] font-medium leading-relaxed text-sale"
+        >
           {error}
         </p>
       )}
       {notice && !error && (
-        <p className="mt-4 font-mono text-[11px] leading-relaxed text-olive">{notice}</p>
+        <p className="mt-4 font-mono text-[11px] font-medium leading-relaxed text-success">
+          {notice}
+        </p>
       )}
 
       <p className="mt-8 text-sm text-ink/70">

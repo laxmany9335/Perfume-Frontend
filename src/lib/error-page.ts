@@ -6,14 +6,14 @@ export function renderErrorPage(): string {
     <title>This page didn't load</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
-      .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
-      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
+      body { font: 15px/1.65 "DM Sans", system-ui, -apple-system, sans-serif; background: #FAF7F0; color: #171614; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
+      .card { max-width: 28rem; width: 100%; text-align: center; padding: 2.5rem 2rem; border: 1px solid #DCD3C4; border-radius: 1.75rem; background: #FAF7F0; box-shadow: 0 28px 56px -28px rgba(46, 34, 29, 0.28); }
+      h1 { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 500; color: #3A2E26; margin: 0 0 0.5rem; }
+      p { color: #6B6257; margin: 0 0 1.5rem; }
       .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-      a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      a, button { padding: 0.7rem 1.5rem; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
+      .primary { background: #2E221D; color: #FAF7F0; }
+      .secondary { background: transparent; color: #171614; border-color: #2E221D; }
     </style>
   </head>
   <body>

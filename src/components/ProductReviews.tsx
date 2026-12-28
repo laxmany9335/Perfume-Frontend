@@ -244,7 +244,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
               </div>
 
               {formError && (
-                <p role="alert" className="mono-label mt-4 text-ink">
+                <p role="alert" className="mono-label mt-4 text-sale">
                   {formError}
                 </p>
               )}

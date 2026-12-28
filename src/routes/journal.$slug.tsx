@@ -66,9 +66,7 @@ function JournalPostPage() {
           <div className="flex flex-wrap items-center gap-4">
             <span className="mono-label text-brass">{post.category}</span>
             <span className="mono-label text-ink/65">{formatPostDate(post.published_date)}</span>
-            <span className="mono-label text-ink/65">
-              {post.reading_time_minutes} min read
-            </span>
+            <span className="mono-label text-ink/65">{post.reading_time_minutes} min read</span>
           </div>
 
           <h1 className="mt-5 font-display text-[26px] leading-tight text-ink lg:text-[32px]">

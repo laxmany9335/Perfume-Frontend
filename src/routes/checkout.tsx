@@ -215,7 +215,7 @@ function CheckoutPage() {
         order_id: order.razorpay_order_id,
         prefill: { name: selectedAddress?.fullName ?? user?.fullName ?? "", email },
         notes: { orderNumber: order.orderNumber, internalOrderId: order.internal_order_id },
-        theme: { color: "#2A2823" },
+        theme: { color: "#2E221D" },
         config: {
           display: {
             preferences: {
@@ -397,7 +397,9 @@ function CheckoutPage() {
                 </>
               ) : (
                 <div className="border border-dashed border-stone bg-canvas p-6 sm:p-7">
-                  <p className="text-[18px] font-semibold tracking-[-0.01em] text-ink">Checkout needs an account.</p>
+                  <p className="text-[18px] font-semibold tracking-[-0.01em] text-ink">
+                    Checkout needs an account.
+                  </p>
                   <p className="mt-2 text-[14px] leading-relaxed text-ink/65">
                     Sign in or create an account to save your delivery address and track your
                     orders. It only takes a minute.
@@ -486,7 +488,7 @@ function CheckoutPage() {
             {submitError && (
               <p
                 role="alert"
-                className="border border-ink/20 bg-canvas-alt px-4 py-3 font-mono text-[12px] text-ink"
+                className="rounded-xl border border-sale/35 bg-sale/5 px-4 py-3 font-mono text-[12px] font-medium text-sale"
               >
                 {submitError}
               </p>

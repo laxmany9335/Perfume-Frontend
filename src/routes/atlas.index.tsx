@@ -185,9 +185,7 @@ function AtlasPage() {
               <span className="font-display text-[28px] leading-none text-ink">
                 {territories.length}
               </span>
-              <span className="mono-label max-w-[72px] leading-tight text-ink/60">
-                Fragrances
-              </span>
+              <span className="mono-label max-w-[72px] leading-tight text-ink/60">Fragrances</span>
             </div>
           </div>
         </div>

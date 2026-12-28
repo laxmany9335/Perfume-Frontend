@@ -116,8 +116,8 @@ function TrackPage() {
           Track Order
         </h1>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">
-          Enter the order number from your confirmation email and the email you used at checkout
-          to see your order status.
+          Enter the order number from your confirmation email and the email you used at checkout to
+          see your order status.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -150,7 +150,7 @@ function TrackPage() {
                 {loading ? "Searching..." : "Track order"}
               </EditorialButton>
               {error && (
-                <p role="alert" className="mono-label mt-4 text-ink">
+                <p role="alert" className="mono-label mt-4 text-sale">
                   {error}
                 </p>
               )}
@@ -289,9 +289,7 @@ function TrackPage() {
                     <div className="flex justify-between">
                       <span className="mono-label text-ink/65">Shipping</span>
                       <span className="mono-label text-ink">
-                        {result.shippingCents === 0
-                          ? "Free"
-                          : formatPrice(result.shippingCents)}
+                        {result.shippingCents === 0 ? "Free" : formatPrice(result.shippingCents)}
                       </span>
                     </div>
                     <div className="flex justify-between border-t border-stone pt-3">

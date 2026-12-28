@@ -275,7 +275,7 @@ function SupportPage() {
                 {lookupLoading ? "Searching..." : "View conversation"}
               </EditorialButton>
               {lookupError && (
-                <p role="alert" className="mono-label mt-4 text-ink">
+                <p role="alert" className="mono-label mt-4 text-sale">
                   {lookupError}
                 </p>
               )}
@@ -367,7 +367,7 @@ function SupportPage() {
                       </EditorialButton>
                     </div>
                     {replyError && (
-                      <p role="alert" className="mono-label mt-3 text-ink">
+                      <p role="alert" className="mono-label mt-3 text-sale">
                         {replyError}
                       </p>
                     )}
@@ -442,7 +442,7 @@ function SupportPage() {
                 </div>
 
                 {formError && (
-                  <p role="alert" className="mono-label mt-4 text-ink">
+                  <p role="alert" className="mono-label mt-4 text-sale">
                     {formError}
                   </p>
                 )}

@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, Heart, Menu, Package, Search, ShoppingBag, Sparkles, User, X } from "lucide-react";
+import {
+  ChevronRight,
+  Heart,
+  Menu,
+  Package,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  User,
+  X,
+} from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { siteRoute, useSiteContent } from "@/lib/content";
 import { computeTotalCount, useCartStore } from "@/store/cart";
@@ -139,12 +149,12 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 bg-canvas transition-shadow duration-500 ${
-        scrolled ? "shadow-soft" : ""
+      className={`sticky top-0 z-40 border-b bg-canvas/95 backdrop-blur-md transition-all duration-500 ${
+        scrolled ? "border-stone/70 shadow-soft" : "border-transparent"
       }`}
     >
       {/* Announcement bar */}
-      <div className="bg-umber text-canvas">
+      <div className="border-b border-gold/15 bg-ink text-canvas">
         <div className="editorial-container flex h-10 items-center justify-center gap-2">
           <Sparkles className="size-4 shrink-0 text-gold" aria-hidden="true" />
           <p className="truncate text-[13px] font-medium tracking-[0.01em] text-canvas">
@@ -154,7 +164,7 @@ export function SiteHeader() {
       </div>
 
       {/* Main bar */}
-      <div className="border-b border-stone/70 bg-canvas">
+      <div className="border-b border-stone/70">
         <div className="editorial-container flex h-16 items-center gap-3 lg:h-[98px] lg:gap-6">
           <button
             type="button"
@@ -172,14 +182,14 @@ export function SiteHeader() {
             className="group flex shrink-0 items-center gap-3 leading-none"
             aria-label={`${content.brand.name} home`}
           >
-            <span className="transition-transform duration-500 group-hover:rotate-[24deg]">
+            <span className="transition-transform duration-700 group-hover:rotate-[24deg]">
               <BrandMark />
             </span>
             <span className="flex flex-col">
-              <span className="font-display text-[24px] font-medium uppercase leading-none tracking-[0.04em] text-umber sm:text-[29px]">
+              <span className="font-display text-[24px] font-semibold uppercase leading-none tracking-[0.05em] text-umber sm:text-[29px]">
                 {content.brand.name}
               </span>
-              <span className="mt-1 text-[12px] font-medium tracking-[0.01em] text-brass sm:text-[13.5px]">
+              <span className="mt-1 text-[12px] font-medium tracking-[0.12em] text-brass uppercase sm:text-[12.5px]">
                 Olfactory Cartography
               </span>
             </span>
@@ -252,13 +262,10 @@ export function SiteHeader() {
       </div>
 
       {/* Category nav (desktop) */}
-      <div className="hidden border-b border-stone/70 bg-canvas lg:block">
+      <div className="hidden border-b border-stone/70 lg:block">
         <div className="editorial-container flex h-[52px] items-center justify-between gap-6">
           <nav aria-label="Fragrance families" className="flex items-center text-[14px]">
-            <Link
-              to="/atlas"
-              className="font-semibold text-ink transition-colors hover:text-brass"
-            >
+            <Link to="/atlas" className="font-semibold text-ink transition-colors hover:text-brass">
               All Fragrances
             </Link>
             <span className="mx-5 h-4 w-px bg-stone" aria-hidden="true" />
@@ -291,7 +298,7 @@ export function SiteHeader() {
       </div>
 
       {/* Category nav (mobile) */}
-      <div className="overflow-x-auto border-b border-stone/70 bg-canvas lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="overflow-x-auto border-b border-stone/70 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <nav
           aria-label="Fragrance families"
           className="editorial-container flex min-w-max items-center gap-5 py-2.5 text-[13px]"

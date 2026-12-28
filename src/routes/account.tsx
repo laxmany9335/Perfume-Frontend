@@ -283,7 +283,7 @@ function AccountPage() {
             )}
 
             {error && (
-              <p role="alert" className="mono-label mt-4 text-ink">
+              <p role="alert" className="mono-label mt-4 text-sale">
                 {error}
               </p>
             )}
@@ -320,7 +320,7 @@ function AccountPage() {
                   </Link>
                 </div>
                 {error && (
-                  <p role="alert" className="mono-label mt-4 text-ink">
+                  <p role="alert" className="mono-label mt-4 text-sale">
                     {error}
                   </p>
                 )}

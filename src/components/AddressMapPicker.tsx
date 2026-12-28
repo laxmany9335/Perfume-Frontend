@@ -221,9 +221,9 @@ export function AddressMapPicker({ latitude, longitude, onChange }: AddressMapPi
           icon: {
             path: maps.maps.SymbolPath.CIRCLE,
             scale: 10,
-            fillColor: "#2A2823",
+            fillColor: "#2E221D",
             fillOpacity: 1,
-            strokeColor: "#FAF8F3",
+            strokeColor: "#FAF7F0",
             strokeWeight: 3,
           },
         });
@@ -411,7 +411,7 @@ export function AddressMapPicker({ latitude, longitude, onChange }: AddressMapPi
         </p>
       )}
       {error && (
-        <p role="alert" className="font-mono text-[11px] text-ink">
+        <p role="alert" className="font-mono text-[11px] text-sale">
           {error}
         </p>
       )}

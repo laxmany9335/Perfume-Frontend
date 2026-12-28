@@ -238,7 +238,7 @@ export function AddressBook({
       </div>
 
       {error && !editing && (
-        <p role="alert" className="mono-label mt-3 text-ink">
+        <p role="alert" className="mono-label mt-3 text-sale">
           {error}
         </p>
       )}
@@ -435,7 +435,7 @@ export function AddressBook({
           </div>
 
           {error && (
-            <p role="alert" className="mono-label mt-4 text-ink">
+            <p role="alert" className="mono-label mt-4 text-sale">
               {error}
             </p>
           )}

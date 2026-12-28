@@ -819,7 +819,7 @@ function ProductForm({
                 <p className="mono-label break-all text-ink/40">{form.image_url}</p>
               )}
               {uploadError && (
-                <p role="alert" className="mono-label text-ink">
+                <p role="alert" className="mono-label text-sale">
                   {uploadError}
                 </p>
               )}
