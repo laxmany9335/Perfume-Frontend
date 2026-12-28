@@ -18,7 +18,7 @@ export interface EditorialAsset {
 export const EDITORIAL_ASSETS: Record<string, EditorialAsset> = {
   "malabar-salt": {
     src: malabarSaltImg,
-    alt: "Malabar Salt extrait flacon resting on damp coastal slate and unbleached linen",
+    alt: "Malabar Salt extrait bottle resting on damp coastal slate and unbleached linen",
     width: 896,
     height: 1120,
   },
@@ -42,13 +42,13 @@ export const EDITORIAL_ASSETS: Record<string, EditorialAsset> = {
   },
   "kutch-silt": {
     src: kutchSiltImg,
-    alt: "Kutch Silt extrait flacon on sun-baked matte clay and folded unbleached linen",
+    alt: "Kutch Silt extrait bottle on sun-baked matte clay and folded unbleached linen",
     width: 896,
     height: 1120,
   },
   "perfumer-craft": {
     src: perfumerCraftImg,
-    alt: "Perfumer hands in thin cotton gloves pipetting botanical extrait beside an open elevation notebook",
+    alt: "Perfumer hands in thin cotton gloves pipetting fragrance blend beside an open notebook",
     width: 1200,
     height: 800,
   },

@@ -81,7 +81,7 @@ export function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-stone px-5 py-4 sm:px-6 sm:py-5">
               <div>
-                <p className="mono-label text-brass">Field Ledger</p>
+                <p className="mono-label text-brass">Shopping Bag</p>
                 <h2 className="font-display text-[24px] text-ink">
                   Your Bag
                   {itemCount > 0 && <span className="ml-2 text-ink/40">({itemCount})</span>}
@@ -103,19 +103,16 @@ export function CartDrawer() {
                   <span className="inline-flex size-14 items-center justify-center rounded-full bg-canvas-alt text-brass">
                     <Truck className="size-6" />
                   </span>
-                  <p className="font-display text-[24px] text-ink">
-                    Your bag holds no territories yet.
-                  </p>
+                  <p className="font-display text-[24px] text-ink">Your bag is empty.</p>
                   <p className="text-[15px] leading-relaxed text-ink/65">
-                    Explore our small-batch extraits or take the three-question survey to find your
-                    terrain.
+                    Explore our fragrances or take the 3-question scent quiz to find your match.
                   </p>
                   <Link
                     to="/atlas"
                     onClick={closeCart}
                     className="brass-underline-link mono-label mt-2"
                   >
-                    Enter the Atlas →
+                    Shop all fragrances →
                   </Link>
                 </div>
               ) : (
@@ -129,7 +126,7 @@ export function CartDrawer() {
                     const asset = getProductAsset({
                       imageUrl: item.imageUrl,
                       imageKey: item.imageKey,
-                      alt: `${item.name} flacon`,
+                      alt: `${item.name} bottle`,
                     });
                     return (
                       <motion.li
@@ -225,8 +222,8 @@ export function CartDrawer() {
                       className={`mono-label ${freeShippingUnlocked ? "text-success" : "text-ink/65"}`}
                     >
                       {freeShippingUnlocked
-                        ? "Complimentary courier dispatch unlocked."
-                        : `Add ${formatPrice(remainingForFreeShipping)} for complimentary dispatch.`}
+                        ? "You've unlocked free shipping."
+                        : `Add ${formatPrice(remainingForFreeShipping)} more for free shipping.`}
                     </p>
                   </div>
                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-stone">
@@ -245,11 +242,11 @@ export function CartDrawer() {
                     <span className="mono-label text-ink">{formatPrice(subtotalCents)}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="mono-label text-ink/65">Courier Dispatch</span>
+                    <span className="mono-label text-ink/65">Shipping</span>
                     <span
                       className={`mono-label ${freeShippingUnlocked ? "text-success" : "text-ink"}`}
                     >
-                      {shippingCents === 0 ? "Complimentary" : formatPrice(shippingCents)}
+                      {shippingCents === 0 ? "Free" : formatPrice(shippingCents)}
                     </span>
                   </div>
                 </div>

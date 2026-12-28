@@ -372,7 +372,7 @@ export function AddressMapPicker({ latitude, longitude, onChange }: AddressMapPi
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search area, street, landmark, or PIN code"
-            className="h-12 w-full rounded-md border border-transparent bg-stone pl-10 pr-4 font-sans text-[15px] text-ink placeholder:text-ink/50 transition-colors duration-200 focus:border-olive focus:outline-none"
+            className="h-12 w-full rounded-lg border border-ink/15 bg-canvas pl-10 pr-4 font-sans text-[15px] text-ink placeholder:text-ink/40 transition-colors duration-200 hover:border-ink/25 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/15"
             aria-label="Search for a delivery location with Google Maps"
             autoComplete="off"
           />

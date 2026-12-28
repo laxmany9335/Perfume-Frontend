@@ -5,7 +5,8 @@ import { subscribeNewsletter } from "@/lib/orders.functions";
 import { siteRoute, useSiteContent, type SiteLink } from "@/lib/content";
 
 function FooterLink({ link }: { link: SiteLink }) {
-  const className = "mono-label text-canvas/75 transition-colors hover:text-brass";
+  const className =
+    "text-[14px] leading-relaxed text-canvas/75 transition-colors hover:text-gold";
 
   if (link.terrain) {
     return (
@@ -45,89 +46,111 @@ export function SiteFooter() {
       setEmail("");
       setMessage(
         res.alreadyRegistered
-          ? "This address is already on the field ledger."
-          : "Recorded. Field dispatches arrive quarterly.",
+          ? "You're already subscribed with this email."
+          : "Thanks for subscribing — watch your inbox.",
       );
     } catch {
       setStatus("error");
-      setMessage("Unable to record your address right now.");
+      setMessage("Couldn't subscribe right now. Please try again.");
     }
   }
 
   return (
-    <footer className="bg-ink text-canvas">
+    <footer className="bg-umber text-canvas">
+      {/* Newsletter band */}
       <div className="border-b border-canvas/10">
-        <div className="editorial-container flex flex-wrap items-center justify-between gap-4 py-4">
-          <p className="flex items-center gap-2 text-[13px] text-canvas/70">
-            <Truck className="size-4 text-brass" aria-hidden="true" />
-            {footer.shippingNote}
-          </p>
-          <p className="flex items-center gap-2 text-[13px] text-canvas/70">
-            <ShieldCheck className="size-4 text-brass" aria-hidden="true" />
-            {footer.secureNote}
-          </p>
+        <div className="editorial-container grid gap-8 py-12 md:grid-cols-12 md:items-center lg:py-14">
+          <div className="md:col-span-6">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold">
+              {footer.dispatchEyebrow}
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.2] tracking-[-0.01em] text-canvas">
+              New batches, early access and notes from the atelier.
+            </h2>
+            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-canvas/65">
+              We email only when there's something worth opening — new batches, early access and
+              stories from the atelier. No spam, unsubscribe anytime.
+            </p>
+          </div>
+
+          <div className="md:col-span-6">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-col gap-2.5 sm:flex-row"
+            >
+              <label htmlFor="footer-newsletter" className="sr-only">
+                Email address for newsletter
+              </label>
+              <input
+                id="footer-newsletter"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@domain.com"
+                className="h-12 flex-1 rounded-full border border-canvas/20 bg-canvas/5 px-5 text-[14px] text-canvas placeholder:text-canvas/45 transition-colors focus:border-gold focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-canvas px-7 text-[13px] font-semibold text-umber transition-colors hover:bg-gold disabled:opacity-50"
+              >
+                {status === "submitting" ? "Subscribing…" : footer.subscribeLabel}
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </button>
+            </form>
+            {message && (
+              <p
+                role="status"
+                className={`mt-3 text-[12.5px] ${
+                  status === "error" ? "text-rose-300" : "text-gold"
+                }`}
+              >
+                {message}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="editorial-container py-14 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+      {/* Main footer */}
+      <div className="editorial-container pb-10 pt-14">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-12 md:gap-x-10">
+          <div className="col-span-2 md:col-span-5">
             <Link
               to="/"
-              className="font-display text-[38px] font-normal tracking-[-0.01em] text-canvas transition-colors hover:text-brass"
+              className="inline-block font-display text-[34px] font-medium uppercase leading-none tracking-[0.05em] text-canvas transition-colors hover:text-gold"
             >
               {brand.name}
             </Link>
-            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-canvas/70">
+            <p className="mt-1.5 text-[13px] font-medium tracking-[0.01em] text-gold">
+              {brand.tagline}
+            </p>
+            <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-canvas/65">
               {footer.tagline}
             </p>
 
-            <div className="mt-7">
-              <p className="mono-label text-brass">{footer.dispatchEyebrow}</p>
-              <p className="mt-2 max-w-sm text-[13px] text-canvas/60">{footer.dispatchBody}</p>
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="mt-4 flex max-w-md flex-col gap-2 sm:flex-row"
-              >
-                <label htmlFor="footer-newsletter" className="sr-only">
-                  Email address for quarterly field dispatches
-                </label>
-                <input
-                  id="footer-newsletter"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@domain.com"
-                  className="h-11 flex-1 rounded-sm border border-canvas/20 bg-canvas/5 px-4 font-sans text-[14px] text-canvas placeholder:text-canvas/40 transition-colors focus:border-brass focus:bg-canvas/10 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="group inline-flex h-11 items-center justify-center gap-1.5 rounded-sm bg-olive px-5 text-[10px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors hover:bg-canvas hover:text-ink disabled:opacity-50"
-                >
-                  {status === "submitting" ? "Recording…" : footer.subscribeLabel}
-                  <ArrowRight
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </button>
-              </form>
-              {message && (
-                <p
-                  role="status"
-                  className={`mt-2 font-mono text-[11px] ${status === "error" ? "text-sale" : "text-brass"}`}
-                >
-                  {message}
-                </p>
-              )}
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] text-canvas/60">
+              <span className="inline-flex items-center gap-2">
+                <Truck className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                {footer.shippingNote}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                {footer.secureNote}
+              </span>
             </div>
           </div>
 
-          {footer.columns.map((column, index) => (
-            <div key={column.heading} className={index === 2 ? "md:col-span-3" : "md:col-span-2"}>
-              <p className="mono-label text-brass">{column.heading}</p>
-              <ul className="mt-4 space-y-3">
+          {footer.columns.map((column) => (
+            <div key={column.heading} className="md:col-span-2">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-canvas/55">
+                {column.heading}
+              </p>
+              <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={`${column.heading}-${link.label}`}>
                     <FooterLink link={link} />
@@ -138,11 +161,11 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-canvas/15 pt-6 sm:flex-row sm:items-center">
-          <span className="mono-label text-brass">{footer.coordinates}</span>
-          <span className="mono-label text-canvas/55">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-canvas/10 pt-6 text-[12.5px] text-canvas/55 sm:flex-row sm:items-center">
+          <p>
             © {new Date().getFullYear()} {footer.copyrightSuffix}
-          </span>
+          </p>
+          <p>{footer.coordinates}</p>
         </div>
       </div>
     </footer>

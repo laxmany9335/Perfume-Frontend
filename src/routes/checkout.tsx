@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import { Check, CreditCard, Lock, MapPin, ShieldCheck, Truck } from "lucide-react";
+import { Check, CreditCard, Lock, MapPin, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { trackCheckoutStart, trackPurchase } from "@/lib/analytics";
 import { formatPrice } from "@/lib/catalog";
@@ -319,26 +319,27 @@ function CheckoutPage() {
       <div className="editorial-container">
         <div className="flex flex-col justify-between gap-8 border-b border-stone pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="mono-label text-brass">Secure Dispatch</p>
+            <p className="mono-label text-brass">Secure checkout</p>
             <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
               Checkout
             </h1>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink/65">
-              Choose your delivery destination, then complete your order with a protected payment.
+              Choose your delivery address, pick a payment method and place your order.
             </p>
           </div>
-          <div className="grid grid-cols-3 divide-x divide-stone border border-stone bg-canvas-alt">
+          <div className="flex flex-wrap gap-2">
             {[
-              ["01", "Account"],
-              ["02", "Delivery"],
-              ["03", "Payment"],
-            ].map(([number, label], index) => (
-              <div key={number} className="min-w-24 px-3 py-3 sm:min-w-28 sm:px-4">
-                <p className={`mono-label ${index === 1 ? "text-brass" : "text-ink/45"}`}>
-                  {number}
-                </p>
-                <p className="mt-1 font-display text-[17px] leading-none text-ink">{label}</p>
-              </div>
+              { icon: Truck, label: "Free shipping over ₹180" },
+              { icon: ShieldCheck, label: "Secure payments" },
+              { icon: RotateCcw, label: "30-day returns" },
+            ].map(({ icon: Icon, label }) => (
+              <span
+                key={label}
+                className="inline-flex items-center gap-2 border border-stone bg-canvas-alt px-3.5 py-2"
+              >
+                <Icon className="size-4 text-brass" aria-hidden="true" />
+                <span className="mono-label text-ink">{label}</span>
+              </span>
             ))}
           </div>
         </div>
@@ -349,8 +350,8 @@ function CheckoutPage() {
               <div className="mb-6 flex items-start justify-between gap-4">
                 <div>
                   <p className="mono-label text-brass">01 · Contact</p>
-                  <h2 className="mt-2 font-display text-[28px] leading-none text-ink">
-                    Order updates
+                  <h2 className="mt-2 text-[19px] font-semibold leading-tight tracking-[-0.01em] text-ink">
+                    Email for order updates
                   </h2>
                 </div>
                 <ShieldCheck className="size-5 text-brass" aria-hidden="true" />
@@ -371,9 +372,9 @@ function CheckoutPage() {
             <section className="border border-stone bg-canvas-alt p-6 sm:p-8">
               <div className="mb-6 flex items-start justify-between gap-4">
                 <div>
-                  <p className="mono-label text-brass">02 · Shipping Address</p>
-                  <h2 className="mt-2 font-display text-[28px] leading-none text-ink">
-                    Delivery destination
+                  <p className="mono-label text-brass">02 · Delivery address</p>
+                  <h2 className="mt-2 text-[19px] font-semibold leading-tight tracking-[-0.01em] text-ink">
+                    Where should we deliver?
                   </h2>
                 </div>
                 <MapPin className="size-5 text-brass" aria-hidden="true" />
@@ -396,9 +397,10 @@ function CheckoutPage() {
                 </>
               ) : (
                 <div className="border border-dashed border-stone bg-canvas p-6 sm:p-7">
-                  <p className="font-display text-[26px] text-ink">Sign in to choose delivery.</p>
+                  <p className="text-[18px] font-semibold tracking-[-0.01em] text-ink">Checkout needs an account.</p>
                   <p className="mt-2 text-[14px] leading-relaxed text-ink/65">
-                    Add a saved address with Google Maps, then select it before payment.
+                    Sign in or create an account to save your delivery address and track your
+                    orders. It only takes a minute.
                   </p>
                   <Link to="/account" className="brass-underline-link mono-label mt-5 inline-flex">
                     Sign in or create an account →
@@ -411,7 +413,7 @@ function CheckoutPage() {
               <div className="mb-6 flex items-start justify-between gap-4">
                 <div>
                   <p className="mono-label text-brass">03 · Payment</p>
-                  <h2 className="mt-2 font-display text-[28px] leading-none text-ink">
+                  <h2 className="mt-2 text-[19px] font-semibold leading-tight tracking-[-0.01em] text-ink">
                     How to pay
                   </h2>
                 </div>
@@ -439,7 +441,7 @@ function CheckoutPage() {
                   </span>
                   <CreditCard className="mt-0.5 size-5 shrink-0 text-brass" aria-hidden="true" />
                   <span className="flex-1">
-                    <span className="flex flex-wrap items-center gap-2 font-display text-[21px] text-ink">
+                    <span className="flex flex-wrap items-center gap-2 text-[16px] font-semibold text-ink">
                       Pay securely online
                       <span className="border border-brass/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-brass">
                         Recommended
@@ -474,7 +476,7 @@ function CheckoutPage() {
                       Cash on delivery
                     </span>
                     <span className="mt-0.5 block text-[14px] text-ink/60">
-                      Pay the courier when your flacons arrive.
+                      Pay the courier when your order arrives.
                     </span>
                   </span>
                 </button>
@@ -498,7 +500,7 @@ function CheckoutPage() {
                 className="bg-canvas text-ink hover:bg-brass hover:text-ink"
               >
                 {submitting === "online"
-                  ? "Opening Secure Checkout..."
+                  ? "Opening secure payment..."
                   : submitting === "cod"
                     ? "Placing Order..."
                     : paymentMethod === "cod"
@@ -523,7 +525,7 @@ function CheckoutPage() {
                     </p>
                   </div>
                   <Link to="/atlas" className="mono-label text-brass hover:text-ink">
-                    Edit bag
+                    Continue shopping
                   </Link>
                 </div>
 
@@ -531,7 +533,7 @@ function CheckoutPage() {
                   <div className="p-6">
                     <p className="text-[15px] text-ink/70">Your bag is empty.</p>
                     <Link to="/atlas" className="brass-underline-link mono-label mt-4 inline-flex">
-                      Enter the Atlas →
+                      Browse fragrances →
                     </Link>
                   </div>
                 ) : (
@@ -540,7 +542,7 @@ function CheckoutPage() {
                       const asset = getProductAsset({
                         imageUrl: item.imageUrl,
                         imageKey: item.imageKey,
-                        alt: `${item.name} flacon`,
+                        alt: `${item.name} bottle`,
                       });
                       return (
                         <li key={item.key} className="flex gap-4 py-5">
@@ -601,19 +603,19 @@ function CheckoutPage() {
 
               <section className="border border-stone bg-canvas-alt">
                 <p className="border-b border-stone px-5 py-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink/55 sm:px-6">
-                  Price details
+                  Order summary
                 </p>
                 <div className="space-y-3 px-5 py-5 sm:px-6">
                   <div className="flex items-center justify-between gap-4 text-[14px]">
                     <span className="text-ink/65">
-                      Price ({itemCount} {itemCount === 1 ? "item" : "items"})
+                      Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})
                     </span>
                     <span className="font-mono text-[12px] text-ink">
                       {formatPrice(subtotalCents)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4 text-[14px]">
-                    <span className="text-ink/65">Delivery charge</span>
+                    <span className="text-ink/65">Shipping</span>
                     <span
                       className={`font-mono text-[12px] ${shippingCents === 0 ? "text-olive" : "text-ink"}`}
                     >
@@ -622,8 +624,8 @@ function CheckoutPage() {
                   </div>
                   {remainingForFreeShipping > 0 && (
                     <div className="border-y border-stone py-3">
-                      <p className="text-[12px] leading-relaxed text-ink/60">
-                        Add {formatPrice(remainingForFreeShipping)} for complimentary delivery.
+                      <p className="text-[12px] leading-relaxed text-ink/65">
+                        Add {formatPrice(remainingForFreeShipping)} more for free shipping.
                       </p>
                       <div className="mt-2 h-1 w-full bg-stone">
                         <div
@@ -644,9 +646,9 @@ function CheckoutPage() {
                 </div>
               </section>
 
-              <p className="border border-dashed border-stone bg-canvas px-5 py-4 text-[12px] leading-relaxed text-ink/60">
-                Complimentary delivery on orders above {formatPrice(freeShippingThresholdCents)}.
-                Unopened flacons can be returned within 30 days.
+              <p className="border border-dashed border-stone bg-canvas px-5 py-4 text-[12px] leading-relaxed text-ink/65">
+                Free shipping on orders over {formatPrice(freeShippingThresholdCents)}. Unopened
+                bottles can be returned within 30 days of delivery.
               </p>
             </div>
           </aside>

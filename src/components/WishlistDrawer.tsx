@@ -45,7 +45,7 @@ export function WishlistDrawer() {
       name: item.name,
       terrainType: item.terrainType,
       size: "50ml",
-      sizeLabel: "50ml Extrait",
+      sizeLabel: "50 ml extrait",
       unitPriceCents: item.priceCents,
       imageKey: item.imageKey,
       imageUrl: item.imageUrl,
@@ -72,7 +72,7 @@ export function WishlistDrawer() {
             key="wishlist-panel"
             role="dialog"
             aria-modal="true"
-            aria-label="Saved territories"
+            aria-label="Saved fragrances"
             variants={drawerVariants}
             initial="closed"
             animate="open"
@@ -81,7 +81,7 @@ export function WishlistDrawer() {
           >
             <div className="flex items-center justify-between border-b border-stone px-5 py-4 sm:px-6 sm:py-5">
               <div>
-                <p className="mono-label text-brass">Saved Ledger</p>
+                <p className="mono-label text-brass">Saved Items</p>
                 <h2 className="font-display text-[24px] text-ink">
                   Wishlist{" "}
                   {items.length > 0 && <span className="text-ink/40">({items.length})</span>}
@@ -103,16 +103,16 @@ export function WishlistDrawer() {
                   <span className="inline-flex size-14 items-center justify-center rounded-full bg-canvas-alt text-brass">
                     <Heart className="size-6" />
                   </span>
-                  <p className="font-display text-[24px] text-ink">No territories saved yet.</p>
+                  <p className="font-display text-[24px] text-ink">No fragrances saved yet.</p>
                   <p className="text-[15px] text-ink/65">
-                    Tap the heart on any flacon to keep it close for later.
+                    Tap the heart on any fragrance to keep it close for later.
                   </p>
                   <Link
                     to="/atlas"
                     onClick={closeWishlist}
                     className="brass-underline-link mono-label mt-2"
                   >
-                    Explore the Atlas →
+                    Shop all fragrances →
                   </Link>
                 </div>
               ) : (
@@ -126,7 +126,7 @@ export function WishlistDrawer() {
                     const asset = getProductAsset({
                       imageUrl: item.imageUrl,
                       imageKey: item.imageKey,
-                      alt: `${item.name} flacon`,
+                      alt: `${item.name} bottle`,
                     });
                     return (
                       <motion.li
@@ -194,7 +194,7 @@ export function WishlistDrawer() {
                   onClick={closeWishlist}
                   className="inline-flex h-11 w-full items-center justify-center rounded-md border border-ink font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-canvas"
                 >
-                  Continue exploring →
+                  Shop all fragrances →
                 </Link>
               </div>
             )}

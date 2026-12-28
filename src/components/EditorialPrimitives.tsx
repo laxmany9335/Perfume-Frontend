@@ -44,14 +44,14 @@ export function EditorialInput({ label, error, id, className, ...props }: Editor
       <input
         id={id}
         className={cn(
-          "h-12 w-full rounded-sm border border-transparent bg-stone px-4 font-sans text-[15px] text-ink placeholder:text-ink/50 transition-colors duration-200 focus:border-olive focus:outline-none",
-          error && "border-ink",
+          "h-12 w-full rounded-lg border border-ink/15 bg-canvas px-4 font-sans text-[15px] text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] placeholder:text-ink/40 transition-colors duration-200 hover:border-ink/25 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/15",
+          error && "border-sale",
           className,
         )}
         {...props}
       />
       {error && (
-        <p role="alert" className="font-mono text-[11px] text-ink">
+        <p role="alert" className="font-mono text-[11px] text-sale">
           {error}
         </p>
       )}

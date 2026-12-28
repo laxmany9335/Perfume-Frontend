@@ -5,6 +5,12 @@ import { journalPostBySlugQueryOptions } from "@/lib/catalog";
 import { pageTransitionVariants } from "@/lib/motion";
 import { EditorialImage } from "@/components/EditorialPrimitives";
 
+function formatPostDate(value: string): string {
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ context, params }) => {
     const post = await context.queryClient.ensureQueryData(
@@ -17,7 +23,7 @@ export const Route = createFileRoute("/journal/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "Article Unavailable — OGOFF Fragrance" },
+          { title: "Story Not Found — OGOFF Fragrance" },
           { name: "robots", content: "noindex" },
         ],
       };
@@ -53,14 +59,16 @@ function JournalPostPage() {
       {/* 720px reading column */}
       <div className="mx-auto max-w-[720px] px-5">
         <Link to="/journal" className="brass-underline-link mono-label">
-          ← Return to Journal
+          ← Back to the Journal
         </Link>
 
         <header className="mt-10 border-b border-stone pb-8">
           <div className="flex flex-wrap items-center gap-4">
             <span className="mono-label text-brass">{post.category}</span>
-            <span className="mono-label text-ink/55">{post.published_date}</span>
-            <span className="mono-label text-ink/55">{post.reading_time_minutes} MIN READ</span>
+            <span className="mono-label text-ink/65">{formatPostDate(post.published_date)}</span>
+            <span className="mono-label text-ink/65">
+              {post.reading_time_minutes} min read
+            </span>
           </div>
 
           <h1 className="mt-5 font-display text-[26px] leading-tight text-ink lg:text-[32px]">
@@ -92,10 +100,10 @@ function JournalPostPage() {
 
         <footer className="mt-16 flex flex-col gap-4 border-t border-stone pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <Link to="/journal" className="brass-underline-link mono-label">
-            ← All field notes
+            ← All stories
           </Link>
           <Link to="/atlas" className="brass-underline-link mono-label">
-            Explore the Atlas →
+            Shop all fragrances →
           </Link>
         </footer>
       </div>

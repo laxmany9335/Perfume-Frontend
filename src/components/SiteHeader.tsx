@@ -1,31 +1,29 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ChevronRight,
-  Heart,
-  Menu,
-  Package,
-  Search,
-  ShoppingBag,
-  Sparkles,
-  User,
-  X,
-} from "lucide-react";
+import { ChevronRight, Heart, Menu, Package, Search, ShoppingBag, Sparkles, User, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { siteRoute, useSiteContent } from "@/lib/content";
 import { computeTotalCount, useCartStore } from "@/store/cart";
 import { useWishlistStore } from "@/store/wishlist";
-import { EASE_EDITORIAL, mobileMenuVariants } from "@/lib/motion";
+import { mobileMenuVariants } from "@/lib/motion";
 
 function BrandMark() {
   return (
-    <svg viewBox="0 0 32 32" className="size-7" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" stroke="var(--brass)" strokeWidth="1" />
-      <circle cx="16" cy="16" r="9" stroke="var(--stone)" strokeWidth="0.8" strokeDasharray="2 3" />
-      <path d="M16 5 L18.5 16 L16 14 L13.5 16 Z" fill="var(--olive)" />
-      <path d="M16 27 L18.5 16 L16 18 L13.5 16 Z" fill="var(--brass)" />
-      <circle cx="16" cy="16" r="1.4" fill="var(--ink)" />
+    <svg viewBox="0 0 32 32" className="size-8 shrink-0" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" stroke="var(--brass)" strokeWidth="0.9" />
+      <circle
+        cx="16"
+        cy="16"
+        r="9.5"
+        stroke="var(--stone)"
+        strokeWidth="0.7"
+        strokeDasharray="1.6 3"
+      />
+      <circle cx="16" cy="16" r="4.5" stroke="var(--stone)" strokeWidth="0.7" />
+      <path d="M16 3.5 L17.4 16 L16 14.6 L14.6 16 Z" fill="var(--umber)" />
+      <path d="M16 28.5 L17.4 16 L16 17.4 L14.6 16 Z" fill="var(--gold)" />
+      <circle cx="16" cy="16" r="1.3" fill="var(--ink)" />
     </svg>
   );
 }
@@ -34,7 +32,6 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [announcementIndex, setAnnouncementIndex] = useState(0);
   const [query, setQuery] = useState("");
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -51,6 +48,10 @@ export function SiteHeader() {
   const terrainTypes = content.terrainTypes;
   const terrainMeta = content.terrainMeta;
 
+  const navItems = navLinks.some((link) => link.to === "/support")
+    ? navLinks
+    : [...navLinks, { label: "Help", to: "/support" }];
+
   useEffect(() => {
     setHydrated(true);
   }, []);
@@ -61,20 +62,20 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const onScroll = () => setScrolled(window.scrollY > 6);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const timer = window.setInterval(
-      () => setAnnouncementIndex((prev) => (prev + 1) % Math.max(1, announcements.length)),
-      4200,
-    );
-    return () => window.clearInterval(timer);
-  }, [announcements.length]);
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const el = headerRef.current;
@@ -104,231 +105,217 @@ export function SiteHeader() {
     setMobileOpen(false);
   }
 
+  function isActive(to: string) {
+    return pathname === to || pathname.startsWith(`${to}/`);
+  }
+
+  const searchField = (
+    <form
+      onSubmit={submitSearch}
+      role="search"
+      className="flex h-12 w-full items-center gap-2.5 rounded-full border border-stone bg-canvas-alt/60 pl-5 pr-1.5 transition-colors focus-within:border-brass/60"
+    >
+      <Search className="size-[19px] shrink-0 text-ink/45" aria-hidden="true" />
+      <label htmlFor="header-search" className="sr-only">
+        Search fragrances, notes or family
+      </label>
+      <input
+        id="header-search"
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search extraits, notes, terrain…"
+        className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink placeholder:text-ink/45 focus:outline-none"
+      />
+      <button
+        type="submit"
+        className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-ink px-6 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-umber"
+      >
+        Search
+      </button>
+    </form>
+  );
+
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 border-b border-stone bg-canvas/95 backdrop-blur-md transition-shadow duration-300 ${
+      className={`sticky top-0 z-40 bg-canvas transition-shadow duration-500 ${
         scrolled ? "shadow-soft" : ""
       }`}
     >
-      {/* Announcement ticker */}
-      <div className="bg-olive text-canvas">
-        <div className="editorial-container flex h-8 items-center justify-center gap-3 text-center">
-          <Sparkles className="hidden size-3 text-brass sm:block" aria-hidden="true" />
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={announcementIndex}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-              className="mono-label text-[10px] tracking-[0.14em] text-canvas/90"
-            >
-              {announcements[announcementIndex]}
-            </motion.span>
-          </AnimatePresence>
-          <span className="hidden items-center gap-1 text-brass/80 md:flex">
-            <span className="size-0.5 rounded-full bg-brass/60" aria-hidden="true" />
-            <span className="mono-label text-[10px] tracking-[0.14em]">New batch live</span>
-          </span>
+      {/* Announcement bar */}
+      <div className="bg-umber text-canvas">
+        <div className="editorial-container flex h-10 items-center justify-center gap-2">
+          <Sparkles className="size-4 shrink-0 text-gold" aria-hidden="true" />
+          <p className="truncate text-[13px] font-medium tracking-[0.01em] text-canvas">
+            {announcements[0]}
+          </p>
         </div>
       </div>
 
       {/* Main bar */}
-      <div className="border-b border-stone/70">
-        <div className="editorial-container">
-          <div className="flex h-16 items-center gap-3 md:h-[72px] md:gap-6">
+      <div className="border-b border-stone/70 bg-canvas">
+        <div className="editorial-container flex h-16 items-center gap-3 lg:h-[98px] lg:gap-6">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="-ml-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-ink transition-colors hover:text-brass lg:hidden"
+          >
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+
+          {/* Logo */}
+          <Link
+            to="/"
+            className="group flex shrink-0 items-center gap-3 leading-none"
+            aria-label={`${content.brand.name} home`}
+          >
+            <span className="transition-transform duration-500 group-hover:rotate-[24deg]">
+              <BrandMark />
+            </span>
+            <span className="flex flex-col">
+              <span className="font-display text-[24px] font-medium uppercase leading-none tracking-[0.04em] text-umber sm:text-[29px]">
+                {content.brand.name}
+              </span>
+              <span className="mt-1 text-[12px] font-medium tracking-[0.01em] text-brass sm:text-[13.5px]">
+                Olfactory Cartography
+              </span>
+            </span>
+          </Link>
+
+          {/* Inline search (desktop) */}
+          <div className="mx-auto hidden w-full max-w-[760px] flex-1 lg:block">{searchField}</div>
+
+          {/* Utilities */}
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2.5 lg:ml-0 lg:gap-6">
             <Link
-              to="/"
-              className="group flex shrink-0 items-center gap-2.5"
-              aria-label={`${content.brand.name} home`}
+              to={user ? "/account" : "/login"}
+              className="inline-flex h-10 items-center gap-2 rounded-full px-1.5 text-[14px] font-medium text-ink/80 transition-colors hover:text-brass"
             >
-              <span className="transition-transform duration-300 group-hover:rotate-[18deg]">
-                <BrandMark />
-              </span>
-              <span className="hidden flex-col leading-none sm:flex">
-                <span className="font-display text-[23px] font-normal tracking-[-0.01em] text-ink">
-                  {content.brand.name}
-                </span>
-                <span className="mono-label mt-1 text-[10px] uppercase tracking-[0.22em] text-brass">
-                  {content.brand.tagline}
-                </span>
-              </span>
+              <User className="size-[19px]" aria-hidden="true" />
+              <span className="hidden sm:inline">Account</span>
             </Link>
 
-            {/* Desktop search */}
-            <form
-              onSubmit={submitSearch}
-              role="search"
-              className="group hidden min-w-0 flex-1 md:block"
+            <Link
+              to="/orders"
+              className="hidden h-10 items-center gap-2 rounded-full px-1.5 text-[14px] font-medium text-ink/80 transition-colors hover:text-brass sm:inline-flex"
             >
-              <label htmlFor="header-search" className="sr-only">
-                Search territories, notes or terrain
-              </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/45 transition-colors group-focus-within:text-olive"
-                  aria-hidden="true"
-                />
-                <input
-                  id="header-search"
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search extraits, notes, terrain…"
-                  className="h-11 w-full rounded-sm border border-stone bg-canvas-alt/70 pl-11 pr-24 font-sans text-[14px] text-ink placeholder:text-ink/45 transition-all duration-200 focus:border-olive focus:bg-canvas focus:outline-none focus:ring-2 focus:ring-olive/15"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-1.5 top-1/2 inline-flex h-8 -translate-y-1/2 items-center rounded-sm bg-olive px-4 text-[10px] font-medium uppercase tracking-[0.16em] text-canvas transition-colors hover:bg-ink"
-                >
-                  Search
-                </button>
-              </div>
-            </form>
+              <Package className="size-[19px]" aria-hidden="true" />
+              <span className="hidden md:inline">Orders</span>
+            </Link>
 
-            <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
+            {isAdmin && (
               <Link
-                to={user ? "/account" : "/login"}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-2.5 transition-colors hover:bg-canvas-alt md:px-3 ${
-                  pathname === "/account" || pathname === "/login" ? "text-olive" : "text-ink/80"
-                }`}
+                to="/admin"
+                className="hidden h-10 items-center px-1.5 text-[14px] font-medium text-brass transition-colors hover:text-ink lg:inline-flex"
               >
-                <User className="size-[18px]" aria-hidden="true" />
-                <span className="hidden text-[12px] font-medium md:inline">
-                  {user ? "Account" : "Sign in"}
-                </span>
+                Admin
               </Link>
+            )}
 
-              {user && (
-                <Link
-                  to="/orders"
-                  className={`hidden min-h-11 items-center gap-2 rounded-sm px-3 transition-colors hover:bg-canvas-alt sm:inline-flex ${
-                    pathname.startsWith("/orders") ? "text-olive" : "text-ink/80"
-                  }`}
-                >
-                  <Package className="size-[18px]" aria-hidden="true" />
-                  <span className="hidden text-[12px] font-medium lg:inline">Orders</span>
-                </Link>
-              )}
-
-              {isAdmin && (
-                <Link
-                  to="/admin"
-                  className="mono-label hidden min-h-11 items-center px-2 text-ink/70 transition-colors hover:text-olive lg:inline-flex"
-                >
-                  Admin
-                </Link>
-              )}
-
-              <button
-                type="button"
-                onClick={openWishlist}
-                aria-label={`Open wishlist, ${wishlistCount} items`}
-                className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-ink/80 transition-colors hover:bg-canvas-alt hover:text-olive"
-              >
-                <Heart className="size-[19px]" aria-hidden="true" />
-                {wishlistCount > 0 && (
-                  <span
-                    key={wishlistCount}
-                    className="animate-badge-pop absolute right-0 top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-brass px-1 text-[10px] font-semibold leading-4 text-canvas"
-                  >
-                    {wishlistCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={openCart}
-                aria-label={`Open shopping bag, ${bagCount} items`}
-                className="relative inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-ink transition-colors hover:bg-canvas-alt hover:text-olive sm:px-3"
-              >
-                <ShoppingBag className="size-[19px]" aria-hidden="true" />
-                <span className="hidden text-[12px] font-medium md:inline">Bag</span>
+            <button
+              type="button"
+              onClick={openWishlist}
+              aria-label={`Open wishlist, ${wishlistCount} items`}
+              className="relative inline-flex min-h-10 min-w-10 items-center justify-center text-ink/80 transition-colors hover:text-brass"
+            >
+              <Heart className="size-[19px]" aria-hidden="true" />
+              {wishlistCount > 0 && (
                 <span
-                  key={bagCount}
-                  className="inline-flex min-w-5 items-center justify-center rounded-full bg-olive px-1.5 py-0.5 text-[10px] font-semibold leading-4 text-canvas"
+                  key={wishlistCount}
+                  className="animate-badge-pop absolute right-0.5 top-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-brass px-1 text-[9px] font-semibold leading-4 text-canvas"
                 >
-                  {bagCount}
+                  {wishlistCount}
                 </span>
-              </button>
+              )}
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={mobileOpen}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-ink transition-colors hover:bg-canvas-alt md:hidden"
-              >
-                {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Open shopping bag, ${bagCount} items`}
+              className="inline-flex h-10 items-center gap-2 pl-1 pr-1 text-[14px] font-medium text-ink/80 transition-colors hover:text-brass"
+            >
+              <ShoppingBag className="size-[19px]" aria-hidden="true" />
+              <span className="hidden sm:inline">Bag</span>
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-umber text-[11px] font-semibold leading-none text-canvas tabular-nums">
+                {bagCount}
+              </span>
+            </button>
           </div>
-
-          {/* Mobile search */}
-          <form onSubmit={submitSearch} role="search" className="pb-3 md:hidden">
-            <label htmlFor="header-search-mobile" className="sr-only">
-              Search territories, notes or terrain
-            </label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/45"
-                aria-hidden="true"
-              />
-              <input
-                id="header-search-mobile"
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search extraits, notes, terrain…"
-                className="h-11 w-full rounded-sm border border-stone bg-canvas-alt/70 pl-10 pr-4 font-sans text-[14px] text-ink placeholder:text-ink/45 focus:border-olive focus:bg-canvas focus:outline-none"
-              />
-            </div>
-          </form>
         </div>
+
+        {/* Search (mobile / tablet) */}
+        <div className="editorial-container pb-3 lg:hidden">{searchField}</div>
       </div>
 
-      {/* Category rail */}
-      <div className="hidden border-b border-stone/70 bg-canvas md:block">
-        <div className="editorial-container">
-          <nav
-            aria-label="Territory categories"
-            className="no-scrollbar flex items-center gap-1 overflow-x-auto py-1.5"
-          >
+      {/* Category nav (desktop) */}
+      <div className="hidden border-b border-stone/70 bg-canvas lg:block">
+        <div className="editorial-container flex h-[52px] items-center justify-between gap-6">
+          <nav aria-label="Fragrance families" className="flex items-center text-[14px]">
             <Link
               to="/atlas"
-              className="mono-label shrink-0 rounded-sm px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive"
+              className="font-semibold text-ink transition-colors hover:text-brass"
             >
-              All Territories
+              All Fragrances
             </Link>
-            <span className="mx-1 h-4 w-px shrink-0 bg-stone" aria-hidden="true" />
+            <span className="mx-5 h-4 w-px bg-stone" aria-hidden="true" />
             {terrainTypes.map((terrain) => (
               <Link
                 key={terrain}
                 to="/atlas"
                 search={{ terrain }}
-                className="mono-label shrink-0 rounded-sm px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive"
+                className="px-4 py-1 text-ink/75 transition-colors first:pl-0 hover:text-brass"
               >
                 {terrainMeta[terrain].label}
               </Link>
             ))}
-            <span className="mx-1 h-4 w-px shrink-0 bg-stone" aria-hidden="true" />
+            <span className="mx-5 h-4 w-px bg-stone" aria-hidden="true" />
             <Link
-              to="/survey"
-              className="mono-label shrink-0 rounded-sm px-3 py-2 text-brass transition-colors hover:bg-canvas-alt hover:text-olive"
+              to="/"
+              hash="discovery"
+              className="font-medium text-brass transition-colors hover:text-ink"
             >
-              {content.categoryRail.discoverySet.label}
-            </Link>
-            <Link
-              to="/atlas"
-              search={{ sort: "price-asc" }}
-              className="mono-label ml-auto hidden shrink-0 rounded-full px-3 py-2 text-ink/70 transition-colors hover:bg-canvas-alt hover:text-olive lg:inline-flex"
-            >
-              {content.categoryRail.underLabel}
+              Discovery Set
             </Link>
           </nav>
+
+          <div className="flex items-center gap-5 text-[13.5px] text-ink/65">
+            <Link to="/atlas" className="transition-colors hover:text-brass">
+              Under ₹2,000
+            </Link>
+          </div>
         </div>
+      </div>
+
+      {/* Category nav (mobile) */}
+      <div className="overflow-x-auto border-b border-stone/70 bg-canvas lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav
+          aria-label="Fragrance families"
+          className="editorial-container flex min-w-max items-center gap-5 py-2.5 text-[13px]"
+        >
+          <Link to="/atlas" className="font-semibold text-ink">
+            All Fragrances
+          </Link>
+          {terrainTypes.map((terrain) => (
+            <Link
+              key={terrain}
+              to="/atlas"
+              search={{ terrain }}
+              className="text-ink/70 transition-colors hover:text-brass"
+            >
+              {terrainMeta[terrain].label}
+            </Link>
+          ))}
+          <Link to="/" hash="discovery" className="font-medium text-brass">
+            Discovery Set
+          </Link>
+          <Link to="/survey" className="text-ink/70">
+            Find your scent
+          </Link>
+        </nav>
       </div>
 
       {/* Mobile menu */}
@@ -341,72 +328,59 @@ export function SiteHeader() {
             animate="open"
             exit="closed"
             aria-label="Mobile"
-            className="overflow-hidden border-t border-stone bg-canvas md:hidden"
+            className="max-h-[calc(100svh-var(--header-h))] overflow-y-auto border-b border-stone bg-canvas lg:hidden"
           >
-            <div className="editorial-container flex flex-col gap-1 py-4">
-              {navLinks.map((item) => {
-                const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
-                return (
+            <div className="editorial-container flex flex-col py-4">
+              <div className="flex flex-col">
+                {navItems.map((item, index) => (
                   <Link
                     key={item.to}
                     to={siteRoute(item.to)}
-                    className={`flex items-center justify-between rounded-md px-3 py-3 text-[15px] font-medium transition-colors ${
-                      active ? "bg-canvas-alt text-olive" : "text-ink hover:bg-canvas-alt"
-                    }`}
+                    className="group flex items-center justify-between border-b border-stone/70 py-3.5"
                   >
-                    {item.label}
-                    <ChevronRight className="size-4 text-ink/40" aria-hidden="true" />
-                  </Link>
-                );
-              })}
-              <div className="my-2 h-px bg-stone" aria-hidden="true" />
-              <div className="flex flex-wrap gap-2 px-1 pb-1">
-                {terrainTypes.map((terrain) => (
-                  <Link
-                    key={terrain}
-                    to="/atlas"
-                    search={{ terrain }}
-                    className="rounded-sm border border-stone px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink/70 transition-colors hover:border-olive hover:text-olive"
-                  >
-                    {terrainMeta[terrain].label}
+                    <span className="flex items-baseline gap-4">
+                      <span className="text-[11px] font-medium text-brass/80">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display text-[20px] font-medium leading-none text-ink transition-colors group-hover:text-brass">
+                        {item.label}
+                      </span>
+                    </span>
+                    <ChevronRight
+                      className="size-4 text-ink/35 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
               </div>
-              <div className="my-2 h-px bg-stone" aria-hidden="true" />
-              {user ? (
-                <>
-                  <Link
-                    to="/orders"
-                    className="flex items-center justify-between rounded-md px-3 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-canvas-alt"
-                  >
-                    My Orders
-                    <ChevronRight className="size-4 text-ink/40" aria-hidden="true" />
+
+              <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-stone pt-3">
+                {user ? (
+                  <>
+                    <Link to="/orders" className="py-2 text-[14px] text-ink/70 hover:text-ink">
+                      My Orders
+                    </Link>
+                    <Link to="/account" className="py-2 text-[14px] text-ink/70 hover:text-ink">
+                      Account
+                    </Link>
+                  </>
+                ) : (
+                  <Link to="/login" className="py-2 text-[14px] text-ink/70 hover:text-ink">
+                    Sign In
                   </Link>
-                  <Link
-                    to="/account"
-                    className="flex items-center justify-between rounded-md px-3 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-canvas-alt"
-                  >
-                    Account
-                    <ChevronRight className="size-4 text-ink/40" aria-hidden="true" />
+                )}
+                <Link to="/support" className="py-2 text-[14px] text-ink/70 hover:text-ink">
+                  Help
+                </Link>
+                <Link to="/track" className="py-2 text-[14px] text-ink/70 hover:text-ink">
+                  Track Order
+                </Link>
+                {isAdmin && (
+                  <Link to="/admin" className="py-2 text-[14px] text-brass hover:text-ink">
+                    Admin Studio
                   </Link>
-                </>
-              ) : (
-                <Link
-                  to="/login"
-                  className="flex items-center justify-between rounded-md px-3 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-canvas-alt"
-                >
-                  Sign In
-                  <ChevronRight className="size-4 text-ink/40" aria-hidden="true" />
-                </Link>
-              )}
-              {isAdmin && (
-                <Link
-                  to="/admin"
-                  className="mono-label rounded-md px-3 py-3 text-brass transition-colors hover:bg-canvas-alt"
-                >
-                  Admin Studio
-                </Link>
-              )}
+                )}
+              </div>
             </div>
           </motion.nav>
         )}

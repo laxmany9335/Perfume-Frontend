@@ -21,7 +21,7 @@ export const Route = createFileRoute("/track")({
       { title: "Track Order — OGOFF Fragrance" },
       {
         name: "description",
-        content: "Follow your OGOFF Fragrance dispatch from compounding room to doorstep.",
+        content: "Track your OGOFF Fragrance order from dispatch to delivery.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -111,13 +111,13 @@ function TrackPage() {
       className="editorial-section bg-canvas"
     >
       <div className="editorial-container">
-        <p className="mono-label text-brass">Dispatch Tracking</p>
+        <p className="mono-label text-brass">Order Tracking</p>
         <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
           Track Order
         </h1>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">
-          Enter the order reference from your confirmation and the email used at checkout to follow
-          its route.
+          Enter the order number from your confirmation email and the email you used at checkout
+          to see your order status.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -147,14 +147,14 @@ function TrackPage() {
                 />
               </div>
               <EditorialButton type="submit" fullWidth disabled={loading} className="mt-5">
-                {loading ? "Locating..." : "Track Dispatch"}
+                {loading ? "Searching..." : "Track order"}
               </EditorialButton>
               {error && (
                 <p role="alert" className="mono-label mt-4 text-ink">
                   {error}
                 </p>
               )}
-              <p className="mono-label mt-4 text-ink/55">
+              <p className="mono-label mt-4 text-ink/65">
                 Have an account?{" "}
                 <Link to="/account" className="text-brass hover:text-ink">
                   View all orders
@@ -166,8 +166,10 @@ function TrackPage() {
           <div className="lg:col-span-8">
             {!result ? (
               <div className="flex h-full min-h-48 items-center justify-center border border-dashed border-stone p-8 text-center">
-                <p className="mono-label text-ink/50">
-                  {loading ? "Reading the field ledger..." : "Dispatch details will appear here."}
+                <p className="mono-label text-ink/60">
+                  {loading
+                    ? "Loading order details..."
+                    : "Enter your order number and email to see your order status."}
                 </p>
               </div>
             ) : (
@@ -177,7 +179,7 @@ function TrackPage() {
                     <div>
                       <p className="mono-label text-brass">Order</p>
                       <p className="mt-1 font-display text-[28px] text-ink">{result.orderNumber}</p>
-                      <p className="mono-label mt-1 text-ink/55">
+                      <p className="mono-label mt-1 text-ink/65">
                         Placed {formatDay(result.createdAt)}
                       </p>
                     </div>
@@ -185,8 +187,8 @@ function TrackPage() {
                       <span className="inline-flex items-center border border-brass px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
                         {orderStatusLabel(result.status)}
                       </span>
-                      <p className="mono-label mt-2 text-ink/55">
-                        Est. arrival {formatDay(result.estimatedDelivery)}
+                      <p className="mono-label mt-2 text-ink/65">
+                        Est. delivery {formatDay(result.estimatedDelivery)}
                       </p>
                     </div>
                   </div>
@@ -195,13 +197,13 @@ function TrackPage() {
                     <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-stone pt-4 sm:grid-cols-2">
                       {result.carrier && (
                         <div>
-                          <dt className="mono-label text-ink/55">Carrier</dt>
+                          <dt className="mono-label text-ink/65">Carrier</dt>
                           <dd className="mono-label mt-1 text-ink">{result.carrier}</dd>
                         </div>
                       )}
                       {result.trackingNumber && (
                         <div>
-                          <dt className="mono-label text-ink/55">Tracking Number</dt>
+                          <dt className="mono-label text-ink/65">Tracking number</dt>
                           <dd className="mono-label mt-1 text-ink">
                             {result.courierTrackingUrl ? (
                               <a
@@ -223,7 +225,7 @@ function TrackPage() {
                 </div>
 
                 <div className="border border-stone bg-canvas p-6">
-                  <p className="mono-label text-brass">Journey</p>
+                  <p className="mono-label text-brass">Status history</p>
                   <ol className="mt-5 space-y-0">
                     {result.statusHistory.map((event, index) => {
                       const isLast = index === result.statusHistory.length - 1;
@@ -247,7 +249,7 @@ function TrackPage() {
                             <p className="mt-1 text-[15px] leading-relaxed text-ink/75">
                               {event.note}
                             </p>
-                            <p className="mono-label mt-1 text-ink/45">
+                            <p className="mono-label mt-1 text-ink/60">
                               {formatDateTime(event.at)}
                             </p>
                           </div>
@@ -267,7 +269,7 @@ function TrackPage() {
                       >
                         <div>
                           <p className="font-display text-[20px] text-ink">{item.name}</p>
-                          <p className="mono-label text-ink/55">
+                          <p className="mono-label text-ink/65">
                             {item.size} × {item.quantity}
                           </p>
                         </div>
@@ -285,10 +287,10 @@ function TrackPage() {
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="mono-label text-ink/65">Courier Dispatch</span>
+                      <span className="mono-label text-ink/65">Shipping</span>
                       <span className="mono-label text-ink">
                         {result.shippingCents === 0
-                          ? "Complimentary"
+                          ? "Free"
                           : formatPrice(result.shippingCents)}
                       </span>
                     </div>
@@ -302,7 +304,7 @@ function TrackPage() {
                 </div>
 
                 <div className="border border-stone bg-canvas p-6">
-                  <p className="mono-label text-brass">Shipping To</p>
+                  <p className="mono-label text-brass">Shipping to</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
                     {result.fullName}
                     <br />

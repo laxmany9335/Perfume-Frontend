@@ -508,7 +508,7 @@ function SelectField({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-12 w-full rounded-[2px] border border-transparent bg-stone px-3 font-sans text-[15px] text-ink transition-colors focus:border-olive focus:outline-none"
+        className="h-12 w-full rounded-lg border border-ink/15 bg-canvas px-3 font-sans text-[15px] text-ink transition-colors hover:border-ink/25 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/15"
       >
         {children}
       </select>
@@ -541,7 +541,7 @@ function TextAreaField({
         value={value}
         rows={rows}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-[2px] border border-transparent bg-stone px-4 py-3 font-sans text-[15px] text-ink transition-colors focus:border-olive focus:outline-none"
+        className="w-full rounded-lg border border-ink/15 bg-canvas px-4 py-3 font-sans text-[15px] text-ink transition-colors hover:border-ink/25 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/15"
       />
       {hint && <p className="text-[11px] text-ink/45">{hint}</p>}
     </div>
@@ -2121,7 +2121,7 @@ function ReviewsPanel({
   return (
     <section>
       <SectionIntro
-        eyebrow="Wearer reports"
+        eyebrow="Customer reviews"
         title="Reviews"
         description="Approve, flag, or reject customer reviews before they shape the storefront."
         actions={

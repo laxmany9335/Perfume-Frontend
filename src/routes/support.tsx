@@ -27,11 +27,11 @@ export const Route = createFileRoute("/support")({
   },
   head: () => ({
     meta: [
-      { title: "Support Center — OGOFF Fragrance" },
+      { title: "Help & Support — OGOFF Fragrance" },
       {
         name: "description",
         content:
-          "Raise a support ticket, track a conversation, or find answers about orders, payments, and returns.",
+          "Find answers about orders, payments and returns, or send us a message and we'll reply within one business day.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -104,7 +104,7 @@ function SupportPage() {
       setCreated(null);
     } catch (err) {
       setActiveTicket(null);
-      setLookupError(errorMessage(err, "Could not find that ticket."));
+      setLookupError(errorMessage(err, "Could not find that request."));
     } finally {
       setLookupLoading(false);
     }
@@ -150,7 +150,7 @@ function SupportPage() {
       setSubject("");
       setDescription("");
     } catch (err) {
-      setFormError(errorMessage(err, "Could not raise the ticket."));
+      setFormError(errorMessage(err, "Could not send your message."));
     } finally {
       setSubmitting(false);
     }
@@ -200,23 +200,23 @@ function SupportPage() {
       className="editorial-section bg-canvas"
     >
       <div className="editorial-container">
-        <p className="mono-label text-brass">Concierge Desk</p>
+        <p className="mono-label text-brass">Help &amp; Support</p>
         <h1 className="mt-4 font-display text-[30px] leading-tight text-ink lg:text-[36px]">
           Support Center
         </h1>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-ink/70">
-          Search the ledger of common questions, raise a ticket, or reopen an existing conversation.
-          Our team replies within one business day.
+          Find answers to common questions below, or send us a message and we&apos;ll reply within
+          one business day.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
           <aside className="space-y-6 lg:col-span-5">
             <div className="border border-stone bg-canvas-alt p-6">
-              <p className="mono-label text-brass">Frequently Asked</p>
+              <p className="mono-label text-brass">Frequently asked questions</p>
               <ul className="mt-4 divide-y divide-stone">
                 {faqs.length === 0 ? (
                   <li className="py-4">
-                    <p className="mono-label text-ink/55">Loading questions...</p>
+                    <p className="mono-label text-ink/65">Loading questions...</p>
                   </li>
                 ) : (
                   faqs.map((faq) => {
@@ -246,11 +246,11 @@ function SupportPage() {
             </div>
 
             <form onSubmit={handleLookup} noValidate className="border border-stone bg-canvas p-6">
-              <p className="mono-label text-brass">Track a Ticket</p>
+              <p className="mono-label text-brass">Check an existing request</p>
               <div className="mt-4 space-y-4">
                 <EditorialInput
                   id="lookup-ticket"
-                  label="Ticket Number"
+                  label="Request number"
                   value={lookupNumber}
                   onChange={(e) => setLookupNumber(e.target.value)}
                   placeholder="TKT-20260101-0001"
@@ -272,7 +272,7 @@ function SupportPage() {
                 disabled={lookupLoading}
                 className="mt-5"
               >
-                {lookupLoading ? "Searching..." : "Open Conversation"}
+                {lookupLoading ? "Searching..." : "View conversation"}
               </EditorialButton>
               {lookupError && (
                 <p role="alert" className="mono-label mt-4 text-ink">
@@ -291,7 +291,7 @@ function SupportPage() {
                     <p className="mt-1 font-display text-[28px] leading-tight text-ink">
                       {activeTicket.subject}
                     </p>
-                    <p className="mono-label mt-1 text-ink/55">
+                    <p className="mono-label mt-1 text-ink/65">
                       {activeTicket.category} · opened {formatDateTime(activeTicket.createdAt)}
                     </p>
                   </div>
@@ -314,9 +314,9 @@ function SupportPage() {
                       >
                         <div className="flex items-center justify-between gap-3">
                           <p className="mono-label text-brass">
-                            {fromSupport ? "Concierge" : message.senderName}
+                            {fromSupport ? "OGOFF Support" : message.senderName}
                           </p>
-                          <p className="mono-label text-ink/45">
+                          <p className="mono-label text-ink/60">
                             {formatDateTime(message.createdAt)}
                           </p>
                         </div>
@@ -329,8 +329,8 @@ function SupportPage() {
                 </div>
 
                 {activeTicket.status === "CLOSED" ? (
-                  <p className="mono-label mt-6 border-t border-stone pt-4 text-ink/55">
-                    This ticket is closed. Raise a new ticket if you need more help.
+                  <p className="mono-label mt-6 border-t border-stone pt-4 text-ink/65">
+                    This request is closed. Send a new message if you need more help.
                   </p>
                 ) : (
                   <form
@@ -351,7 +351,7 @@ function SupportPage() {
                     />
                     <div className="mt-3 flex flex-wrap gap-3">
                       <EditorialButton type="submit" disabled={replying}>
-                        {replying ? "Sending..." : "Send Reply"}
+                        {replying ? "Sending..." : "Send reply"}
                       </EditorialButton>
                       <EditorialButton
                         type="button"
@@ -363,7 +363,7 @@ function SupportPage() {
                           setReplyError("");
                         }}
                       >
-                        Close View
+                        Close
                       </EditorialButton>
                     </div>
                     {replyError && (
@@ -380,16 +380,16 @@ function SupportPage() {
                 noValidate
                 className="border border-stone bg-canvas-alt p-6"
               >
-                <p className="mono-label text-brass">Raise a Ticket</p>
+                <p className="mono-label text-brass">Send us a message</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-                  Tell us what happened and we will route it to the right desk.
+                  Tell us what happened and we&apos;ll get back to you within one business day.
                 </p>
 
                 <div className="mt-5 space-y-4">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <EditorialInput
                       id="ticket-name"
-                      label="Your Name"
+                      label="Name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
@@ -428,7 +428,7 @@ function SupportPage() {
                   </div>
                   <div>
                     <label htmlFor="ticket-description" className="mono-label text-ink/65">
-                      Description
+                      What can we help with?
                     </label>
                     <textarea
                       id="ticket-description"
@@ -448,18 +448,18 @@ function SupportPage() {
                 )}
 
                 <EditorialButton type="submit" fullWidth disabled={submitting} className="mt-5">
-                  {submitting ? "Raising Ticket..." : "Raise Ticket"}
+                  {submitting ? "Sending..." : "Send message"}
                 </EditorialButton>
 
                 {created && (
                   <p className="mono-label mt-4 text-ink/65">
-                    Ticket {created.ticketNumber} created. A confirmation has been emailed to{" "}
+                    Request {created.ticketNumber} created. A confirmation has been emailed to{" "}
                     {created.email}.
                   </p>
                 )}
 
-                <p className="mono-label mt-4 text-ink/55">
-                  Already have a ticket?{" "}
+                <p className="mono-label mt-4 text-ink/65">
+                  Have an existing request?{" "}
                   <Link to="/track" className="text-brass hover:text-ink">
                     Track an order
                   </Link>{" "}

@@ -19,7 +19,7 @@ function BottleSilhouetteSvg() {
       className="mx-auto h-52 w-auto md:h-64"
       fill="none"
       role="img"
-      aria-label="Architectural flacon silhouette overlaid on fragrance elevation strata"
+      aria-label="Bottle outline over fragrance note layers"
     >
       {/* Cap */}
       <rect
@@ -107,24 +107,24 @@ export function NoteTerrainSection({ territory }: { territory: Territory }) {
   const strata: Array<StratumRow & { progress: typeof topScale }> = [
     {
       key: "top",
-      label: "Top Stratum · Atmosphere",
-      elevation: "0 – 25 MIN",
+      label: "Top notes",
+      elevation: "First 30 minutes",
       bgClass: "bg-canvas",
       notes: territory.top_notes,
       progress: topScale,
     },
     {
       key: "heart",
-      label: "Heart Stratum · Canopy",
-      elevation: "25 MIN – 4 HRS",
+      label: "Heart notes",
+      elevation: "30 min – 4 hours",
       bgClass: "bg-canvas-alt",
       notes: territory.heart_notes,
       progress: heartScale,
     },
     {
       key: "base",
-      label: "Base Stratum · Bedrock",
-      elevation: "4 – 14 HRS",
+      label: "Base notes",
+      elevation: "4+ hours",
       bgClass: "bg-stone",
       notes: territory.base_notes,
       progress: baseScale,
@@ -141,16 +141,17 @@ export function NoteTerrainSection({ territory }: { territory: Territory }) {
         <div className="editorial-container">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="mono-label text-brass">Section 03 · Note Terrain</p>
+              <p className="mono-label text-brass">Fragrance notes</p>
               <h2
                 id="note-terrain-heading"
                 className="mt-4 font-display text-[28px] leading-tight text-ink lg:text-[34px]"
               >
-                Geological strata of {territory.name}.
+                How {territory.name} unfolds.
               </h2>
               <p className="mt-5 max-w-md text-[17px] leading-[1.6] text-ink/70">
-                Scroll to descend from volatile atmosphere to bedrock resin. Every composition is
-                weighted like an elevation cross-section.
+                Every fragrance opens in three stages: top notes you notice first, heart notes that
+                follow, and base notes that stay on your skin for hours. Scroll to explore each
+                layer.
               </p>
               <div className="mt-8 flex items-center gap-6">
                 <Link
@@ -158,9 +159,9 @@ export function NoteTerrainSection({ territory }: { territory: Territory }) {
                   params={{ slug: territory.slug }}
                   className="brass-underline-link mono-label"
                 >
-                  Inspect {territory.name} →
+                  View {territory.name} →
                 </Link>
-                <span className="mono-label text-ink/55">{territory.concentration}</span>
+                <span className="mono-label text-ink/65">{territory.concentration}</span>
               </div>
             </div>
 
@@ -223,22 +224,22 @@ export function TerritoryStrataReveal({ territory }: { territory: Territory }) {
   const strata: StratumRow[] = [
     {
       key: "top",
-      label: "01 · Top Stratum",
-      elevation: "0 – 25 MIN",
+      label: "01 · Top notes",
+      elevation: "First 30 minutes",
       bgClass: "bg-canvas",
       notes: territory.top_notes,
     },
     {
       key: "heart",
-      label: "02 · Heart Stratum",
-      elevation: "25 MIN – 4 HRS",
+      label: "02 · Heart notes",
+      elevation: "30 min – 4 hours",
       bgClass: "bg-canvas-alt",
       notes: territory.heart_notes,
     },
     {
       key: "base",
-      label: "03 · Base Stratum",
-      elevation: "4 – 14 HRS",
+      label: "03 · Base notes",
+      elevation: "4+ hours",
       bgClass: "bg-stone",
       notes: territory.base_notes,
     },

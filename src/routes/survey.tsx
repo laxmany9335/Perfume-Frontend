@@ -23,17 +23,17 @@ export const Route = createFileRoute("/survey")({
   },
   head: () => ({
     meta: [
-      { title: "Find Your Terrain — OGOFF Fragrance" },
+      { title: "Find Your Scent — OGOFF Fragrance" },
       {
         name: "description",
         content:
-          "Answer three olfactory survey questions to identify the territory that matches your climate and skin.",
+          "Answer three quick questions about the scents you like and find your best-match OGOFF extrait de parfum.",
       },
-      { property: "og:title", content: "Find Your Terrain — OGOFF Fragrance" },
+      { property: "og:title", content: "Find Your Scent — OGOFF Fragrance" },
       {
         property: "og:description",
         content:
-          "Answer three olfactory survey questions to identify the territory that matches your climate and skin.",
+          "Answer three quick questions about the scents you like and find your best-match OGOFF extrait de parfum.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -86,6 +86,20 @@ function SurveyPage() {
     });
   }
 
+  function handleAddBottle() {
+    if (!recommended) return;
+    addItem({
+      slug: recommended.slug,
+      name: recommended.name,
+      terrainType: recommended.terrain_type,
+      size: "50ml",
+      sizeLabel: "50 ml extrait",
+      unitPriceCents: recommended.price_50ml_cents,
+      imageKey: recommended.image_key,
+      imageUrl: recommended.image_url,
+    });
+  }
+
   return (
     <motion.div
       variants={pageTransitionVariants}
@@ -96,7 +110,7 @@ function SurveyPage() {
     >
       <div className="editorial-container max-w-4xl">
         <div className="flex items-center justify-between border-b border-stone pb-5">
-          <p className="mono-label text-brass">Olfactory Survey</p>
+          <p className="mono-label text-brass">Scent Finder</p>
           <span className="mono-label text-ink">
             {completed
               ? `RESULT · ${totalLabel} / ${totalLabel}`
@@ -177,7 +191,7 @@ function SurveyPage() {
                   <EditorialImage
                     imageKey={recommended.image_key}
                     imageUrl={recommended.image_url}
-                    alt={`${recommended.name} extrait flacon`}
+                    alt={`${recommended.name} extrait bottle`}
                     aspectClass="aspect-[4/5]"
                   />
                   <TopoMiniMap
@@ -189,14 +203,14 @@ function SurveyPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <EditorialTag>{recommended.terrain_type} Match</EditorialTag>
+                  <EditorialTag>Best match · {recommended.terrain_type}</EditorialTag>
                   <h1 className="mt-4 font-display text-[28px] leading-tight text-ink lg:text-[36px]">
                     {recommended.name}
                   </h1>
                   <p className="mt-4 text-[17px] leading-[1.6] text-ink/75">{recommended.story}</p>
 
                   <div className="mt-6 border-y border-stone py-4">
-                    <p className="mono-label text-brass">Key Strata</p>
+                    <p className="mono-label text-brass">Key notes</p>
                     <p className="mono-label mt-2 text-ink">
                       {[
                         ...recommended.top_notes.slice(0, 1),
@@ -208,20 +222,30 @@ function SurveyPage() {
                     </p>
                   </div>
 
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <EditorialButton onClick={handleAddDiscoverySet}>
-                      {commerce.discoverySetName} · {formatPrice(commerce.discoverySetPriceCents)}
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <EditorialButton onClick={handleAddBottle}>
+                      Add {recommended.name} · {formatPrice(recommended.price_50ml_cents)}
                     </EditorialButton>
-                    <Link
-                      to="/atlas/$slug"
-                      params={{ slug: recommended.slug }}
+                    <button
+                      type="button"
+                      onClick={handleAddDiscoverySet}
                       className="inline-flex h-12 items-center justify-center rounded-md border border-ink px-8 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors duration-200 hover:bg-ink hover:text-canvas"
                     >
-                      Inspect Bottle →
-                    </Link>
+                      Add Discovery Set · {formatPrice(commerce.discoverySetPriceCents)}
+                    </button>
                   </div>
 
-                  <p className="mt-4 text-[14px] text-ink/60">{commerce.discoverySetDescription}</p>
+                  <Link
+                    to="/atlas/$slug"
+                    params={{ slug: recommended.slug }}
+                    className="brass-underline-link mono-label mt-5 inline-flex"
+                  >
+                    View {recommended.name} →
+                  </Link>
+
+                  <p className="mt-5 text-[14px] leading-relaxed text-ink/65">
+                    {commerce.discoverySetDescription}
+                  </p>
 
                   <button
                     type="button"

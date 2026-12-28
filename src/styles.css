@@ -12,48 +12,47 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * OGOFF Fragrance — "Olfactory Cartography".
  *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
+ * Quiet luxury meets editorial cartography: ink black, ivory, dark umber,
+ * champagne gold used sparingly, and one muted accent per territory.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * classes (e.g. --color-primary -> bg-primary, text-primary). All colors use
+ * oklch. To add a semantic color: define it in :root, then register it here.
  */
 
 @theme inline {
-  --font-display:
-    "Cormorant Garamond", "Times New Roman", Georgia, "Playfair Display", serif;
-  --font-sans: "Jost", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-mono: "Jost", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "DM Sans", ui-monospace, "SFMono-Regular", monospace;
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 22px;
-  --radius-3xl: 28px;
-  --radius-4xl: 36px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 20px;
   --color-canvas: var(--canvas);
   --color-canvas-alt: var(--canvas-alt);
   --color-ink: var(--ink);
+  --color-umber: var(--umber);
   --color-stone: var(--stone);
   --color-olive: var(--olive);
   --color-brass: var(--brass);
+  --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-gold-deep: var(--gold-deep);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-sale: var(--sale);
   --color-sale-foreground: var(--sale-foreground);
+  --color-terrain-coastal: var(--terrain-coastal);
+  --color-terrain-woodland: var(--terrain-woodland);
+  --color-terrain-mineral: var(--terrain-mineral);
+  --color-terrain-floral: var(--terrain-floral);
+  --color-terrain-silt: var(--terrain-silt);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -88,45 +87,54 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Soft elevation for commerce cards and sticky bars */
-  --shadow-soft:
-    0 1px 2px oklch(0.235 0.006 75 / 0.05), 0 4px 14px oklch(0.235 0.006 75 / 0.04);
-  --shadow-lift:
-    0 2px 6px oklch(0.235 0.006 75 / 0.07), 0 18px 40px -14px oklch(0.235 0.006 75 / 0.18);
-  --shadow-pop: 0 10px 30px -8px oklch(0.235 0.006 75 / 0.28);
+  /* Soft, warm elevation — no cold drop shadows. */
+  --shadow-soft: 0 1px 1px oklch(0.2 0.006 60 / 0.04), 0 6px 18px -8px oklch(0.2 0.006 60 / 0.08);
+  --shadow-lift: 0 1px 2px oklch(0.2 0.006 60 / 0.05), 0 24px 48px -24px oklch(0.2 0.006 60 / 0.22);
+  --shadow-pop: 0 14px 34px -12px oklch(0.2 0.006 60 / 0.26);
 }
 
 :root {
-  --radius: 8px;
-  /* Modern-luxury palette: warm ivory, charcoal ink, restrained gold accents */
-  --canvas: oklch(0.976 0.008 85); /* #FAF8F3 — warm ivory */
-  --canvas-alt: oklch(0.953 0.012 84); /* #F3EFE6 — soft bone */
-  --stone: oklch(0.892 0.015 82); /* #E4DED2 — hairline warm grey */
-  --ink: oklch(0.235 0.006 75); /* #1C1B18 — charcoal espresso */
-  --olive: oklch(0.28 0.012 75); /* #2A2823 — dark charcoal (primary CTA) */
-  --brass: oklch(0.55 0.075 76); /* #8A6A3B — muted antique gold */
-  --gold-soft: oklch(0.82 0.06 85); /* #D9C08B — soft champagne gold */
-  --gold-deep: oklch(0.48 0.065 75); /* #6E5527 — deep burnished gold */
+  --radius: 4px;
 
-  /* Commerce accents */
-  --success: oklch(0.55 0.13 150);
-  --success-foreground: oklch(0.98 0.005 90);
-  --sale: oklch(0.58 0.17 30);
-  --sale-foreground: oklch(0.98 0.005 90);
+  /* Core palette — ink black, ivory, dark umber, champagne gold. */
+  --canvas: oklch(0.97 0.008 85); /* #F4EFE6 — ivory */
+  --canvas-alt: oklch(0.945 0.012 84); /* #EDE6D8 — bone */
+  --stone: oklch(0.895 0.012 82); /* #DED5C6 — hairline warm grey */
+  --heading: oklch(0.38 0.022 52);
+  --ink: oklch(0.26 0.012 55); /* #101010 — ink black */
+  --umber: oklch(0.245 0.022 48); /* #3B2924 — dark umber */
+  --olive: var(--umber); /* primary CTA fill (warm dark) */
+  --brass: oklch(0.52 0.078 72); /* #7C5E33 — burnished gold for text */
+  --gold: oklch(0.79 0.082 82); /* #C5A46D — champagne gold (decorative / on dark) */
+  --gold-soft: oklch(0.87 0.05 84); /* #D9C193 */
+  --gold-deep: oklch(0.43 0.06 70); /* #5E4722 */
 
-  /* Semantic mappings derived from the palette */
+  /* One muted accent per territory. */
+  --terrain-coastal: oklch(0.55 0.031 187); /* sea-teal */
+  --terrain-woodland: oklch(0.47 0.035 130); /* cedar-green */
+  --terrain-mineral: oklch(0.475 0.004 85); /* basalt-grey */
+  --terrain-floral: oklch(0.765 0.05 82); /* neroli-cream */
+  --terrain-silt: oklch(0.62 0.08 72); /* silt-ochre */
+
+  /* Commerce accents (muted, never neon). */
+  --success: oklch(0.54 0.05 150);
+  --success-foreground: oklch(0.97 0.006 90);
+  --sale: oklch(0.55 0.08 45);
+  --sale-foreground: oklch(0.97 0.006 90);
+
+  /* Semantic mappings derived from the palette. */
   --background: var(--canvas);
   --foreground: var(--ink);
   --card: var(--canvas);
   --card-foreground: var(--ink);
   --popover: var(--canvas);
   --popover-foreground: var(--ink);
-  --primary: var(--olive);
+  --primary: var(--umber);
   --primary-foreground: var(--canvas);
   --secondary: var(--canvas-alt);
   --secondary-foreground: var(--ink);
   --muted: var(--stone);
-  --muted-foreground: oklch(0.43 0.012 74);
+  --muted-foreground: oklch(0.44 0.014 70);
   --accent: var(--canvas-alt);
   --accent-foreground: var(--ink);
   --destructive: var(--sale);
@@ -134,14 +142,14 @@
   --border: var(--stone);
   --input: var(--stone);
   --ring: var(--brass);
-  --chart-1: var(--olive);
+  --chart-1: var(--umber);
   --chart-2: var(--brass);
   --chart-3: var(--ink);
   --chart-4: var(--stone);
   --chart-5: var(--canvas-alt);
   --sidebar: var(--canvas-alt);
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--olive);
+  --sidebar-primary: var(--umber);
   --sidebar-primary-foreground: var(--canvas);
   --sidebar-accent: var(--stone);
   --sidebar-accent-foreground: var(--ink);
@@ -149,7 +157,37 @@
   --sidebar-ring: var(--brass);
 
   /* Measured at runtime by SiteHeader */
-  --header-h: 104px;
+  --header-h: 88px;
+}
+
+/* Per-territory accent scopes. Apply the slug class, then use terrain-* utilities. */
+.terrain-malabar-salt {
+  --terrain-accent: var(--terrain-coastal);
+}
+.terrain-deccan-cedar {
+  --terrain-accent: var(--terrain-woodland);
+}
+.terrain-basalt-rain {
+  --terrain-accent: var(--terrain-mineral);
+}
+.terrain-coorg-neroli {
+  --terrain-accent: var(--terrain-floral);
+}
+.terrain-kutch-silt {
+  --terrain-accent: var(--terrain-silt);
+}
+/* Terrain-level scopes for category cards. */
+.terrain-coastal {
+  --terrain-accent: var(--terrain-coastal);
+}
+.terrain-woodland {
+  --terrain-accent: var(--terrain-woodland);
+}
+.terrain-mineral {
+  --terrain-accent: var(--terrain-mineral);
+}
+.terrain-floral {
+  --terrain-accent: var(--terrain-floral);
 }
 
 .dark {
@@ -176,7 +214,9 @@
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.65;
-    font-feature-settings: "kern" 1, "liga" 1;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
@@ -188,14 +228,13 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.008em;
+    letter-spacing: -0.012em;
     font-optical-sizing: auto;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 400;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.018em;
   }
 
   p {
@@ -212,11 +251,11 @@
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--brass);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: var(--brass);
+    background-color: var(--umber);
     color: var(--canvas);
   }
 
@@ -252,31 +291,23 @@
 }
 
 @utility editorial-section {
-  padding-block: 44px;
+  padding-block: 56px;
   @media (min-width: 1024px) {
-    padding-block: 72px;
+    padding-block: 96px;
   }
 }
 
-/* Near-neutral ivory canvas with a barely-there warm glow. */
+/* Near-flat ivory canvas. Quiet, not glowing. */
 @utility premium-canvas {
   background-color: var(--canvas);
-  background-image:
-    radial-gradient(
-      1200px 640px at 10% -12%,
-      color-mix(in oklch, var(--gold-soft) 10%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      900px 520px at 104% 2%,
-      color-mix(in oklch, var(--brass) 5%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(180deg, color-mix(in oklch, var(--canvas) 97%, var(--gold-soft) 3%), var(--canvas) 46%);
-  background-attachment: fixed;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--canvas) 96%, var(--gold) 4%),
+    var(--canvas) 34%
+  );
 }
 
-/* Faint warm sheen for hero and feature bands. */
+/* Faint warm sheen for dark feature bands. */
 @utility gold-sheen {
   position: relative;
   isolation: isolate;
@@ -286,17 +317,11 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(
-        60% 80% at 15% 0%,
-        color-mix(in oklch, var(--gold-soft) 12%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        50% 70% at 100% 10%,
-        color-mix(in oklch, var(--brass) 6%, transparent),
-        transparent 72%
-      );
+    background: radial-gradient(
+      70% 90% at 12% 0%,
+      color-mix(in oklch, var(--gold) 8%, transparent),
+      transparent 68%
+    );
   }
 }
 
@@ -323,13 +348,14 @@
   background-image: linear-gradient(
     90deg,
     transparent,
-    color-mix(in oklch, var(--brass) 45%, transparent),
-    color-mix(in oklch, var(--gold-soft) 60%, transparent),
-    color-mix(in oklch, var(--brass) 45%, transparent),
+    color-mix(in oklch, var(--brass) 40%, transparent),
+    color-mix(in oklch, var(--gold) 55%, transparent),
+    color-mix(in oklch, var(--brass) 40%, transparent),
     transparent
   );
 }
 
+/* Metadata label: small, tracked, quiet. */
 @utility mono-label {
   font-family: var(--font-sans) !important;
   font-size: 12px !important;
@@ -339,28 +365,60 @@
   text-transform: none !important;
 }
 
-/* Small tracked uppercase kicker used above section headings. */
-@utility eyebrow {
+/* Small-caps tracked label for short metadata (coordinates, batch, sizes). */
+@utility field-label {
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Small tracked kicker used above section headings. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brass);
 }
 
-/* Double hairline frame for hero and feature imagery. */
+/* Cartographic graticule: a very quiet map grid. */
+@utility graticule {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--ink) 4%, transparent) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Per-territory accent helpers, scoped by a .terrain-* class above. */
+@utility terrain-tone {
+  color: var(--terrain-accent, var(--brass));
+}
+@utility terrain-rule {
+  background-color: var(--terrain-accent, var(--brass));
+}
+@utility terrain-border {
+  border-color: var(--terrain-accent, var(--stone));
+}
+@utility terrain-wash {
+  background-color: color-mix(in oklch, var(--terrain-accent, var(--brass)) 9%, var(--canvas));
+}
+
+/* Hairline frame used for hero and feature imagery. */
 @utility luxe-frame {
   position: relative;
   padding: 10px;
-  border: 1px solid color-mix(in oklch, var(--brass) 40%, var(--stone));
-  background: color-mix(in oklch, var(--canvas) 88%, var(--gold-soft) 12%);
+  border: 1px solid color-mix(in oklch, var(--brass) 32%, var(--stone));
+  background: color-mix(in oklch, var(--canvas) 92%, var(--gold) 8%);
   &::after {
     content: "";
     position: absolute;
     inset: 4px;
-    border: 1px solid color-mix(in oklch, var(--brass) 22%, transparent);
+    border: 1px solid color-mix(in oklch, var(--brass) 18%, transparent);
     pointer-events: none;
   }
 }
@@ -381,7 +439,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.04;
+    opacity: 0.035;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -404,7 +462,7 @@
     background-color: var(--brass);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   &:hover::after,
   &:focus-visible::after {
@@ -417,11 +475,11 @@
   border: 1px solid var(--stone);
   border-radius: var(--radius-lg);
   transition:
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
   &:hover {
-    border-color: color-mix(in oklch, var(--brass) 55%, var(--stone));
+    border-color: color-mix(in oklch, var(--brass) 45%, var(--stone));
     box-shadow: var(--shadow-lift);
     transform: translateY(-4px);
   }
@@ -513,7 +571,7 @@
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--olive) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--umber) 40%, transparent);
   }
   70% {
     box-shadow: 0 0 0 12px transparent;
@@ -538,7 +596,7 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.08) translate3d(-1%, -1.5%, 0);
+    transform: scale(1.06) translate3d(-1%, -1.5%, 0);
   }
 }
 
@@ -623,4 +681,12 @@
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Softer warm heading colour on light surfaces (keeps light headings on dark sections). */
+h1:not([class*="text-canvas"]),
+h2:not([class*="text-canvas"]),
+h3:not([class*="text-canvas"]),
+h4:not([class*="text-canvas"]) {
+  color: var(--heading);
 }

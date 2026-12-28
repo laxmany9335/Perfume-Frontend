@@ -9,7 +9,6 @@ import {
   ChevronDown,
   ChevronRight,
   CreditCard,
-  Gift,
   Heart,
   MapPin,
   Minus,
@@ -17,7 +16,6 @@ import {
   RotateCcw,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Star,
   Truck,
 } from "lucide-react";
@@ -55,7 +53,7 @@ export const Route = createFileRoute("/atlas/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "Territory Unavailable — OGOFF Fragrance" },
+          { title: "Fragrance Not Found — OGOFF Fragrance" },
           { name: "robots", content: "noindex" },
         ],
       };
@@ -122,7 +120,7 @@ function TerritoryDetailPage() {
   const asset = getProductAsset({
     imageKey: territory.image_key,
     imageUrl: territory.image_url,
-    alt: `${territory.name} extrait flacon`,
+    alt: `${territory.name} extrait bottle`,
     width: 1100,
   });
   const related = territories.filter((item) => item.slug !== territory.slug).slice(0, 4);
@@ -162,10 +160,10 @@ function TerritoryDetailPage() {
   function handleAddSample() {
     addItem({
       slug: territory.slug,
-      name: `${territory.name} - Survey Vial`,
+      name: `${territory.name} - 5 ml Vial`,
       terrainType: territory.terrain_type,
       size: "5ml",
-      sizeLabel: "5ml Survey Sample",
+      sizeLabel: "5 ml vial",
       unitPriceCents: territory.price_sample_cents,
       imageKey: territory.image_key,
       imageUrl: territory.image_url,
@@ -214,14 +212,14 @@ function TerritoryDetailPage() {
       className="bg-canvas pb-28 lg:pb-0"
     >
       <div className="border-b border-stone bg-canvas-alt">
-        <div className="editorial-container flex items-center gap-1.5 py-3 mono-label text-ink/45">
+        <div className="editorial-container flex items-center gap-1.5 py-3 mono-label text-ink/60">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
             <Link to="/" className="transition-colors hover:text-olive">
               Home
             </Link>
             <ChevronRight className="size-3" aria-hidden="true" />
             <Link to="/atlas" className="transition-colors hover:text-olive">
-              Atlas
+              Shop
             </Link>
             <ChevronRight className="size-3" aria-hidden="true" />
             <Link
@@ -273,11 +271,11 @@ function TerritoryDetailPage() {
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded-xl border border-stone bg-canvas-alt px-4 py-3">
               <span className="flex items-center gap-1.5 text-[12px] text-ink/65">
                 <ShieldCheck className="size-4 text-olive" aria-hidden="true" />
-                Hand-compounded
+                Hand-blended
               </span>
               <span className="flex items-center gap-1.5 text-[12px] text-ink/65">
                 <Truck className="size-4 text-olive" aria-hidden="true" />
-                Free dispatch over ₹180
+                Free shipping over ₹180
               </span>
               <span className="flex items-center gap-1.5 text-[12px] text-ink/65">
                 <RotateCcw className="size-4 text-olive" aria-hidden="true" />
@@ -290,9 +288,9 @@ function TerritoryDetailPage() {
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
               <EditorialTag>{territory.terrain_type}</EditorialTag>
-              <span className="mono-label text-ink/55">{territory.concentration}</span>
+              <span className="mono-label text-ink/65">{territory.concentration}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-1 text-[10px] font-semibold text-success">
-                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> In batch
+                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> In stock
               </span>
             </div>
 
@@ -312,9 +310,9 @@ function TerritoryDetailPage() {
                 {totalReviews > 0 && <Star className="size-3 fill-current" aria-hidden="true" />}
               </span>
               <Stars value={avgRating} />
-              <span className="text-[12px] text-ink/55">
+              <span className="text-[12px] text-ink/65">
                 {totalReviews > 0
-                  ? `${totalReviews} wearer report${totalReviews === 1 ? "" : "s"}`
+                  ? `${totalReviews} review${totalReviews === 1 ? "" : "s"}`
                   : "Be the first to review"}
               </span>
             </button>
@@ -326,29 +324,29 @@ function TerritoryDetailPage() {
                 <span className="font-display text-[36px] leading-none text-ink">
                   {formatPrice(activePriceCents)}
                 </span>
-                <span className="mono-label pb-1 text-ink/50">
+                <span className="mono-label pb-1 text-ink/60">
                   {selectedSize} · inclusive of taxes
                 </span>
               </div>
               {savings > 0 && (
                 <p className="mt-1 text-[13px] text-sale">
                   {selectedSize === "100ml"
-                    ? `You save ${formatPrice(savings)} vs two 50ml flacons.`
-                    : `Buy 100ml and save ${formatPrice(savings)}.`}
+                    ? `You save ${formatPrice(savings)} vs two 50 ml bottles.`
+                    : `Buy 100 ml and save ${formatPrice(savings)}.`}
                 </p>
               )}
             </div>
 
-            {/* Offers */}
+            {/* Shipping & payment */}
             <div className="mt-5 rounded-xl border border-stone bg-canvas-alt p-4">
               <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-brass">
-                <Sparkles className="size-3.5" aria-hidden="true" /> Offers for you
+                <Truck className="size-3.5" aria-hidden="true" /> Shipping &amp; payment
               </p>
               <ul className="mt-3 space-y-2.5">
                 {[
-                  { icon: Gift, text: "Free 5ml survey vial on orders over ₹250" },
+                  { icon: Truck, text: "Free shipping on orders over ₹180" },
+                  { icon: MapPin, text: "Dispatched within 1–2 business days from Pune" },
                   { icon: CreditCard, text: "UPI, cards, netbanking & cash on delivery" },
-                  { icon: Truck, text: "Complimentary courier dispatch over ₹180" },
                 ].map(({ icon: Icon, text }) => (
                   <li key={text} className="flex items-start gap-2 text-[13px] text-ink/70">
                     <Icon className="mt-0.5 size-4 shrink-0 text-olive" aria-hidden="true" />
@@ -551,7 +549,7 @@ function TerritoryDetailPage() {
                 },
                 {
                   title: content.product.compositionTitle,
-                  body: `${territory.concentration} extrait compounded with ${territory.maceration_weeks} weeks of maceration. Store away from direct sunlight. Harvest lot: ${territory.harvest_season}.`,
+                  body: `${territory.concentration} extrait, matured for ${territory.maceration_weeks} weeks before bottling. Store away from direct sunlight. Batch ${territory.batch_number} · ${territory.harvest_season}.`,
                 },
               ].map((section, index) => (
                 <details key={section.title} className="group py-3" open={index === 0}>
@@ -573,9 +571,9 @@ function TerritoryDetailPage() {
       {/* Note strata */}
       <section className="editorial-section bg-canvas-alt">
         <div className="editorial-container">
-          <p className="mono-label text-brass">Olfactory elevation</p>
+          <p className="mono-label text-brass">Fragrance notes</p>
           <h2 className="mt-2 font-display text-[22px] leading-tight text-ink lg:text-[28px]">
-            Note strata
+            Top, heart &amp; base notes
           </h2>
           <div className="mt-8">
             <TerritoryStrataReveal territory={territory} />
@@ -590,25 +588,25 @@ function TerritoryDetailPage() {
         <div className="editorial-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="mono-label text-brass">Perfumer&apos;s field note</p>
+              <p className="mono-label text-brass">From the perfumer</p>
               <blockquote className="mt-4 font-display text-[26px] font-light leading-[1.3] text-ink lg:text-[32px]">
                 “{territory.perfumer_note}”
               </blockquote>
             </div>
 
             <div className="rounded-xl border border-stone bg-canvas-alt p-6 lg:col-span-6">
-              <p className="mono-label text-brass">Batch certificate</p>
+              <p className="mono-label text-brass">Batch details</p>
               <dl className="mt-5 divide-y divide-stone">
                 {[
-                  ["Batch reference", territory.batch_number],
+                  ["Batch", territory.batch_number],
                   ["Concentration", territory.concentration],
                   ["Coordinates", territory.coordinates],
-                  ["Elevation band", territory.elevation_range],
-                  ["Maceration", `${territory.maceration_weeks} weeks in stoneware`],
-                  ["Harvest lot", territory.harvest_season],
+                  ["Elevation", territory.elevation_range],
+                  ["Matured for", `${territory.maceration_weeks} weeks`],
+                  ["Harvest", territory.harvest_season],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="mono-label text-ink/55">{label}</dt>
+                    <dt className="mono-label text-ink/65">{label}</dt>
                     <dd className="mono-label text-right text-ink">{value}</dd>
                   </div>
                 ))}
@@ -626,7 +624,7 @@ function TerritoryDetailPage() {
               <div>
                 <p className="mono-label text-brass">You may also like</p>
                 <h2 className="mt-2 font-display text-[24px] leading-tight text-ink lg:text-[30px]">
-                  Neighbouring territories
+                  More fragrances
                 </h2>
               </div>
               <Link to="/atlas" className="brass-underline-link mono-label">
@@ -634,12 +632,11 @@ function TerritoryDetailPage() {
               </Link>
             </div>
             <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {related.map((item, index) => (
+              {related.map((item) => (
                 <TerritoryCard
                   key={item.id}
                   territory={item}
                   aspectClass="aspect-[4/5]"
-                  rank={index + 1}
                 />
               ))}
             </div>

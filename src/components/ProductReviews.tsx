@@ -122,24 +122,28 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
       <div className="editorial-container">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone pb-6">
           <div>
-            <p className="mono-label text-brass">Wearer Reports</p>
+            <p className="mono-label text-brass">Customer Reviews</p>
             <h2 className="mt-3 font-display text-[26px] text-ink lg:text-[32px]">
               Reviews of {productName}
             </h2>
           </div>
           <div className="text-left sm:text-right">
-            <div className="flex items-center gap-2">
-              <span className="font-display text-[34px] leading-none text-ink">
-                {summary ? summary.averageRating.toFixed(1) : "—"}
-              </span>
-              <div>
-                <Stars rating={summary?.averageRating ?? 0} className="text-[18px]" />
-                <p className="mono-label mt-1 text-ink/55">
-                  {summary?.totalReviews ?? 0} report
-                  {(summary?.totalReviews ?? 0) === 1 ? "" : "s"}
-                </p>
+            {(summary?.totalReviews ?? 0) === 0 ? (
+              <p className="mono-label text-ink/55">No ratings yet</p>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span className="font-display text-[34px] leading-none text-ink">
+                  {summary ? summary.averageRating.toFixed(1) : "—"}
+                </span>
+                <div>
+                  <Stars rating={summary?.averageRating ?? 0} className="text-[18px]" />
+                  <p className="mono-label mt-1 text-ink/55">
+                    {summary?.totalReviews ?? 0} review
+                    {(summary?.totalReviews ?? 0) === 1 ? "" : "s"}
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -153,7 +157,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
               </p>
             ) : reviews.length === 0 ? (
               <div className="border border-stone bg-canvas p-8">
-                <p className="font-display text-[24px] text-ink">No reports yet.</p>
+                <p className="font-display text-[24px] text-ink">No reviews yet.</p>
                 <p className="mt-2 text-[15px] text-ink/65">
                   Be the first to describe how {productName} wears on skin.
                 </p>
@@ -169,11 +173,11 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
 
           <div className="lg:col-span-5">
             <form onSubmit={handleSubmit} noValidate className="border border-stone bg-canvas p-6">
-              <p className="mono-label text-brass">Write A Report</p>
+              <p className="mono-label text-brass">Write a review</p>
               <p className="mt-2 text-[15px] leading-relaxed text-ink/65">
                 {user
                   ? `Publishing as ${user.fullName || user.email}.`
-                  : "Sign in to publish under your ledger, or leave your name below."}
+                  : "Sign in to post as yourself, or just leave your name below."}
               </p>
 
               <div className="mt-5">
@@ -201,7 +205,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
                   <>
                     <EditorialInput
                       id="review-name"
-                      label="Your Name"
+                      label="Name"
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
                       autoComplete="name"
@@ -218,14 +222,14 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
                 )}
                 <EditorialInput
                   id="review-title"
-                  label="Title"
+                  label="Review title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   maxLength={120}
                 />
                 <div className="space-y-2">
                   <label htmlFor="review-body" className="mono-label block text-ink/70">
-                    Your Report
+                    Your review
                   </label>
                   <textarea
                     id="review-body"
@@ -233,8 +237,8 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
                     onChange={(e) => setBody(e.target.value)}
                     rows={4}
                     maxLength={2000}
-                    className="w-full rounded-md border border-transparent bg-stone px-4 py-3 font-sans text-[15px] text-ink placeholder:text-ink/50 transition-colors focus:border-olive focus:outline-none"
-                    placeholder="Opening, dry-down, longevity, where you wore it..."
+                    className="w-full rounded-lg border border-ink/15 bg-canvas px-4 py-3 font-sans text-[15px] text-ink placeholder:text-ink/40 transition-colors hover:border-ink/25 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/15"
+                    placeholder="What does it smell like? How long does it last? Where did you wear it?"
                   />
                 </div>
               </div>
@@ -246,19 +250,19 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
               )}
               {submitted && !formError && (
                 <p role="status" className="mono-label mt-4 text-brass">
-                  Report published. Thank you.
+                  Review published. Thank you.
                 </p>
               )}
 
               <EditorialButton type="submit" fullWidth disabled={submitting} className="mt-5">
-                {submitting ? "Publishing..." : "Publish Report"}
+                {submitting ? "Publishing..." : "Publish review"}
               </EditorialButton>
 
               {!user && (
                 <p className="mono-label mt-4 text-ink/55">
-                  Prefer OTP sign-in?{" "}
+                  Want to manage your reviews?{" "}
                   <Link to="/account" className="text-brass hover:text-ink">
-                    Open the ledger
+                    Go to your account
                   </Link>
                 </p>
               )}
@@ -266,7 +270,7 @@ export function ProductReviews({ slug, productName }: { slug: string; productNam
 
             {summary && summary.totalReviews > 0 && (
               <div className="mt-6 border border-stone bg-canvas p-6">
-                <p className="mono-label text-brass">Rating Breakdown</p>
+                <p className="mono-label text-brass">Rating breakdown</p>
                 <ul className="mt-4 space-y-2">
                   {(["5", "4", "3", "2", "1"] as const).map((star) => {
                     const count = summary.distribution[star] ?? 0;

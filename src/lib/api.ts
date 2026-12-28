@@ -20,12 +20,35 @@ const RAW_HOST = import.meta.env["VITE_API_BASE_URL"] as string | undefined;
 function defaultApiHost(): string {
   if (typeof window === "undefined") return "http://localhost:4001";
   const { hostname, origin } = window.location;
-  if (hostname === "localhost" || hostname === "127.0.0.1") return "http://localhost:4001";
+  if (hostname === "localhost" || hostname === "127.0.0.1") return `http://${hostname}:4001`;
   return origin;
 }
 
-export const API_BASE_URL = (
-  RAW_HOST && RAW_HOST.trim().length > 0 ? RAW_HOST.trim() : defaultApiHost()
+function isLoopback(host: string): boolean {
+  return host === "localhost" || host === "127.0.0.1";
+}
+
+/**
+ * Keep the API on the same hostname as the page during local development.
+ * Session cookies are SameSite=Lax, so a page on 127.0.0.1 talking to an API on
+ * localhost is treated as cross-site and the refresh cookie is dropped.
+ */
+function alignLoopbackHost(base: string): string {
+  if (typeof window === "undefined") return base;
+  const pageHost = window.location.hostname;
+  if (!isLoopback(pageHost)) return base;
+  try {
+    const url = new URL(base);
+    if (!isLoopback(url.hostname)) return base;
+    url.hostname = pageHost;
+    return url.toString();
+  } catch {
+    return base;
+  }
+}
+
+export const API_BASE_URL = alignLoopbackHost(
+  RAW_HOST && RAW_HOST.trim().length > 0 ? RAW_HOST.trim() : defaultApiHost(),
 ).replace(/\/+$/, "");
 
 export class ApiError extends Error {

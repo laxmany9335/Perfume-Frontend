@@ -206,9 +206,9 @@ function OrdersPage() {
         ) : cards.length === 0 ? (
           <div className="mt-5 border border-stone bg-canvas p-8">
             <p className="font-display text-[28px] text-ink">No orders yet.</p>
-            <p className="mt-2 text-[14px] text-ink/65">Your purchased flacons will appear here.</p>
+            <p className="mt-2 text-[14px] text-ink/65">Your orders will appear here.</p>
             <Link to="/atlas" className="brass-underline-link mono-label mt-5 inline-block">
-              Explore the Atlas →
+              Shop all fragrances →
             </Link>
           </div>
         ) : filteredCards.length === 0 ? (

@@ -139,7 +139,7 @@ function statusHeadline(order: OrderDetail): { title: string; detail: string; to
     case "Delivered":
       return {
         title: `Delivered on ${formatDate(latest?.at ?? order.createdAt)}`,
-        detail: "Your flacon has been delivered. We hope the territory wears well.",
+        detail: "Your order has been delivered. We hope you enjoy your fragrance.",
         tone: "text-olive",
       };
     case "Out for delivery":
@@ -159,7 +159,7 @@ function statusHeadline(order: OrderDetail): { title: string; detail: string; to
     default:
       return {
         title: `Arriving by ${formatDate(order.estimatedDelivery)}`,
-        detail: "We will keep this page updated as the order moves through the atelier.",
+        detail: "We will keep this page updated as your order is prepared and shipped.",
         tone: "text-brass",
       };
   }
@@ -403,7 +403,7 @@ function OrderDetailPage() {
                 {order.items.map((item, index) => {
                   const asset = getProductAsset({
                     imageKey: item.slug,
-                    alt: `${item.name} flacon`,
+                    alt: `${item.name} bottle`,
                     width: 200,
                   });
                   return (
@@ -680,9 +680,9 @@ function OrderDetailPage() {
                   <dd className="text-ink">{formatPrice(order.subtotalCents)}</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-ink/60">Delivery</dt>
+                  <dt className="text-ink/60">Shipping</dt>
                   <dd className="text-ink">
-                    {order.shippingCents === 0 ? "Complimentary" : formatPrice(order.shippingCents)}
+                    {order.shippingCents === 0 ? "Free" : formatPrice(order.shippingCents)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between border-t border-stone pt-3">
